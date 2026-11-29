@@ -606,7 +606,8 @@
     "2026-12-01": {
       "started": 1795979293.0044594,
       "counts": {
-        "605112930a374f33cf5f8f05:conditions": 1
+        "605112930a374f33cf5f8f05:conditions": 1,
+        "605112930a374f33cf5f8f05:rating": 1
       },
       "responses": {
         "f95496def83375ba2bb0377988124651f81beab55a9a3387b87107efc2c12591": {
@@ -768,13 +769,36 @@
             "days": "3",
             "spotId": "605112930a374f33cf5f8f05"
           }
+        },
+        "605112930a374f33cf5f8f05:rating": {
+          "endpoint": "rating",
+          "params": {
+            "cacheEnabled": "true",
+            "days": "3",
+            "intervalHours": "1",
+            "spotId": "605112930a374f33cf5f8f05"
+          }
         }
       },
-      "failed": {},
+      "failed": {
+        "605112930a374f33cf5f8f05:rating": {
+          "endpoint": "rating",
+          "params": {
+            "cacheEnabled": "true",
+            "days": "3",
+            "intervalHours": "1",
+            "spotId": "605112930a374f33cf5f8f05"
+          }
+        }
+      },
       "closed": false,
       "alternates": {}
     }
   },
-  "cooldowns": {},
-  "last_request": 1795979293.0064523
+  "cooldowns": {
+    "605112930a374f33cf5f8f05:rating": {
+      "until": 1795979596.067314
+    }
+  },
+  "last_request": 1795979296.0673134
 }
