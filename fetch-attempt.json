@@ -6887,6 +6887,575 @@
               ]
             }
           }
+        },
+        "0376b4f294d244e986380a123da69423e872ab14e725202ddbf5c6bc8f090765": {
+          "spec": {
+            "endpoint": "weather",
+            "params": {
+              "cacheEnabled": "true",
+              "days": "3",
+              "intervalHours": "1",
+              "spotId": "605112930a374f33cf5f8f05",
+              "units[temperature]": "F"
+            }
+          },
+          "captured": 1796115442.52219,
+          "data": {
+            "associated": {
+              "units": {
+                "temperature": "F"
+              },
+              "utcOffset": 8,
+              "weatherIconPath": "https://wa.cdn-surfline.com/quiver/3.0.0/weathericons",
+              "runInitializationTimestamp": 1796083200
+            },
+            "data": {
+              "sunlightTimes": [
+                {
+                  "midnight": 1796054400,
+                  "midnightUTCOffset": 8,
+                  "dawn": 1796074177,
+                  "dawnUTCOffset": 8,
+                  "sunrise": 1796075536,
+                  "sunriseUTCOffset": 8,
+                  "sunset": 1796120842,
+                  "sunsetUTCOffset": 8,
+                  "dusk": 1796122200,
+                  "duskUTCOffset": 8
+                },
+                {
+                  "midnight": 1796140800,
+                  "midnightUTCOffset": 8,
+                  "dawn": 1796160591,
+                  "dawnUTCOffset": 8,
+                  "sunrise": 1796161951,
+                  "sunriseUTCOffset": 8,
+                  "sunset": 1796207271,
+                  "sunsetUTCOffset": 8,
+                  "dusk": 1796208631,
+                  "duskUTCOffset": 8
+                },
+                {
+                  "midnight": 1796227200,
+                  "midnightUTCOffset": 8,
+                  "dawn": 1796247006,
+                  "dawnUTCOffset": 8,
+                  "sunrise": 1796248367,
+                  "sunriseUTCOffset": 8,
+                  "sunset": 1796293700,
+                  "sunsetUTCOffset": 8,
+                  "dusk": 1796295062,
+                  "duskUTCOffset": 8
+                }
+              ],
+              "weather": [
+                {
+                  "timestamp": 1796054400,
+                  "utcOffset": 8,
+                  "temperature": 82.13281,
+                  "condition": "NIGHT_BRIEF_SHOWERS_POSSIBLE",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796058000,
+                  "utcOffset": 8,
+                  "temperature": 81.33375,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796061600,
+                  "utcOffset": 8,
+                  "temperature": 80.42236,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796065200,
+                  "utcOffset": 8,
+                  "temperature": 79.78293,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796068800,
+                  "utcOffset": 8,
+                  "temperature": 79.57917,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796072400,
+                  "utcOffset": 8,
+                  "temperature": 79.7174,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796076000,
+                  "utcOffset": 8,
+                  "temperature": 79.9527,
+                  "condition": "CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796079600,
+                  "utcOffset": 8,
+                  "temperature": 80.21546,
+                  "condition": "CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796083200,
+                  "utcOffset": 8,
+                  "temperature": 80.48093,
+                  "condition": "CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796086800,
+                  "utcOffset": 8,
+                  "temperature": 81.20082,
+                  "condition": "CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796090400,
+                  "utcOffset": 8,
+                  "temperature": 81.49508,
+                  "condition": "CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796094000,
+                  "utcOffset": 8,
+                  "temperature": 81.41591,
+                  "condition": "CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796097600,
+                  "utcOffset": 8,
+                  "temperature": 81.33937,
+                  "condition": "CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796101200,
+                  "utcOffset": 8,
+                  "temperature": 81.77408,
+                  "condition": "CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796104800,
+                  "utcOffset": 8,
+                  "temperature": 81.94677,
+                  "condition": "CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796108400,
+                  "utcOffset": 8,
+                  "temperature": 82.22499,
+                  "condition": "CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796112000,
+                  "utcOffset": 8,
+                  "temperature": 82.53999,
+                  "condition": "CLEAR",
+                  "pressure": 1010
+                },
+                {
+                  "timestamp": 1796115600,
+                  "utcOffset": 8,
+                  "temperature": 82.51985,
+                  "condition": "CLEAR",
+                  "pressure": 1010
+                },
+                {
+                  "timestamp": 1796119200,
+                  "utcOffset": 8,
+                  "temperature": 82.41009,
+                  "condition": "CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796122800,
+                  "utcOffset": 8,
+                  "temperature": 82.35802,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796126400,
+                  "utcOffset": 8,
+                  "temperature": 82.27291,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796130000,
+                  "utcOffset": 8,
+                  "temperature": 82.08039,
+                  "condition": "NIGHT_BRIEF_SHOWERS_POSSIBLE",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796133600,
+                  "utcOffset": 8,
+                  "temperature": 81.88978,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796137200,
+                  "utcOffset": 8,
+                  "temperature": 81.72018,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796140800,
+                  "utcOffset": 8,
+                  "temperature": 81.45613,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796144400,
+                  "utcOffset": 8,
+                  "temperature": 81.09725,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796148000,
+                  "utcOffset": 8,
+                  "temperature": 80.84979,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796151600,
+                  "utcOffset": 8,
+                  "temperature": 80.6848,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796155200,
+                  "utcOffset": 8,
+                  "temperature": 80.5112,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796158800,
+                  "utcOffset": 8,
+                  "temperature": 80.41413,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796162400,
+                  "utcOffset": 8,
+                  "temperature": 80.24461,
+                  "condition": "CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796166000,
+                  "utcOffset": 8,
+                  "temperature": 80.35057,
+                  "condition": "CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796169600,
+                  "utcOffset": 8,
+                  "temperature": 80.92147,
+                  "condition": "CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796173200,
+                  "utcOffset": 8,
+                  "temperature": 81.51941,
+                  "condition": "CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796176800,
+                  "utcOffset": 8,
+                  "temperature": 81.2332,
+                  "condition": "CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796180400,
+                  "utcOffset": 8,
+                  "temperature": 81.05752,
+                  "condition": "CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796184000,
+                  "utcOffset": 8,
+                  "temperature": 81.46741,
+                  "condition": "BRIEF_SHOWERS_POSSIBLE",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796187600,
+                  "utcOffset": 8,
+                  "temperature": 81.59134,
+                  "condition": "CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796191200,
+                  "utcOffset": 8,
+                  "temperature": 81.65641,
+                  "condition": "CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796194800,
+                  "utcOffset": 8,
+                  "temperature": 81.78586,
+                  "condition": "CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796198400,
+                  "utcOffset": 8,
+                  "temperature": 81.85522,
+                  "condition": "CLEAR",
+                  "pressure": 1010
+                },
+                {
+                  "timestamp": 1796202000,
+                  "utcOffset": 8,
+                  "temperature": 81.97173,
+                  "condition": "CLEAR",
+                  "pressure": 1010
+                },
+                {
+                  "timestamp": 1796205600,
+                  "utcOffset": 8,
+                  "temperature": 81.98083,
+                  "condition": "CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796209200,
+                  "utcOffset": 8,
+                  "temperature": 81.96733,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796212800,
+                  "utcOffset": 8,
+                  "temperature": 81.84379,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796216400,
+                  "utcOffset": 8,
+                  "temperature": 81.68274,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796220000,
+                  "utcOffset": 8,
+                  "temperature": 81.46421,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796223600,
+                  "utcOffset": 8,
+                  "temperature": 81.27563,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796227200,
+                  "utcOffset": 8,
+                  "temperature": 81.00672,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796230800,
+                  "utcOffset": 8,
+                  "temperature": 80.73271,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796234400,
+                  "utcOffset": 8,
+                  "temperature": 80.54952,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796238000,
+                  "utcOffset": 8,
+                  "temperature": 80.33953,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796241600,
+                  "utcOffset": 8,
+                  "temperature": 80.18871,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796245200,
+                  "utcOffset": 8,
+                  "temperature": 80.17844,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796248800,
+                  "utcOffset": 8,
+                  "temperature": 80.1461,
+                  "condition": "CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796252400,
+                  "utcOffset": 8,
+                  "temperature": 80.45727,
+                  "condition": "CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796256000,
+                  "utcOffset": 8,
+                  "temperature": 80.82148,
+                  "condition": "CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796259600,
+                  "utcOffset": 8,
+                  "temperature": 80.88167,
+                  "condition": "CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796263200,
+                  "utcOffset": 8,
+                  "temperature": 80.80886,
+                  "condition": "CLEAR",
+                  "pressure": 1013
+                },
+                {
+                  "timestamp": 1796266800,
+                  "utcOffset": 8,
+                  "temperature": 81.07145,
+                  "condition": "CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796270400,
+                  "utcOffset": 8,
+                  "temperature": 81.37382,
+                  "condition": "CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796274000,
+                  "utcOffset": 8,
+                  "temperature": 81.47465,
+                  "condition": "CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796277600,
+                  "utcOffset": 8,
+                  "temperature": 81.38493,
+                  "condition": "CLEAR",
+                  "pressure": 1010
+                },
+                {
+                  "timestamp": 1796281200,
+                  "utcOffset": 8,
+                  "temperature": 81.37685,
+                  "condition": "CLEAR",
+                  "pressure": 1009
+                },
+                {
+                  "timestamp": 1796284800,
+                  "utcOffset": 8,
+                  "temperature": 81.44642,
+                  "condition": "CLEAR",
+                  "pressure": 1009
+                },
+                {
+                  "timestamp": 1796288400,
+                  "utcOffset": 8,
+                  "temperature": 81.47704,
+                  "condition": "CLEAR",
+                  "pressure": 1009
+                },
+                {
+                  "timestamp": 1796292000,
+                  "utcOffset": 8,
+                  "temperature": 81.3316,
+                  "condition": "CLEAR",
+                  "pressure": 1010
+                },
+                {
+                  "timestamp": 1796295600,
+                  "utcOffset": 8,
+                  "temperature": 81.28048,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796299200,
+                  "utcOffset": 8,
+                  "temperature": 81.22142,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1011
+                },
+                {
+                  "timestamp": 1796302800,
+                  "utcOffset": 8,
+                  "temperature": 81.1426,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796306400,
+                  "utcOffset": 8,
+                  "temperature": 80.93451,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1012
+                },
+                {
+                  "timestamp": 1796310000,
+                  "utcOffset": 8,
+                  "temperature": 80.60271,
+                  "condition": "NIGHT_CLEAR",
+                  "pressure": 1012
+                }
+              ]
+            }
+          }
         }
       },
       "requests": {
@@ -6955,18 +7524,7 @@
           }
         }
       },
-      "failed": {
-        "605112930a374f33cf5f8f05:weather": {
-          "endpoint": "weather",
-          "params": {
-            "cacheEnabled": "true",
-            "days": "3",
-            "intervalHours": "1",
-            "spotId": "605112930a374f33cf5f8f05",
-            "units[temperature]": "F"
-          }
-        }
-      },
+      "failed": {},
       "closed": false,
       "alternates": {
         "f95496def83375ba2bb0377988124651f81beab55a9a3387b87107efc2c12591": "778099c1c14558dafe80003c7517258177d9e2759b38a9a99f9dfe4ec6d16bea",
@@ -6977,10 +7535,6 @@
       }
     }
   },
-  "cooldowns": {
-    "605112930a374f33cf5f8f05:weather": {
-      "until": 1796115740.8771074
-    }
-  },
+  "cooldowns": {},
   "last_request": 1796115440.877107
 }
