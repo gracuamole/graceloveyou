@@ -606,7 +606,8 @@
         "605112930a374f33cf5f8f05:surf": 2,
         "605112930a374f33cf5f8f05:swells": 2,
         "605112930a374f33cf5f8f05:wind": 2,
-        "605112930a374f33cf5f8f05:tides": 2
+        "605112930a374f33cf5f8f05:tides": 2,
+        "605112930a374f33cf5f8f05:energy": 1
       },
       "responses": {
         "f95496def83375ba2bb0377988124651f81beab55a9a3387b87107efc2c12591": {
@@ -803,6 +804,15 @@
             "spotId": "605112930a374f33cf5f8f05",
             "days": "2"
           }
+        },
+        "605112930a374f33cf5f8f05:energy": {
+          "endpoint": "energy",
+          "params": {
+            "cacheEnabled": "true",
+            "days": "3",
+            "intervalHours": "1",
+            "spotId": "605112930a374f33cf5f8f05"
+          }
         }
       },
       "failed": {
@@ -840,6 +850,15 @@
             "spotId": "605112930a374f33cf5f8f05",
             "days": "2"
           }
+        },
+        "605112930a374f33cf5f8f05:energy": {
+          "endpoint": "energy",
+          "params": {
+            "cacheEnabled": "true",
+            "days": "3",
+            "intervalHours": "1",
+            "spotId": "605112930a374f33cf5f8f05"
+          }
         }
       },
       "closed": false,
@@ -867,7 +886,10 @@
     },
     "605112930a374f33cf5f8f05:tides": {
       "until": 1796227540.1501415
+    },
+    "605112930a374f33cf5f8f05:energy": {
+      "until": 1796226041.5255666
     }
   },
-  "last_request": 1796225738.5254664
+  "last_request": 1796225741.525566
 }
