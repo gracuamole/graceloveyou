@@ -603,7 +603,8 @@
       "counts": {
         "605112930a374f33cf5f8f05:conditions": 1,
         "605112930a374f33cf5f8f05:rating": 2,
-        "605112930a374f33cf5f8f05:surf": 2
+        "605112930a374f33cf5f8f05:surf": 2,
+        "605112930a374f33cf5f8f05:swells": 1
       },
       "responses": {
         "f95496def83375ba2bb0377988124651f81beab55a9a3387b87107efc2c12591": {
@@ -779,6 +780,16 @@
             "spotId": "605112930a374f33cf5f8f05",
             "days": "2"
           }
+        },
+        "605112930a374f33cf5f8f05:swells": {
+          "endpoint": "swells",
+          "params": {
+            "cacheEnabled": "true",
+            "days": "3",
+            "intervalHours": "1",
+            "spotId": "605112930a374f33cf5f8f05",
+            "units[swellHeight]": "FT"
+          }
         }
       },
       "failed": {
@@ -795,6 +806,16 @@
             "spotId": "605112930a374f33cf5f8f05",
             "days": "2"
           }
+        },
+        "605112930a374f33cf5f8f05:swells": {
+          "endpoint": "swells",
+          "params": {
+            "cacheEnabled": "true",
+            "days": "3",
+            "intervalHours": "1",
+            "spotId": "605112930a374f33cf5f8f05",
+            "units[swellHeight]": "FT"
+          }
         }
       },
       "closed": false,
@@ -810,7 +831,10 @@
     },
     "605112930a374f33cf5f8f05:surf": {
       "until": 1796227521.7338343
+    },
+    "605112930a374f33cf5f8f05:swells": {
+      "until": 1796226023.4572341
     }
   },
-  "last_request": 1796225720.4571047
+  "last_request": 1796225723.4572334
 }
