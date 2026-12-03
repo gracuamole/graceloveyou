@@ -14,7 +14,7 @@ class BatuRules(unittest.TestCase):
         for row in self.day['hourly']:
             row['energy']['nearshore'] = 400
         self.row = copy.deepcopy(self.day['hourly'][6])
-        self.tide = {'height_m': 0.8, 'band': 'low'}
+        self.tide = {'height_m': 1.5, 'band': 'low'}
 
     def allowed(self, tier):
         return batu_recommend(self.row, self.tide, tier)['status'] == 'suitable to consider'
@@ -22,9 +22,9 @@ class BatuRules(unittest.TestCase):
     def test_november_first_uses_current_batu_rules(self):
         report = json.loads((Path(__file__).parent / 'fixtures/november_1_2026.json').read_text())
         text = '\n\n'.join(build_blocks(report['forecast'], report['date'], report['name']))
-        self.assertIn('1️⃣ BEGINNER\n07:00–10:00 — Inside break', text)
-        self.assertIn('2️⃣ INTERMEDIATE\n07:00–10:00 — Outside break', text)
-        self.assertIn('3️⃣ ADVANCED\n07:00–10:00 — Outside break', text)
+        self.assertIn('1️⃣ BEGINNER\n06:00–12:00 — Inside break', text)
+        self.assertIn('2️⃣ INTERMEDIATE\n06:00–12:00 — Outside break', text)
+        self.assertIn('3️⃣ ADVANCED\n06:00–12:00 — Outside break', text)
         self.assertIn('09:00 - 10:00 - forecasted to be windy, coach recommended', text)
         self.assertIn('🌊 Wave height: Unavailable', text)
 
@@ -60,6 +60,22 @@ class BatuRules(unittest.TestCase):
             self.row['energy']['nearshore'] = energy
             self.row['swell_power_total'] = 1
             self.assertEqual(tuple(self.allowed(t) for t in ('beginner','intermediate','advanced')), expected)
+
+    def test_new_tide_energy_boundaries(self):
+        for tide, energy, expected in (
+                (.2,60,False),(.3,60,True),(1.4,60,True),(1.4,400,True),
+                (1.449,399,True),(1.45,399,False),(1.5,399,False),
+                (1.5,400,True),(2.0,400,True)):
+            with self.subTest(tide=tide, energy=energy):
+                self.tide['height_m'] = tide
+                self.row['energy']['nearshore'] = energy
+                for tier in ('beginner','intermediate','advanced'):
+                    self.assertEqual(self.allowed(tier), expected)
+        self.tide['height_m'] = 1.4
+        self.row['energy']['nearshore'] = 1000
+        self.assertFalse(self.allowed('beginner'))
+        self.assertFalse(self.allowed('intermediate'))
+        self.assertTrue(self.allowed('advanced'))
 
     def test_rating_and_height(self):
         self.row['rating']['key'] = 'POOR'

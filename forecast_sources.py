@@ -106,5 +106,5 @@ def protected_forecast(source, target):
                 source.attempt_context = None
     except FetchDeferred as error:
         raise ForecastPending(str(error)) from None
-    except CheckpointFailed:
-        raise SourceUnavailable('Forecast checkpoint failed; requests stopped to preserve request limits.') from None
+    except CheckpointFailed as error:
+        raise SourceUnavailable(str(error)) from None

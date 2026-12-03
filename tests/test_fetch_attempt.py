@@ -225,3 +225,44 @@ class QualityTests(unittest.TestCase):
         self.assertIn('forecast', data['reports']['2026-10-05'])
         self.assertEqual(data['memory']['entries'], [{'text': 'keep'}])
         self.assertEqual(trim_completed(data, '2026-11-06'), 0)
+
+class CheckpointDiagnostics(unittest.TestCase):
+    def test_each_checkpoint_step_is_named_and_credentials_are_not_exposed(self):
+        import io
+        import subprocess
+        from contextlib import redirect_stdout
+        secret = 'https://TOKEN_SECRET@github.com/private SECRET_BODY'
+        steps = ('git_add', 'git_diff', 'git_commit', 'git_push')
+        for failed_index, step in enumerate(steps):
+            with self.subTest(step=step), tempfile.TemporaryDirectory() as tmp:
+                attempt = Attempts(Path(tmp) / 'fetch-attempt.json', '2026-12-03', persist=True)
+                output = io.StringIO()
+                calls = [SimpleNamespace(returncode=1 if i == 1 else 0, stderr=b'') for i in range(failed_index)]
+                error = subprocess.CalledProcessError(128, secret, stderr=('fatal: ' + secret).encode())
+                calls.append(SimpleNamespace(returncode=128, stderr=error.stderr) if step == 'git_diff' else error)
+                with attempt.locked(), patch('fetch_attempt.subprocess.run', side_effect=calls) as run:
+                    with redirect_stdout(output), self.assertRaises(CheckpointFailed) as caught:
+                        attempt.save()
+                    self.assertEqual(run.call_count, failed_index + 1)
+                record = json.loads(output.getvalue())
+                self.assertEqual(record['step'], step)
+                self.assertIn('exit 128', record['error'])
+                self.assertIn(step, str(caught.exception))
+                self.assertNotIn('TOKEN_SECRET', output.getvalue() + str(caught.exception))
+                self.assertNotIn('SECRET_BODY', output.getvalue() + str(caught.exception))
+
+    def test_file_write_error_and_push_conflict_are_sanitized(self):
+        import errno
+        import io
+        import subprocess
+        from contextlib import redirect_stdout
+        from fetch_attempt import checkpoint_error
+        with tempfile.TemporaryDirectory() as tmp:
+            attempt = Attempts(Path(tmp) / 'fetch-attempt.json', '2026-12-03')
+            with attempt.locked(), patch('review_bot.atomic_state_write',
+                    side_effect=OSError(errno.ENOSPC, 'PRIVATE_PATH')), redirect_stdout(io.StringIO()) as output:
+                with self.assertRaisesRegex(CheckpointFailed, 'file_write: disk space exhausted'):
+                    attempt.save()
+            self.assertNotIn('PRIVATE_PATH', output.getvalue())
+        error = subprocess.CalledProcessError(1, 'SECRET', stderr=b'! [rejected] HEAD -> review-state (fetch first) TOKEN')
+        self.assertEqual(checkpoint_error(error), 'remote branch changed; push rejected (exit 1)')

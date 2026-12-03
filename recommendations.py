@@ -200,8 +200,8 @@ def batu_recommend(row, tide, tier):
         return advice
     reasons = []
     height = rounded_tide(tide['height_m'])
-    low_exception = .2 < height < .8 and 60 <= energy <= 400
-    if height >= .8 and energy < 400:
+    low_exception = .2 < height < 1.5 and 60 <= energy <= 400
+    if height >= 1.5 and energy < 400:
         reasons.append('At this tide at least 400 kJ is needed')
     if energy < 80 and not low_exception:
         reasons.append('Wave energy is below 80 kJ')

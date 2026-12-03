@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+import errno
 import fcntl
 import hashlib
 import json
@@ -25,6 +26,38 @@ class FetchDeferred(RuntimeError):
 
 class CheckpointFailed(RuntimeError):
     """Stop all requests when durable persistence is unavailable."""
+
+
+
+def checkpoint_error(error):
+    """Classify stderr using fixed phrases; never return commands, URLs or raw stderr."""
+    if isinstance(error, subprocess.CalledProcessError):
+        raw = error.stderr or b''
+        text = raw.decode('utf-8', errors='replace') if isinstance(raw, bytes) else str(raw)
+        text = text.lower()
+        categories = (
+            (('non-fast-forward', 'fetch first'), 'remote branch changed; push rejected'),
+            (('authentication failed', 'could not read username', 'invalid username or token'), 'Git authentication failed'),
+            (('permission denied', 'write access to repository not granted', 'http 403', 'error: 403'), 'Git access denied'),
+            (('could not resolve host', 'temporary failure in name resolution'), 'Git host could not be resolved'),
+            (('timed out', 'connection reset', 'failed to connect'), 'Git network connection failed'),
+            (('remote: internal server error', 'error: 500', 'error: 502', 'error: 503'), 'Git remote service failed'),
+            (('index.lock', 'another git process'), 'Git index is locked'),
+            (('unable to auto-detect email address', 'author identity unknown'), 'Git commit author is missing'),
+        )
+        for patterns, description in categories:
+            if any(pattern in text for pattern in patterns):
+                return description + f' (exit {error.returncode})'
+        return f'Git command failed (exit {error.returncode}); raw output omitted'
+    if isinstance(error, OSError):
+        return {
+            errno.ENOSPC: 'disk space exhausted',
+            errno.EACCES: 'filesystem permission denied',
+            errno.EPERM: 'filesystem operation denied',
+            errno.ENOENT: 'required file, directory or executable missing',
+            errno.EROFS: 'filesystem is read-only',
+        }.get(error.errno, 'filesystem operation failed')
+    return 'unexpected checkpoint error; raw output omitted'
 
 
 def request_spec(url, params=None):
@@ -89,23 +122,36 @@ class Attempts:
     def save(self):
         # Reuse the fsync/atomic-write primitive without an import cycle at module load.
         from review_bot import atomic_state_write
+        step = 'file_write'
         try:
             atomic_state_write(self.path, self.data)
             if self.persist:
                 root = str(self.path.parent)
+                step = 'git_add'
                 subprocess.run(['git', '-C', root, 'add', self.path.name], check=True, capture_output=True)
+                step = 'git_diff'
                 diff = subprocess.run(['git', '-C', root, 'diff', '--cached', '--quiet', '--', self.path.name],
                                       capture_output=True)
                 if diff.returncode not in (0, 1):
-                    raise RuntimeError('Unable to inspect checkpoint')
+                    raise subprocess.CalledProcessError(diff.returncode, 'git diff', stderr=diff.stderr)
                 if diff.returncode:
+                    step = 'git_commit'
                     subprocess.run(['git', '-C', root, 'commit', '-m', 'Checkpoint forecast requests',
                                     '--', self.path.name], check=True, capture_output=True)
                 # Also confirms a previous local commit was pushed before another request.
+                step = 'git_push'
                 subprocess.run(['git', '-C', root, 'push', 'origin', 'HEAD:review-state'],
                                check=True, capture_output=True)
-        except Exception:
-            raise CheckpointFailed('Forecast checkpoint failed; no further requests allowed') from None
+        except Exception as error:
+            detail = checkpoint_error(error)
+            # Actions logs survive even when the failing filesystem/Git operation prevents a state save.
+            try:
+                print(json.dumps({'event': 'forecast_checkpoint_failure', 'step': step,
+                                  'error': detail}), flush=True)
+            except OSError:
+                pass  # Keep the original failure available to the caller.
+            raise CheckpointFailed(f'Forecast checkpoint failed at {step}: {detail}; '
+                                   'requests stopped to preserve request limits.') from None
 
     def family(self, spec):
         return spec['params'].get('spotId', '') + ':' + spec['endpoint']

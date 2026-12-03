@@ -35,7 +35,7 @@ class ReleaseEight(unittest.TestCase):
     def test_saved_reasoning_is_read_only_and_survives_restart(self):
         snapshot = self.report['generation_reasoning']
         for evidence in ('400 kJ', '0.8 m', 'half up', 'rounded up', 'Wave height:', 'BEGINNER',
-                         'INTERMEDIATE', 'ADVANCED', 'Cautions', 'Borderline calls:', '07:00–10:00'):
+                         'INTERMEDIATE', 'ADVANCED', 'Cautions', 'Borderline calls:', '06:00–12:00'):
             self.assertIn(evidence, snapshot)
         del self.report['forecast']
         self.store.save()
@@ -197,3 +197,41 @@ class ReleaseEight(unittest.TestCase):
         self.assertIn(reason, retry['validation_feedback'])
         self.assertEqual(retry['draft'], json.loads(model.call_args_list[0].args[1])['draft'])
         self.assertEqual(self.report['edit_failures'][-1]['detail'], reason)
+
+    def test_wind_caution_in_blank_line_keeps_accepted_windows(self):
+        original = ('Forecast date: 1 November 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: chest to head all day\n\n'
+                    '1️⃣ BEGINNER\n10:00 AM - 6:00 PM: Inside break\n\n'
+                    '2️⃣ INTERMEDIATE\n10:00 AM - 6:00 PM: Outside break\n\n'
+                    '3️⃣ ADVANCED\nAll day is surfable - Outside break')
+        self.report['parts'] = [original]
+        feedback = 'add a caution saying that it will be windy the whole day change'
+        caution = dict(id='P0L4', new=['⚠️ Wind will be blowing the whole day'])
+        with patch('review_bot.gemini_request', side_effect=[json.dumps([caution]), 'OK']) as model:
+            revised = scoped_revision(self.report, feedback)
+        expected = original.split('\n')
+        expected[4] = caution['new'][0]
+        self.assertEqual(revised, ['\n'.join(expected)])
+        payload = json.loads(model.call_args_list[1].args[1])
+        change = payload['changes'][0]
+        self.assertEqual(change['before'], '')
+        neighbors = {line['id']: line['text'] for line in change['original_neighbors']}
+        self.assertEqual(neighbors['P0L5'], '1️⃣ BEGINNER')
+        self.assertEqual(neighbors['P0L6'], '10:00 AM - 6:00 PM: Inside break')
+        self.assertEqual(len(payload['changes']), 1)
+        self.assertIn('original_neighbors are', model.call_args_list[1].args[0])
+
+        wrong = [caution, dict(id='P0L6', new=['All day is surfable - Inside break']),
+                 dict(id='P0L9', new=['All day is surfable - Outside break'])]
+        reason = ('P0L6 and P0L9 replace 10 AM–6 PM with all day. The request only adds a wind caution. '
+                  'Keep both existing windows and add only the caution.')
+        with patch('review_bot.gemini_request', side_effect=[json.dumps(wrong), 'REJECT: ' + reason,
+                         json.dumps([caution]), 'OK']) as model:
+            self.assertEqual(scoped_revision(self.report, feedback), revised)
+        retry = json.loads(model.call_args_list[2].args[1])
+        self.assertIn(reason, retry['validation_feedback'])
+        self.assertEqual(retry['draft']['P0L6']['text'], '10:00 AM - 6:00 PM: Inside break')
+        self.assertEqual(self.report['edit_failures'][-1]['detail'], reason)
+
+        with patch('review_bot.gemini_request', side_effect=[json.dumps(wrong[1:]), 'OK']):
+            changed = scoped_revision(self.report, 'make beginner and intermediate all day change')
+        self.assertIn('All day is surfable - Inside break', changed[0])
