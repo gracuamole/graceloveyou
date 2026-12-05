@@ -30958,16 +30958,12 @@
         "missing_inputs": []
       },
       "parts": [
-        "Forecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\n1️⃣ ALL LEVELS\n12:00–16:00 — 12-4pm is suitable, 1-3pm is forecasted to be windy, but up to your personal preference if you want to surf. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n⚠️ CAUTIONS\n- Conditions may become windy later in the day."
+        "Forecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\n1️⃣ ALL LEVELS\n12:00–16:00 — 12-4pm is suitable, 1-3pm is forecasted to be windy, but up to your personal preference if you want to surf. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day."
       ],
-      "revision": 5,
-      "status": "revision_pending",
-      "draft_ids": [
-        273
-      ],
-      "prompt_ids": [
-        274
-      ],
+      "revision": 6,
+      "status": "draft",
+      "draft_ids": [],
+      "prompt_ids": [],
       "review_chat_id": -1003835479548,
       "manual_request_id": "47464570568",
       "publication_history": [
@@ -34944,7 +34940,8 @@
       },
       "reasoning_edits": [
         "beginner should be 12-1pm change\n-12:00–16:00 — Inside break\n+12:00–13:00 — Inside break",
-        "delete the 3 levels and combine it into 1 level, saying \"ALL LEVELS: 12-4pm is suitable, 1-3pm is forecasted to be windy, but up to your personal preference if you want to surf. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\" change\n-1️⃣ BEGINNER\n-12:00–13:00 — Inside break\n-13:00 - 15:00 - forecasted to be windy, coach recommended\n-\n-2️⃣ INTERMEDIATE\n-12:00–16:00 — Outside break\n-13:00 - 15:00 - forecasted to be windy, but up to your personal preference if you want to surf\n-\n-3️⃣ ADVANCED\n-12:00–16:00 — Outside break\n-13:00 - 15:00 - forecasted to be windy, but up to your personal preference if you want to surf\n-\n+1️⃣ ALL LEVELS\n+12:00–16:00 — 12-4pm is suitable, 1-3pm is forecasted to be windy, but up to your personal preference if you want to surf. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable."
+        "delete the 3 levels and combine it into 1 level, saying \"ALL LEVELS: 12-4pm is suitable, 1-3pm is forecasted to be windy, but up to your personal preference if you want to surf. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\" change\n-1️⃣ BEGINNER\n-12:00–13:00 — Inside break\n-13:00 - 15:00 - forecasted to be windy, coach recommended\n-\n-2️⃣ INTERMEDIATE\n-12:00–16:00 — Outside break\n-13:00 - 15:00 - forecasted to be windy, but up to your personal preference if you want to surf\n-\n-3️⃣ ADVANCED\n-12:00–16:00 — Outside break\n-13:00 - 15:00 - forecasted to be windy, but up to your personal preference if you want to surf\n-\n+1️⃣ ALL LEVELS\n+12:00–16:00 — 12-4pm is suitable, 1-3pm is forecasted to be windy, but up to your personal preference if you want to surf. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.",
+        "add a line break before the \"CAUTIONS\" section change\n+"
       ],
       "edit_failures": [
         {
@@ -34958,18 +34955,7 @@
           ]
         }
       ],
-      "failure_text": "I could not get a usable edit. The report is unchanged.\n\nReply to this message with \"retry\" to try again. To start again, reply here with \"cancel change\", then reply to the report or approval message with your request in your own words, ending in \"change\".",
-      "pending_feedback": [
-        {
-          "user_id": 941560570,
-          "chat_id": -1003835479548,
-          "update_id": 248715137,
-          "revision": 5,
-          "text": "add a line break before the \"CAUTIONS\" section change",
-          "reply_to_message_id": 273,
-          "ai_calls": 2
-        }
-      ]
+      "failure_text": "I could not get a usable edit. The report is unchanged.\n\nReply to this message with \"retry\" to try again. To start again, reply here with \"cancel change\", then reply to the report or approval message with your request in your own words, ending in \"change\"."
     }
   },
   "offset": 248715138,
