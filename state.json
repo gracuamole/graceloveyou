@@ -30962,7 +30962,9 @@
       ],
       "revision": 6,
       "status": "draft",
-      "draft_ids": [],
+      "draft_ids": [
+        277
+      ],
       "prompt_ids": [],
       "review_chat_id": -1003835479548,
       "manual_request_id": "47464570568",
@@ -34955,12 +34957,7 @@
           ]
         }
       ],
-      "failure_text": "I could not get a usable edit. The report is unchanged.\n\nReply to this message with \"retry\" to try again. To start again, reply here with \"cancel change\", then reply to the report or approval message with your request in your own words, ending in \"change\".",
-      "intent": {
-        "kind": "draft",
-        "chat_id": -1003835479548,
-        "text_sha256": "cd92251a8da087412df1e436d4eae93517f9838786982dec0894e66dfab2fe88"
-      }
+      "failure_text": "I could not get a usable edit. The report is unchanged.\n\nReply to this message with \"retry\" to try again. To start again, reply here with \"cancel change\", then reply to the report or approval message with your request in your own words, ending in \"change\"."
     }
   },
   "offset": 248715138,
