@@ -30961,7 +30961,7 @@
         "Forecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\n1️⃣ BEGINNER\n12:00–16:00 — Inside break\n13:00 - 15:00 - forecasted to be windy, coach recommended\n\n2️⃣ INTERMEDIATE\n12:00–16:00 — Outside break\n13:00 - 15:00 - forecasted to be windy, but up to your personal preference if you want to surf\n\n3️⃣ ADVANCED\n12:00–16:00 — Outside break\n13:00 - 15:00 - forecasted to be windy, but up to your personal preference if you want to surf\n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day."
       ],
       "revision": 3,
-      "status": "review",
+      "status": "revision_pending",
       "draft_ids": [
         262
       ],
@@ -34883,7 +34883,7 @@
         }
       ],
       "review_history": [],
-      "feedback": "intermediate should be 12-4pm change",
+      "feedback": "beginner should be 12-1pm change",
       "feedback_log": [
         {
           "user_id": 941560570,
@@ -34892,6 +34892,14 @@
           "revision": 1,
           "text": "intermediate should be 12-4pm change",
           "reply_to_message_id": 246
+        },
+        {
+          "user_id": 941560570,
+          "chat_id": -1003835479548,
+          "update_id": 248715134,
+          "revision": 3,
+          "text": "beginner should be 12-1pm change",
+          "reply_to_message_id": 262
         }
       ],
       "remembered_feedback": [
@@ -34917,17 +34925,27 @@
         "fd1ddbb0841380c26e3c97b685bd25ec467848c352019139047aca836dc572ba": {
           "ai_calls": 2
         }
-      }
+      },
+      "pending_feedback": [
+        {
+          "user_id": 941560570,
+          "chat_id": -1003835479548,
+          "update_id": 248715134,
+          "revision": 3,
+          "text": "beginner should be 12-1pm change",
+          "reply_to_message_id": 262
+        }
+      ]
     }
   },
-  "offset": 248715134,
+  "offset": 248715135,
   "started": true,
   "binding": [
     941560570,
     -1003835479548,
     -1004476747924
   ],
-  "last_update_outcome": "approved",
+  "last_update_outcome": "revision_pending",
   "outbox": {
     "forecast-error:2026-11-01": {
       "kind": "notice",
@@ -35344,6 +35362,14 @@
       "notice_ids": [
         256
       ]
+    },
+    "editing:248715134": {
+      "kind": "notice",
+      "status": "pending",
+      "parts": [
+        "I received your feedback. I’m asking the AI to update the report."
+      ],
+      "notice_ids": []
     }
   },
   "webhook_processed_ids": [
@@ -35448,7 +35474,8 @@
     248715130,
     248715131,
     248715132,
-    248715133
+    248715133,
+    248715134
   ],
   "manual_retest_requests": {
     "41192170935": {
