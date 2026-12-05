@@ -34996,7 +34996,7 @@
           ]
         }
       ],
-      "failure_text": "I could not get a usable edit. The report is unchanged.\n\nReply to this message with \"retry\" to try again. To start again, reply here with \"cancel change\", then reply to the report or approval message with your request in your own words, ending in \"change\".",
+      "failure_text": "I could not apply the suggested changes to the report. The report is unchanged.\n\nThere are no tries left for this request. To start again, reply here with \"cancel change\", then reply to the report or approval message with your request in your own words, ending in \"change\".",
       "pending_feedback": [
         {
           "user_id": 941560570,
@@ -35007,7 +35007,9 @@
           "reply_to_message_id": 282,
           "ai_calls": 4
         }
-      ]
+      ],
+      "revision_failed": true,
+      "recovery_hold": true
     }
   },
   "offset": 248715141,
