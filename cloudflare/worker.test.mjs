@@ -380,3 +380,138 @@ test('diagnostic distinguishes accepted messages and duplicate deliveries', asyn
   assert.match(output, /accepted and saved/);
   assert.match(output, /duplicate update/);
 });
+
+function receiptUpdate(f, id = 10, changes = {}) {
+  f.env.TELEGRAM_BOT_TOKEN = '123:BOT_SECRET';
+  return f.update(id, { message_id: id + 1000,
+    reply_to_message: { message_id: 100, from: { id: 123, is_bot: true } }, ...changes });
+}
+
+test('feedback receipt is sent from saved inbox before GitHub startup, in invoking thread only', async () => {
+  const f = fixture();
+  const update = receiptUpdate(f, 10, { message_thread_id: 7 });
+  f.responses.push(Response.json({ ok: true }));
+  await f.run('/telegram', update);
+  assert.equal(f.calls.length, 2);
+  const [url, options] = f.calls[0];
+  assert.equal(url, 'https://api.telegram.org/bot123:BOT_SECRET/sendMessage');
+  const body = JSON.parse(options.body);
+  assert.equal(body.chat_id, 42);
+  assert.equal(body.message_thread_id, 7);
+  assert.deepEqual(body.reply_parameters, { message_id: 1010, allow_sending_without_reply: true });
+  assert.match(body.text, /queued for checking/);
+  assert.equal(options.redirect, 'manual');
+  assert.match(f.calls[1][0], /^https:\/\/api.github.com\//);
+  assert.deepEqual((await (await f.run('/inbox')).json()).updates, [update]);
+});
+
+test('receipt finishes while GitHub dispatch is still blocked', async () => {
+  const f = fixture(), update = receiptUpdate(f), pending = [];
+  let releaseWake, sent = false;
+  const blocked = new Promise(resolve => { releaseWake = resolve; });
+  const worker = createWorker(async (url) => {
+    if (url.startsWith('https://api.telegram.org/')) {
+      assert.equal(f.sqlite.prepare('SELECT count(*) AS n FROM inbox').get().n, 1);
+      sent = true;
+      return Response.json({ ok: true });
+    }
+    await blocked;
+    return new Response(null, { status: 204 });
+  });
+  const response = await worker.fetch(new Request('https://surf.example/telegram', {
+    method: 'POST', headers: { 'X-Telegram-Bot-Api-Secret-Token': f.env.TELEGRAM_WEBHOOK_SECRET },
+    body: JSON.stringify(update),
+  }), f.env, { waitUntil: task => pending.push(task) });
+  assert.equal(response.status, 200);
+  assert.equal(sent, true);
+  releaseWake();
+  await Promise.all(pending);
+});
+
+test('concurrent duplicates and acknowledged redeliveries attempt only one receipt', async () => {
+  const f = fixture(), update = receiptUpdate(f);
+  f.responses.push(Response.json({ ok: true }));
+  await Promise.all([f.run('/telegram', update), f.run('/telegram', update)]);
+  await f.run('/ack', { ids: [10] });
+  await f.run('/telegram', update);
+  assert.equal(f.calls.filter(([url]) => url.includes('api.telegram.org')).length, 1);
+});
+
+test('receipt failure does not stop dispatch or lose feedback, and is not retried', async (t) => {
+  const logs = t.mock.method(console, 'warn', () => {});
+  for (const failure of [new Error('BOT_SECRET private text'), new Response(null, { status: 429 }),
+    new Response(null, { status: 302 }), Response.json({ ok: false, description: 'BOT_SECRET' })]) {
+    const f = fixture(), update = receiptUpdate(f);
+    f.responses.push(failure);
+    await f.run('/telegram', update);
+    await f.run('/telegram', update);
+    assert.equal(f.calls.length, 2);
+    assert.match(f.calls[1][0], /api.github.com/);
+    assert.deepEqual((await (await f.run('/inbox')).json()).updates, [update]);
+  }
+  assert.doesNotMatch(JSON.stringify(logs.mock.calls.map(c => c.arguments)), /BOT_SECRET|private text/);
+});
+
+test('receipt still sends if GitHub dispatch fails', async () => {
+  const f = fixture(), update = receiptUpdate(f);
+  f.responses.push(Response.json({ ok: true }), new Response(null, { status: 401 }));
+  await f.run('/telegram', update);
+  f.advance();
+  await f.worker.scheduled({}, f.env, {});
+  assert.equal(f.calls.filter(([url]) => url.includes('api.telegram.org')).length, 1);
+  assert.deepEqual((await (await f.run('/inbox')).json()).updates, [update]);
+});
+
+test('both reviewers can receive receipts for report or approval replies and case-insensitive retry', async () => {
+  for (const sender of [42, 99]) {
+    for (const text of ['remove wind change', 'remove wind remember change', 'Retry', 'RETRY']) {
+      const f = fixture();
+      f.env.OWNER_TELEGRAM_USER_ID = '99';
+      f.env.LEO_TELEGRAM_CHAT_ID = '-200';
+      const update = receiptUpdate(f, 10, { from: { id: sender }, text,
+        chat: { id: -200, type: 'supergroup' } });
+      f.responses.push(Response.json({ ok: true }));
+      await f.run('/telegram', update);
+      assert.equal(JSON.parse(f.calls[0][1].body).chat_id, -200);
+      assert.equal(f.calls.length, 2);
+    }
+  }
+});
+
+test('no receipts for non-feedback, other bots, people, forwards, or missing reply IDs', async () => {
+  for (const override of [
+    ...['correct', 'CORRECT', 'cancel change', 'Cancel Change', 'change', '/status', '/forget 1',
+      'hello', 'remove wind Change', 'note: wind change'].map(text => ({ text })),
+    { reply_to_message: undefined }, { message_id: undefined },
+    { reply_to_message: { message_id: 100, from: { id: 124, is_bot: true } } },
+    { reply_to_message: { message_id: 100, from: { id: 123, is_bot: false } } },
+    { reply_to_message: { message_id: 100, from: { id: 123, is_bot: true }, forward_origin: {} } },
+  ]) {
+    const f = fixture();
+    await f.run('/telegram', receiptUpdate(f, 10, override));
+    assert.equal(f.calls.filter(([url]) => url.includes('api.telegram.org')).length, 0);
+  }
+});
+
+test('authentication and durable-save failures never send a receipt', async () => {
+  for (const override of [{ from: { id: 88 } }, { forward_origin: {} },
+    { sender_chat: { id: -200 } }, { chat: { id: -222, type: 'supergroup' } }]) {
+    const f = fixture();
+    await f.run('/telegram', receiptUpdate(f, 10, override));
+    assert.equal(f.calls.length, 0);
+  }
+  const f = fixture(), update = receiptUpdate(f);
+  await f.run('/telegram', update, { 'X-Telegram-Bot-Api-Secret-Token': 'wrong' });
+  assert.equal(f.calls.length, 0);
+  f.env.DB = { prepare() { throw new Error('DB unavailable'); } };
+  assert.equal((await f.run('/telegram', update)).status, 503);
+  assert.equal(f.calls.length, 0);
+});
+
+test('absent Worker bot token preserves previous queue and dispatch behavior', async () => {
+  const f = fixture(), update = receiptUpdate(f);
+  delete f.env.TELEGRAM_BOT_TOKEN;
+  await f.run('/telegram', update);
+  assert.equal(f.calls.length, 1);
+  assert.match(f.calls[0][0], /api.github.com/);
+});

@@ -1,4 +1,4 @@
-// Free-tier Telegram inbox and GitHub wakeup only. No LLM or channel publishing here.
+// Durable Telegram inbox, receipt notices and GitHub wakeup. No LLM or channel publishing here.
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff' },
@@ -66,6 +66,40 @@ function groupIdRequest(update, env) {
 }
 
 export function createWorker(fetcher = globalThis.fetch, clock = Date.now) {
+  async function receipt(env, update) {
+    const message = update.message, text = message.text.trim();
+    const token = env.TELEGRAM_BOT_TOKEN;
+    const botId = typeof token === 'string' && token.match(/^([0-9]+):[A-Za-z0-9_-]+$/)?.[1];
+    const target = message.reply_to_message;
+    // Receipt only: GitHub remains responsible for current-version, expiry and
+    // pending-edit checks. Never imply that a queued reply is already accepted.
+    if (!botId || !target?.from?.is_bot || target.from.id !== Number(botId)
+        || !safeId(message.message_id) || message.message_id === 0
+        || target.forward_origin || text.startsWith('/') || text.startsWith('note:')
+        || text.toLowerCase() === 'cancel change'
+        || !(text.toLowerCase() === 'retry' || (/\bchange\s*$/.test(text) && text !== 'change'))) return;
+    try {
+      const response = await fetcher(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: message.chat.id,
+          text: 'I received your feedback. It’s queued for checking before I ask the AI to update the report.',
+          reply_parameters: { message_id: message.message_id, allow_sending_without_reply: true },
+          ...(message.message_thread_id ? { message_thread_id: message.message_thread_id } : {}),
+        }),
+        signal: AbortSignal.timeout(5000), redirect: 'manual',
+      });
+      if (!response.ok || (await response.json()).ok !== true) {
+        console.warn('Immediate feedback receipt could not be confirmed. Feedback remains queued.');
+      }
+    } catch {
+      // No automatic retry: Telegram may have delivered before a timeout. The
+      // ordinary GitHub acknowledgement still runs once the feedback is accepted.
+      // Never log the request URL (contains the token) or raw exception/body.
+      console.warn('Immediate feedback receipt could not be confirmed. Feedback remains queued.');
+    }
+  }
+
   async function wake(env, dailyDay = '') {
     const repo = env.GITHUB_REPOSITORY, workflow = env.GITHUB_WORKFLOW || 'surf-review.yml';
     if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo || '')
@@ -140,6 +174,10 @@ export function createWorker(fetcher = globalThis.fetch, clock = Date.now) {
             ? 'Surf webhook diagnostic v1: accepted and saved to inbox.'
             : 'Surf webhook diagnostic v1: duplicate update already saved or acknowledged.');
           if (saved.meta.changes) {
+            // The durable insert claims this update's ONE receipt attempt, even
+            // across simultaneous Telegram deliveries. It must precede sending.
+            // Neither GitHub dispatch latency/failure nor setup delays the receipt.
+            ctx.waitUntil(receipt(env, update));
             await env.DB.prepare('UPDATE control SET work_pending = 1, next_wake_at = 0 WHERE id = 1').run();
             ctx.waitUntil(wake(env));
           }
