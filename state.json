@@ -30962,7 +30962,6 @@
       ],
       "revision": 1,
       "status": "draft",
-      "apply_new_rules": true,
       "draft_ids": [],
       "prompt_ids": [],
       "review_chat_id": -1003835479548,
@@ -30994,7 +30993,17 @@
           "source_spot": "Old Man's / Batu Bolong"
         }
       ],
-      "memory_pending": true
+      "memory_pending": true,
+      "edit_failures": [
+        {
+          "revision": 1,
+          "reason": "other",
+          "detail": "Gemini revision HTTP 503: Service request failed; check service availability.",
+          "proposed_edit": null,
+          "truncated": false,
+          "feedback_update_ids": []
+        }
+      ]
     }
   },
   "offset": 248715127,
