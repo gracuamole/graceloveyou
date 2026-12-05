@@ -30958,16 +30958,12 @@
         "missing_inputs": []
       },
       "parts": [
-        "Forecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\n1️⃣ ALL LEVELS\n12:00 PM–4:00 PM — suitable for all levels. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n\n1:00 PM–3:00 PM - forecasted to be windy, but up to your personal preference if you want to surf.\n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day.\n- be careful of grace"
+        "Forecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\n1️⃣ ALL LEVELS\n12:00 PM–4:00 PM — suitable for all levels. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n\n1:00 PM–3:00 PM - forecasted to be windy, but up to your personal preference if you want to surf.\n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day.\n- be careful of leo"
       ],
-      "revision": 8,
-      "status": "revision_pending",
-      "draft_ids": [
-        291
-      ],
-      "prompt_ids": [
-        292
-      ],
+      "revision": 9,
+      "status": "draft",
+      "draft_ids": [],
+      "prompt_ids": [],
       "review_chat_id": -1003835479548,
       "manual_request_id": "47464570568",
       "publication_history": [
@@ -34979,7 +34975,8 @@
         "delete the 3 levels and combine it into 1 level, saying \"ALL LEVELS: 12-4pm is suitable, 1-3pm is forecasted to be windy, but up to your personal preference if you want to surf. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\" change\n-1️⃣ BEGINNER\n-12:00–13:00 — Inside break\n-13:00 - 15:00 - forecasted to be windy, coach recommended\n-\n-2️⃣ INTERMEDIATE\n-12:00–16:00 — Outside break\n-13:00 - 15:00 - forecasted to be windy, but up to your personal preference if you want to surf\n-\n-3️⃣ ADVANCED\n-12:00–16:00 — Outside break\n-13:00 - 15:00 - forecasted to be windy, but up to your personal preference if you want to surf\n-\n+1️⃣ ALL LEVELS\n+12:00–16:00 — 12-4pm is suitable, 1-3pm is forecasted to be windy, but up to your personal preference if you want to surf. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.",
         "add a line break before the \"CAUTIONS\" section change\n+",
         "TEST DRAFT 2026-12-06 v6 (1/1)\n\nForecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\n ALL LEVELS\n12:00 PM–4:00 PM — suitable for all levels. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n\n1:00 PM–3:00 PM - forecasted to be windy, but up to your personal preference if you want to surf. \n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day.\n\nchange\n-12:00–16:00 — 12-4pm is suitable, 1-3pm is forecasted to be windy, but up to your personal preference if you want to surf. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n+12:00 PM–4:00 PM — suitable for all levels. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n+\n+1:00 PM–3:00 PM - forecasted to be windy, but up to your personal preference if you want to surf.",
-        "add to CAUTIONS \"be careful of grace\" change\n+- be careful of grace"
+        "add to CAUTIONS \"be careful of grace\" change\n+- be careful of grace",
+        "add cautions \"be careful of leo\" change\n-- be careful of grace\n+- be careful of leo"
       ],
       "edit_failures": [
         {
@@ -35039,18 +35036,7 @@
           "update_id": 248715142
         }
       ],
-      "feedback": "add cautions \"be careful of leo\" change",
-      "pending_feedback": [
-        {
-          "user_id": 941560570,
-          "chat_id": -1003835479548,
-          "update_id": 248715144,
-          "revision": 8,
-          "text": "add cautions \"be careful of leo\" change",
-          "reply_to_message_id": 292,
-          "ai_calls": 2
-        }
-      ]
+      "feedback": "add cautions \"be careful of leo\" change"
     }
   },
   "offset": 248715145,
