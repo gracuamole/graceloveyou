@@ -34947,6 +34947,18 @@
           "reply_to_message_id": 267,
           "ai_calls": 1
         }
+      ],
+      "edit_failures": [
+        {
+          "revision": 4,
+          "reason": "other",
+          "detail": "Gemini revision HTTP 503: Service request failed; check service availability.",
+          "proposed_edit": null,
+          "truncated": false,
+          "feedback_update_ids": [
+            248715135
+          ]
+        }
       ]
     }
   },
