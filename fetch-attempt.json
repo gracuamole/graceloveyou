@@ -6973,6 +6973,686 @@
               ]
             }
           }
+        },
+        "0f6bc6438a4d0ee5d5e686b3c55435798f3c756ec01bfe8d8ccf508ac36655ef": {
+          "spec": {
+            "endpoint": "wind",
+            "params": {
+              "cacheEnabled": "true",
+              "days": "3",
+              "intervalHours": "1",
+              "spotId": "605112930a374f33cf5f8f05",
+              "units[windSpeed]": "KTS"
+            }
+          },
+          "captured": 1796497707.6616073,
+          "data": {
+            "associated": {
+              "units": {
+                "windSpeed": "KTS"
+              },
+              "utcOffset": 8,
+              "location": {
+                "lat": -8.658239153703311,
+                "lon": 115.1275
+              },
+              "runInitializationTimestamp": 1796450400,
+              "windStation": null,
+              "lastObserved": null
+            },
+            "data": {
+              "wind": [
+                {
+                  "timestamp": 1796486400,
+                  "utcOffset": 8,
+                  "speed": 2.60082,
+                  "direction": 103.63388,
+                  "directionType": "Offshore",
+                  "gust": 4.49257,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796490000,
+                  "utcOffset": 8,
+                  "speed": 1.76069,
+                  "direction": 110.66083,
+                  "directionType": "Cross-shore",
+                  "gust": 3.90126,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796493600,
+                  "utcOffset": 8,
+                  "speed": 1.67983,
+                  "direction": 90.48253,
+                  "directionType": "Offshore",
+                  "gust": 3.30493,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796497200,
+                  "utcOffset": 8,
+                  "speed": 2.08586,
+                  "direction": 69.30974,
+                  "directionType": "Offshore",
+                  "gust": 2.9193,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796500800,
+                  "utcOffset": 8,
+                  "speed": 2.38815,
+                  "direction": 79.05189,
+                  "directionType": "Offshore",
+                  "gust": 3.11325,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796504400,
+                  "utcOffset": 8,
+                  "speed": 2.79026,
+                  "direction": 80.0928,
+                  "directionType": "Offshore",
+                  "gust": 3.49957,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796508000,
+                  "utcOffset": 8,
+                  "speed": 2.435,
+                  "direction": 68.71173,
+                  "directionType": "Offshore",
+                  "gust": 2.91612,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796511600,
+                  "utcOffset": 8,
+                  "speed": 2.81922,
+                  "direction": 76.91488,
+                  "directionType": "Offshore",
+                  "gust": 3.69991,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796515200,
+                  "utcOffset": 8,
+                  "speed": 3.45724,
+                  "direction": 83.4116,
+                  "directionType": "Offshore",
+                  "gust": 4.48469,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796518800,
+                  "utcOffset": 8,
+                  "speed": 5.08835,
+                  "direction": 112.81957,
+                  "directionType": "Cross-shore",
+                  "gust": 6.22298,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796522400,
+                  "utcOffset": 8,
+                  "speed": 6.44397,
+                  "direction": 112.57795,
+                  "directionType": "Cross-shore",
+                  "gust": 6.83147,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796526000,
+                  "utcOffset": 8,
+                  "speed": 6.32528,
+                  "direction": 117.16307,
+                  "directionType": "Cross-shore",
+                  "gust": 6.62222,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796529600,
+                  "utcOffset": 8,
+                  "speed": 7.00992,
+                  "direction": 134.56685,
+                  "directionType": "Cross-shore",
+                  "gust": 7.00992,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796533200,
+                  "utcOffset": 8,
+                  "speed": 8.32694,
+                  "direction": 150.10532,
+                  "directionType": "Cross-shore",
+                  "gust": 8.38384,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796536800,
+                  "utcOffset": 8,
+                  "speed": 9.31013,
+                  "direction": 156.40745,
+                  "directionType": "Cross-shore",
+                  "gust": 9.31013,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796540400,
+                  "utcOffset": 8,
+                  "speed": 8.7287,
+                  "direction": 158.31659,
+                  "directionType": "Cross-shore",
+                  "gust": 8.7287,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796544000,
+                  "utcOffset": 8,
+                  "speed": 7.40689,
+                  "direction": 150.75309,
+                  "directionType": "Cross-shore",
+                  "gust": 7.40689,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796547600,
+                  "utcOffset": 8,
+                  "speed": 6.6265,
+                  "direction": 134.41815,
+                  "directionType": "Cross-shore",
+                  "gust": 6.9985,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796551200,
+                  "utcOffset": 8,
+                  "speed": 6.50588,
+                  "direction": 128.80209,
+                  "directionType": "Cross-shore",
+                  "gust": 7.19233,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796554800,
+                  "utcOffset": 8,
+                  "speed": 7.32722,
+                  "direction": 131.69532,
+                  "directionType": "Cross-shore",
+                  "gust": 7.99601,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796558400,
+                  "utcOffset": 8,
+                  "speed": 7.39049,
+                  "direction": 127.68814,
+                  "directionType": "Cross-shore",
+                  "gust": 8.94643,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796562000,
+                  "utcOffset": 8,
+                  "speed": 6.45388,
+                  "direction": 120.86535,
+                  "directionType": "Cross-shore",
+                  "gust": 7.9701,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796565600,
+                  "utcOffset": 8,
+                  "speed": 4.59766,
+                  "direction": 106.80816,
+                  "directionType": "Offshore",
+                  "gust": 6.02602,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796569200,
+                  "utcOffset": 8,
+                  "speed": 2.84421,
+                  "direction": 134.97404,
+                  "directionType": "Cross-shore",
+                  "gust": 4.30988,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796572800,
+                  "utcOffset": 8,
+                  "speed": 1.32341,
+                  "direction": 172.40031,
+                  "directionType": "Onshore",
+                  "gust": 2.3588,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796576400,
+                  "utcOffset": 8,
+                  "speed": 0.97193,
+                  "direction": 81.04443,
+                  "directionType": "Offshore",
+                  "gust": 1.55536,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796580000,
+                  "utcOffset": 8,
+                  "speed": 1.28063,
+                  "direction": 1.62706,
+                  "directionType": "Offshore",
+                  "gust": 1.36075,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796583600,
+                  "utcOffset": 8,
+                  "speed": 0.8615,
+                  "direction": 345.22342,
+                  "directionType": "Offshore",
+                  "gust": 1.22214,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796587200,
+                  "utcOffset": 8,
+                  "speed": 0.90615,
+                  "direction": 338.188,
+                  "directionType": "Cross-shore",
+                  "gust": 1.38077,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796590800,
+                  "utcOffset": 8,
+                  "speed": 3.44248,
+                  "direction": 4.07289,
+                  "directionType": "Offshore",
+                  "gust": 3.44248,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796594400,
+                  "utcOffset": 8,
+                  "speed": 3.10567,
+                  "direction": 357.33148,
+                  "directionType": "Offshore",
+                  "gust": 3.10567,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796598000,
+                  "utcOffset": 8,
+                  "speed": 2.67163,
+                  "direction": 9.75048,
+                  "directionType": "Offshore",
+                  "gust": 2.67163,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796601600,
+                  "utcOffset": 8,
+                  "speed": 3.23636,
+                  "direction": 21.99818,
+                  "directionType": "Offshore",
+                  "gust": 3.32126,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796605200,
+                  "utcOffset": 8,
+                  "speed": 2.37759,
+                  "direction": 37.15663,
+                  "directionType": "Offshore",
+                  "gust": 3.11289,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796608800,
+                  "utcOffset": 8,
+                  "speed": 1.73217,
+                  "direction": 92.12264,
+                  "directionType": "Offshore",
+                  "gust": 3.31955,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796612400,
+                  "utcOffset": 8,
+                  "speed": 3.27914,
+                  "direction": 149.74925,
+                  "directionType": "Cross-shore",
+                  "gust": 3.69331,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796616000,
+                  "utcOffset": 8,
+                  "speed": 4.39021,
+                  "direction": 147.51142,
+                  "directionType": "Cross-shore",
+                  "gust": 5.83249,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796619600,
+                  "utcOffset": 8,
+                  "speed": 4.57821,
+                  "direction": 137.05672,
+                  "directionType": "Cross-shore",
+                  "gust": 6.80494,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796623200,
+                  "utcOffset": 8,
+                  "speed": 5.56312,
+                  "direction": 126.01643,
+                  "directionType": "Cross-shore",
+                  "gust": 7.79412,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796626800,
+                  "utcOffset": 8,
+                  "speed": 5.52517,
+                  "direction": 126.10901,
+                  "directionType": "Cross-shore",
+                  "gust": 7.01607,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796630400,
+                  "utcOffset": 8,
+                  "speed": 5.74144,
+                  "direction": 133.10397,
+                  "directionType": "Cross-shore",
+                  "gust": 6.60907,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796634000,
+                  "utcOffset": 8,
+                  "speed": 5.0646,
+                  "direction": 138.79927,
+                  "directionType": "Cross-shore",
+                  "gust": 5.63748,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796637600,
+                  "utcOffset": 8,
+                  "speed": 4.34922,
+                  "direction": 152.5609,
+                  "directionType": "Cross-shore",
+                  "gust": 5.24838,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796641200,
+                  "utcOffset": 8,
+                  "speed": 4.44977,
+                  "direction": 142.22606,
+                  "directionType": "Cross-shore",
+                  "gust": 5.63715,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796644800,
+                  "utcOffset": 8,
+                  "speed": 2.71151,
+                  "direction": 106.16796,
+                  "directionType": "Offshore",
+                  "gust": 4.86587,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796648400,
+                  "utcOffset": 8,
+                  "speed": 4.83763,
+                  "direction": 11.37618,
+                  "directionType": "Offshore",
+                  "gust": 7.38809,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796652000,
+                  "utcOffset": 8,
+                  "speed": 8.22049,
+                  "direction": 352.29225,
+                  "directionType": "Offshore",
+                  "gust": 9.71946,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796655600,
+                  "utcOffset": 8,
+                  "speed": 7.43215,
+                  "direction": 3.88808,
+                  "directionType": "Offshore",
+                  "gust": 8.77034,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796659200,
+                  "utcOffset": 8,
+                  "speed": 6.13886,
+                  "direction": 22.11905,
+                  "directionType": "Offshore",
+                  "gust": 6.85462,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796662800,
+                  "utcOffset": 8,
+                  "speed": 5.7096,
+                  "direction": 31.49783,
+                  "directionType": "Offshore",
+                  "gust": 6.48717,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796666400,
+                  "utcOffset": 8,
+                  "speed": 5.38237,
+                  "direction": 33.8913,
+                  "directionType": "Offshore",
+                  "gust": 6.42766,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796670000,
+                  "utcOffset": 8,
+                  "speed": 5.30814,
+                  "direction": 33.66896,
+                  "directionType": "Offshore",
+                  "gust": 6.62038,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796673600,
+                  "utcOffset": 8,
+                  "speed": 5.35497,
+                  "direction": 55.32824,
+                  "directionType": "Offshore",
+                  "gust": 7.0311,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796677200,
+                  "utcOffset": 8,
+                  "speed": 5.98694,
+                  "direction": 68.20643,
+                  "directionType": "Offshore",
+                  "gust": 8.20716,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796680800,
+                  "utcOffset": 8,
+                  "speed": 5.37832,
+                  "direction": 77.78263,
+                  "directionType": "Offshore",
+                  "gust": 7.81867,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796684400,
+                  "utcOffset": 8,
+                  "speed": 4.38783,
+                  "direction": 79.80618,
+                  "directionType": "Offshore",
+                  "gust": 6.60907,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796688000,
+                  "utcOffset": 8,
+                  "speed": 3.36399,
+                  "direction": 76.67246,
+                  "directionType": "Offshore",
+                  "gust": 4.86422,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796691600,
+                  "utcOffset": 8,
+                  "speed": 4.62435,
+                  "direction": 101.38007,
+                  "directionType": "Offshore",
+                  "gust": 6.03146,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796695200,
+                  "utcOffset": 8,
+                  "speed": 5.46348,
+                  "direction": 109.92266,
+                  "directionType": "Offshore",
+                  "gust": 6.02594,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796698800,
+                  "utcOffset": 8,
+                  "speed": 6.39381,
+                  "direction": 131.03316,
+                  "directionType": "Cross-shore",
+                  "gust": 6.39381,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796702400,
+                  "utcOffset": 8,
+                  "speed": 6.93166,
+                  "direction": 150.26694,
+                  "directionType": "Cross-shore",
+                  "gust": 6.93166,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796706000,
+                  "utcOffset": 8,
+                  "speed": 7.36485,
+                  "direction": 157.59077,
+                  "directionType": "Cross-shore",
+                  "gust": 7.36485,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796709600,
+                  "utcOffset": 8,
+                  "speed": 7.24252,
+                  "direction": 154.17171,
+                  "directionType": "Cross-shore",
+                  "gust": 7.24252,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796713200,
+                  "utcOffset": 8,
+                  "speed": 6.36555,
+                  "direction": 157.77385,
+                  "directionType": "Cross-shore",
+                  "gust": 6.36555,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796716800,
+                  "utcOffset": 8,
+                  "speed": 7.50475,
+                  "direction": 156.00212,
+                  "directionType": "Cross-shore",
+                  "gust": 7.50475,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796720400,
+                  "utcOffset": 8,
+                  "speed": 7.40233,
+                  "direction": 150.12483,
+                  "directionType": "Cross-shore",
+                  "gust": 7.40233,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796724000,
+                  "utcOffset": 8,
+                  "speed": 6.67029,
+                  "direction": 135.51156,
+                  "directionType": "Cross-shore",
+                  "gust": 7.60729,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796727600,
+                  "utcOffset": 8,
+                  "speed": 6.11822,
+                  "direction": 128.53862,
+                  "directionType": "Cross-shore",
+                  "gust": 7.82768,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796731200,
+                  "utcOffset": 8,
+                  "speed": 5.8502,
+                  "direction": 119.09781,
+                  "directionType": "Cross-shore",
+                  "gust": 7.78127,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796734800,
+                  "utcOffset": 8,
+                  "speed": 4.41706,
+                  "direction": 117.25478,
+                  "directionType": "Cross-shore",
+                  "gust": 6.22534,
+                  "optimalScore": 2
+                },
+                {
+                  "timestamp": 1796738400,
+                  "utcOffset": 8,
+                  "speed": 5.86707,
+                  "direction": 128.63533,
+                  "directionType": "Cross-shore",
+                  "gust": 7.21738,
+                  "optimalScore": 0
+                },
+                {
+                  "timestamp": 1796742000,
+                  "utcOffset": 8,
+                  "speed": 4.52362,
+                  "direction": 121.62648,
+                  "directionType": "Cross-shore",
+                  "gust": 6.02931,
+                  "optimalScore": 2
+                }
+              ]
+            }
+          }
         }
       },
       "requests": {
@@ -7024,26 +7704,11 @@
           }
         }
       },
-      "failed": {
-        "605112930a374f33cf5f8f05:wind": {
-          "endpoint": "wind",
-          "params": {
-            "cacheEnabled": "true",
-            "days": "3",
-            "intervalHours": "1",
-            "spotId": "605112930a374f33cf5f8f05",
-            "units[windSpeed]": "KTS"
-          }
-        }
-      },
+      "failed": {},
       "closed": false,
       "alternates": {}
     }
   },
-  "cooldowns": {
-    "605112930a374f33cf5f8f05:wind": {
-      "until": 1796497999.702996
-    }
-  },
+  "cooldowns": {},
   "last_request": 1796497699.7029958
 }
