@@ -34984,6 +34984,16 @@
           "feedback_update_ids": [
             248715140
           ]
+        },
+        {
+          "revision": 7,
+          "reason": "other",
+          "detail": "Gemini revision HTTP 503: Service request failed; check service availability.",
+          "proposed_edit": "```json\n[\n  {\"id\": \"P0L5\", \"new\": [\"1️⃣ BEGINNER\", \"12:00 PM–4:00 PM — Inside break\", \"1:00 PM–3:00 PM - forecasted to be windy, coach recommended\"]},\n  {\"id\": \"P0L6\", \"new\": []},\n  {\"id\": \"P0L7\", \"new\": []},\n  {\"id\": \"P0L8\", \"new\": []}\n]\n```",
+          "truncated": false,
+          "feedback_update_ids": [
+            248715140
+          ]
         }
       ],
       "failure_text": "I could not get a usable edit. The report is unchanged.\n\nReply to this message with \"retry\" to try again. To start again, reply here with \"cancel change\", then reply to the report or approval message with your request in your own words, ending in \"change\".",
