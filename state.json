@@ -30961,7 +30961,7 @@
         "Forecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\n1️⃣ ALL LEVELS\n12:00 PM–4:00 PM — suitable for all levels. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n\n1:00 PM–3:00 PM - forecasted to be windy, but up to your personal preference if you want to surf.\n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day.\n- be careful of grace"
       ],
       "revision": 8,
-      "status": "review",
+      "status": "revision_pending",
       "draft_ids": [
         291
       ],
@@ -34940,6 +34940,14 @@
           "revision": 7,
           "text": "add to CAUTIONS \"be careful of grace\" change",
           "reply_to_message_id": 281
+        },
+        {
+          "user_id": 941560570,
+          "chat_id": -1003835479548,
+          "update_id": 248715144,
+          "revision": 8,
+          "text": "add cautions \"be careful of leo\" change",
+          "reply_to_message_id": 292
         }
       ],
       "remembered_feedback": [
@@ -35031,10 +35039,20 @@
           "update_id": 248715142
         }
       ],
-      "feedback": "add to CAUTIONS \"be careful of grace\" change"
+      "feedback": "add cautions \"be careful of leo\" change",
+      "pending_feedback": [
+        {
+          "user_id": 941560570,
+          "chat_id": -1003835479548,
+          "update_id": 248715144,
+          "revision": 8,
+          "text": "add cautions \"be careful of leo\" change",
+          "reply_to_message_id": 292
+        }
+      ]
     }
   },
-  "offset": 248715144,
+  "offset": 248715145,
   "started": true,
   "binding": [
     941560570,
@@ -35528,6 +35546,14 @@
       "notice_ids": [
         290
       ]
+    },
+    "editing:248715144": {
+      "kind": "notice",
+      "status": "pending",
+      "parts": [
+        "I received your feedback. I’m asking the AI to update the report."
+      ],
+      "notice_ids": []
     }
   },
   "webhook_processed_ids": [
@@ -35642,7 +35668,8 @@
     248715140,
     248715141,
     248715142,
-    248715143
+    248715143,
+    248715144
   ],
   "manual_retest_requests": {
     "41192170935": {
