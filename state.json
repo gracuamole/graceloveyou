@@ -30961,7 +30961,7 @@
         "Forecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\n1️⃣ ALL LEVELS\n12:00–16:00 — 12-4pm is suitable, 1-3pm is forecasted to be windy, but up to your personal preference if you want to surf. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day."
       ],
       "revision": 6,
-      "status": "review",
+      "status": "revision_pending",
       "draft_ids": [
         277
       ],
@@ -34883,7 +34883,7 @@
         }
       ],
       "review_history": [],
-      "feedback": "add a line break before the \"CAUTIONS\" section change",
+      "feedback": "TEST DRAFT 2026-12-06 v6 (1/1)\n\nForecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\n ALL LEVELS\n12:00 PM–4:00 PM — suitable for all levels. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n\n1:00 PM–3:00 PM - forecasted to be windy, but up to your personal preference if you want to surf. \n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day.\n\nchange",
       "feedback_log": [
         {
           "user_id": 941560570,
@@ -34916,6 +34916,14 @@
           "revision": 5,
           "text": "add a line break before the \"CAUTIONS\" section change",
           "reply_to_message_id": 273
+        },
+        {
+          "user_id": 941560570,
+          "chat_id": -1003835479548,
+          "update_id": 248715138,
+          "revision": 6,
+          "text": "TEST DRAFT 2026-12-06 v6 (1/1)\n\nForecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\n ALL LEVELS\n12:00 PM–4:00 PM — suitable for all levels. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n\n1:00 PM–3:00 PM - forecasted to be windy, but up to your personal preference if you want to surf. \n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day.\n\nchange",
+          "reply_to_message_id": 277
         }
       ],
       "remembered_feedback": [
@@ -34959,10 +34967,20 @@
           ]
         }
       ],
-      "failure_text": "I could not get a usable edit. The report is unchanged.\n\nReply to this message with \"retry\" to try again. To start again, reply here with \"cancel change\", then reply to the report or approval message with your request in your own words, ending in \"change\"."
+      "failure_text": "I could not get a usable edit. The report is unchanged.\n\nReply to this message with \"retry\" to try again. To start again, reply here with \"cancel change\", then reply to the report or approval message with your request in your own words, ending in \"change\".",
+      "pending_feedback": [
+        {
+          "user_id": 941560570,
+          "chat_id": -1003835479548,
+          "update_id": 248715138,
+          "revision": 6,
+          "text": "TEST DRAFT 2026-12-06 v6 (1/1)\n\nForecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\n ALL LEVELS\n12:00 PM–4:00 PM — suitable for all levels. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n\n1:00 PM–3:00 PM - forecasted to be windy, but up to your personal preference if you want to surf. \n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day.\n\nchange",
+          "reply_to_message_id": 277
+        }
+      ]
     }
   },
-  "offset": 248715138,
+  "offset": 248715139,
   "started": true,
   "binding": [
     941560570,
@@ -35426,6 +35444,14 @@
       "notice_ids": [
         276
       ]
+    },
+    "editing:248715138": {
+      "kind": "notice",
+      "status": "pending",
+      "parts": [
+        "I received your feedback. I’m asking the AI to update the report."
+      ],
+      "notice_ids": []
     }
   },
   "webhook_processed_ids": [
@@ -35534,7 +35560,8 @@
     248715134,
     248715135,
     248715136,
-    248715137
+    248715137,
+    248715138
   ],
   "manual_retest_requests": {
     "41192170935": {
