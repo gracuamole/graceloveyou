@@ -34957,7 +34957,12 @@
           ]
         }
       ],
-      "failure_text": "I could not get a usable edit. The report is unchanged.\n\nReply to this message with \"retry\" to try again. To start again, reply here with \"cancel change\", then reply to the report or approval message with your request in your own words, ending in \"change\"."
+      "failure_text": "I could not get a usable edit. The report is unchanged.\n\nReply to this message with \"retry\" to try again. To start again, reply here with \"cancel change\", then reply to the report or approval message with your request in your own words, ending in \"change\".",
+      "intent": {
+        "kind": "prompt",
+        "chat_id": -1003835479548,
+        "text_sha256": "9ae2a24a6972507a1057f26722a16308f97a4bb9600654bc6bc20d8fd74cb3aa"
+      }
     }
   },
   "offset": 248715138,
