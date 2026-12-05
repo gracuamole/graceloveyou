@@ -31013,14 +31013,14 @@
       ]
     }
   },
-  "offset": 248715129,
+  "offset": 248715130,
   "started": true,
   "binding": [
     941560570,
     -1003835479548,
     -1004476747924
   ],
-  "last_update_outcome": "memory_requested",
+  "last_update_outcome": "memory_forgotten",
   "outbox": {
     "forecast-error:2026-11-01": {
       "kind": "notice",
@@ -31417,6 +31417,14 @@
       "notice_ids": [
         252
       ]
+    },
+    "forget:-1003835479548:248715129": {
+      "kind": "notice",
+      "status": "pending",
+      "parts": [
+        "Remembered feedback 5 will no longer be applied to new reports."
+      ],
+      "notice_ids": []
     }
   },
   "webhook_processed_ids": [
@@ -31516,7 +31524,8 @@
     248715125,
     248715126,
     248715127,
-    248715128
+    248715128,
+    248715129
   ],
   "manual_retest_requests": {
     "41192170935": {
@@ -31632,10 +31641,12 @@
         "text": "Intermedia 10:00AM-6:00PM outside breaks remember change",
         "reply_to_message_id": 197,
         "id": 5,
-        "active": true,
+        "active": false,
         "source_date": "2026-11-16",
         "source_revision": 3,
-        "source_spot": "Old Man's / Batu Bolong"
+        "source_spot": "Old Man's / Batu Bolong",
+        "forgotten_by": 941560570,
+        "forgotten_update_id": 248715129
       }
     ]
   },
