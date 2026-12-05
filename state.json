@@ -35010,11 +35010,9 @@
       ],
       "revision_failed": true,
       "recovery_hold": true,
-      "intent": {
-        "kind": "failure",
-        "chat_id": -1003835479548,
-        "text_sha256": "0386f05cbdf7801f6becdcd3aaa01d3a536c4c2fc87193ec0efcb85b4a63a3d0"
-      }
+      "failure_ids": [
+        286
+      ]
     }
   },
   "offset": 248715141,
