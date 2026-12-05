@@ -30958,16 +30958,12 @@
         "missing_inputs": []
       },
       "parts": [
-        "Forecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\n1️⃣ BEGINNER\n12:00–16:00 — Inside break\n13:00 - 15:00 - forecasted to be windy, coach recommended\n\n2️⃣ INTERMEDIATE\n12:00–16:00 — Outside break\n13:00 - 15:00 - forecasted to be windy, but up to your personal preference if you want to surf\n\n3️⃣ ADVANCED\n12:00–16:00 — Outside break\n13:00 - 15:00 - forecasted to be windy, but up to your personal preference if you want to surf\n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day."
+        "Forecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\n1️⃣ BEGINNER\n12:00–13:00 — Inside break\n13:00 - 15:00 - forecasted to be windy, coach recommended\n\n2️⃣ INTERMEDIATE\n12:00–16:00 — Outside break\n13:00 - 15:00 - forecasted to be windy, but up to your personal preference if you want to surf\n\n3️⃣ ADVANCED\n12:00–16:00 — Outside break\n13:00 - 15:00 - forecasted to be windy, but up to your personal preference if you want to surf\n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day."
       ],
-      "revision": 3,
-      "status": "revision_pending",
-      "draft_ids": [
-        262
-      ],
-      "prompt_ids": [
-        263
-      ],
+      "revision": 4,
+      "status": "draft",
+      "draft_ids": [],
+      "prompt_ids": [],
       "review_chat_id": -1003835479548,
       "manual_request_id": "47464570568",
       "publication_history": [
@@ -34926,16 +34922,8 @@
           "ai_calls": 2
         }
       },
-      "pending_feedback": [
-        {
-          "user_id": 941560570,
-          "chat_id": -1003835479548,
-          "update_id": 248715134,
-          "revision": 3,
-          "text": "beginner should be 12-1pm change",
-          "reply_to_message_id": 262,
-          "ai_calls": 2
-        }
+      "reasoning_edits": [
+        "beginner should be 12-1pm change\n-12:00–16:00 — Inside break\n+12:00–13:00 — Inside break"
       ]
     }
   },
