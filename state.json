@@ -30961,7 +30961,7 @@
         "Forecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\n1️⃣ ALL LEVELS\n12:00 PM–4:00 PM — suitable for all levels. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n\n1:00 PM–3:00 PM - forecasted to be windy, but up to your personal preference if you want to surf.\n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day."
       ],
       "revision": 7,
-      "status": "review",
+      "status": "revision_pending",
       "draft_ids": [
         281
       ],
@@ -34883,7 +34883,7 @@
         }
       ],
       "review_history": [],
-      "feedback": "TEST DRAFT 2026-12-06 v6 (1/1)\n\nForecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\n ALL LEVELS\n12:00 PM–4:00 PM — suitable for all levels. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n\n1:00 PM–3:00 PM - forecasted to be windy, but up to your personal preference if you want to surf. \n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day.\n\nchange",
+      "feedback": "TEST DRAFT 2026-12-06 v7 (1/1)\n\nForecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\nALL LEVELS\n12:00 PM–4:00 PM — suitable for all levels. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n\n1:00 PM–3:00 PM - forecasted to be windy, but up to your personal preference if you want to surf.\n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day.\n\nchange",
       "feedback_log": [
         {
           "user_id": 941560570,
@@ -34924,6 +34924,14 @@
           "revision": 6,
           "text": "TEST DRAFT 2026-12-06 v6 (1/1)\n\nForecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\n ALL LEVELS\n12:00 PM–4:00 PM — suitable for all levels. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n\n1:00 PM–3:00 PM - forecasted to be windy, but up to your personal preference if you want to surf. \n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day.\n\nchange",
           "reply_to_message_id": 277
+        },
+        {
+          "user_id": 941560570,
+          "chat_id": -1003835479548,
+          "update_id": 248715140,
+          "revision": 7,
+          "text": "TEST DRAFT 2026-12-06 v7 (1/1)\n\nForecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\nALL LEVELS\n12:00 PM–4:00 PM — suitable for all levels. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n\n1:00 PM–3:00 PM - forecasted to be windy, but up to your personal preference if you want to surf.\n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day.\n\nchange",
+          "reply_to_message_id": 282
         }
       ],
       "remembered_feedback": [
@@ -34968,17 +34976,27 @@
           ]
         }
       ],
-      "failure_text": "I could not get a usable edit. The report is unchanged.\n\nReply to this message with \"retry\" to try again. To start again, reply here with \"cancel change\", then reply to the report or approval message with your request in your own words, ending in \"change\"."
+      "failure_text": "I could not get a usable edit. The report is unchanged.\n\nReply to this message with \"retry\" to try again. To start again, reply here with \"cancel change\", then reply to the report or approval message with your request in your own words, ending in \"change\".",
+      "pending_feedback": [
+        {
+          "user_id": 941560570,
+          "chat_id": -1003835479548,
+          "update_id": 248715140,
+          "revision": 7,
+          "text": "TEST DRAFT 2026-12-06 v7 (1/1)\n\nForecast date: 6 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder all day\n\nALL LEVELS\n12:00 PM–4:00 PM — suitable for all levels. For beginners, recommended to go inside break, while for intermediate/advanced, outside break is suitable.\n\n1:00 PM–3:00 PM - forecasted to be windy, but up to your personal preference if you want to surf.\n\n⚠️ CAUTIONS\n- Conditions may become windy later in the day.\n\nchange",
+          "reply_to_message_id": 282
+        }
+      ]
     }
   },
-  "offset": 248715140,
+  "offset": 248715141,
   "started": true,
   "binding": [
     941560570,
     -1003835479548,
     -1004476747924
   ],
-  "last_update_outcome": "ignored_text",
+  "last_update_outcome": "revision_pending",
   "outbox": {
     "forecast-error:2026-11-01": {
       "kind": "notice",
@@ -35445,6 +35463,14 @@
       "notice_ids": [
         280
       ]
+    },
+    "editing:248715140": {
+      "kind": "notice",
+      "status": "pending",
+      "parts": [
+        "I received your feedback. I’m asking the AI to update the report."
+      ],
+      "notice_ids": []
     }
   },
   "webhook_processed_ids": [
@@ -35555,7 +35581,8 @@
     248715136,
     248715137,
     248715138,
-    248715139
+    248715139,
+    248715140
   ],
   "manual_retest_requests": {
     "41192170935": {
