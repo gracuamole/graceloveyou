@@ -31385,7 +31385,12 @@
       "parts": [
         "I could not apply the saved feedback to the new draft. Nothing was published. Use /memory to check saved instructions. If one needs changing, use /forget with its number and give the new wording when the draft arrives."
       ],
-      "notice_ids": []
+      "notice_ids": [],
+      "intent": {
+        "kind": "notice",
+        "chat_id": -1003835479548,
+        "text_sha256": "fd5c71f4eb52bf2ab752f42e08eae4841fc272ce009ed15d51372f2ffb7ce841"
+      }
     }
   },
   "webhook_processed_ids": [
