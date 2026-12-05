@@ -34961,21 +34961,17 @@
         }
       ],
       "revision_failed": true,
-      "recovery_hold": true,
-      "failure_text": "I could not get a usable edit. The report is unchanged.\n\nReply to this message with \"retry\" to try again. To start again, reply here with \"cancel change\", then reply to the report or approval message with your request in your own words, ending in \"change\".",
-      "failure_ids": [
-        270
-      ]
+      "failure_text": "I could not get a usable edit. The report is unchanged.\n\nReply to this message with \"retry\" to try again. To start again, reply here with \"cancel change\", then reply to the report or approval message with your request in your own words, ending in \"change\"."
     }
   },
-  "offset": 248715136,
+  "offset": 248715137,
   "started": true,
   "binding": [
     941560570,
     -1003835479548,
     -1004476747924
   ],
-  "last_update_outcome": "revision_pending",
+  "last_update_outcome": "revision_retry",
   "outbox": {
     "forecast-error:2026-11-01": {
       "kind": "notice",
@@ -35412,6 +35408,14 @@
       "notice_ids": [
         269
       ]
+    },
+    "retry:248715136": {
+      "kind": "notice",
+      "status": "pending",
+      "parts": [
+        "I received your feedback. I’m asking the AI to update the report."
+      ],
+      "notice_ids": []
     }
   },
   "webhook_processed_ids": [
@@ -35518,7 +35522,8 @@
     248715132,
     248715133,
     248715134,
-    248715135
+    248715135,
+    248715136
   ],
   "manual_retest_requests": {
     "41192170935": {
