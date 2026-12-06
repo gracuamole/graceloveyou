@@ -35580,6 +35580,18 @@
           "reply_to_message_id": 309,
           "ai_calls": 2
         }
+      ],
+      "edit_failures": [
+        {
+          "revision": 3,
+          "reason": "checker REJECT",
+          "detail": "request: The user provided a request to \"change\" but supplied no actual changes to make in the `changes` array and left the draft unchanged. The smallest correction needed is to provide the specific modification instructions within the request or `changes` field.",
+          "proposed_edit": "```json\n[\n  {\"id\": \"P0L7\", \"new\": [\"06:00–07:00 and 13:00–17:00 — Inside break\"]}\n]\n```",
+          "truncated": false,
+          "feedback_update_ids": [
+            248715147
+          ]
+        }
       ]
     }
   },
