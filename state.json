@@ -35515,7 +35515,7 @@
         "Forecast date: 7 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder from 6am, then waist to chest from 8am, then thigh to stomach from 5pm\n⚠️ Cautions:\n• Windy from 1pm to 3pm\n1️⃣ BEGINNER\n06:00–07:00 and 13:00–17:00 — Inside break\n\n2️⃣ INTERMEDIATE\n06:00–07:00 and 13:00–17:00 — Inside break\n\n3️⃣ ADVANCED\n06:00–07:00 and 13:00–17:00 — Outside break"
       ],
       "revision": 3,
-      "status": "review",
+      "status": "revision_pending",
       "draft_ids": [
         308
       ],
@@ -35564,6 +35564,14 @@
           "text": "DRAFT 2026-12-07 v3 (1/1)\n\nForecast date: 7 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder from 6am, then waist to chest from 8am, then thigh to stomach from 5pm\n\n⚠️ Cautions:\n• Windy from 1pm to 3pm\n\nAll levels\n6:00 AM–7:00 AM and 1:00 PM–5:00 PM — Inside break for beginners, outside break for other levels \n\nchange",
           "reply_to_message_id": 309,
           "cancelled": true
+        },
+        {
+          "user_id": 941560570,
+          "chat_id": -1003835479548,
+          "update_id": 248715149,
+          "revision": 3,
+          "text": "DRAFT 2026-12-07 v3 (1/1)\n\nForecast date: 7 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder from 6am, then waist to chest from 8am, then thigh to stomach from 5pm\n\n⚠️ Cautions:\n• Windy from 1pm to 3pm\n\nAll levels\n6:00 AM–7:00 AM and 1:00 PM–5:00 PM — Inside break for beginners, outside break for other levels \n\nchange",
+          "reply_to_message_id": 309
         }
       ],
       "reasoning_edits": [
@@ -35618,17 +35626,27 @@
           "update_id": 248715148
         }
       ],
-      "needs_replacement_feedback": true
+      "feedback": "DRAFT 2026-12-07 v3 (1/1)\n\nForecast date: 7 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder from 6am, then waist to chest from 8am, then thigh to stomach from 5pm\n\n⚠️ Cautions:\n• Windy from 1pm to 3pm\n\nAll levels\n6:00 AM–7:00 AM and 1:00 PM–5:00 PM — Inside break for beginners, outside break for other levels \n\nchange",
+      "pending_feedback": [
+        {
+          "user_id": 941560570,
+          "chat_id": -1003835479548,
+          "update_id": 248715149,
+          "revision": 3,
+          "text": "DRAFT 2026-12-07 v3 (1/1)\n\nForecast date: 7 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder from 6am, then waist to chest from 8am, then thigh to stomach from 5pm\n\n⚠️ Cautions:\n• Windy from 1pm to 3pm\n\nAll levels\n6:00 AM–7:00 AM and 1:00 PM–5:00 PM — Inside break for beginners, outside break for other levels \n\nchange",
+          "reply_to_message_id": 309
+        }
+      ]
     }
   },
-  "offset": 248715149,
+  "offset": 248715150,
   "started": true,
   "binding": [
     941560570,
     -1003835479548,
     -1004476747924
   ],
-  "last_update_outcome": "revision_cancelled",
+  "last_update_outcome": "revision_pending",
   "outbox": {
     "forecast-error:2026-11-01": {
       "kind": "notice",
@@ -36155,6 +36173,14 @@
       "notice_ids": [
         312
       ]
+    },
+    "editing:248715149": {
+      "kind": "notice",
+      "status": "pending",
+      "parts": [
+        "I received your feedback. I’m asking the AI to update the report."
+      ],
+      "notice_ids": []
     }
   },
   "webhook_processed_ids": [
@@ -36274,7 +36300,8 @@
     248715145,
     248715146,
     248715147,
-    248715148
+    248715148,
+    248715149
   ],
   "manual_retest_requests": {
     "41192170935": {
