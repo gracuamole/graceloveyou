@@ -35515,7 +35515,7 @@
         "Forecast date: 7 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: waist to shoulder from 6am, then waist to chest from 8am, then thigh to stomach from 5pm\n\n1️⃣ BEGINNER\n06:00–07:00 and 13:00–17:00 — Inside break\n\n2️⃣ INTERMEDIATE\n06:00–07:00 and 13:00–17:00 — Outside break\n\n3️⃣ ADVANCED\n06:00–07:00 and 13:00–17:00 — Outside break"
       ],
       "revision": 1,
-      "status": "review",
+      "status": "revision_pending",
       "draft_ids": [
         298
       ],
@@ -35538,10 +35538,31 @@
           "source_spot": "Old Man's / Batu Bolong"
         }
       ],
-      "memory_pending": false
+      "memory_pending": false,
+      "feedback_log": [
+        {
+          "user_id": 941560570,
+          "chat_id": -1003835479548,
+          "update_id": 248715145,
+          "revision": 1,
+          "text": "intermediate is inside break not outside break\n\nchange",
+          "reply_to_message_id": 298
+        }
+      ],
+      "feedback": "intermediate is inside break not outside break\n\nchange",
+      "pending_feedback": [
+        {
+          "user_id": 941560570,
+          "chat_id": -1003835479548,
+          "update_id": 248715145,
+          "revision": 1,
+          "text": "intermediate is inside break not outside break\n\nchange",
+          "reply_to_message_id": 298
+        }
+      ]
     }
   },
-  "offset": 248715145,
+  "offset": 248715146,
   "started": true,
   "binding": [
     941560570,
@@ -36045,6 +36066,14 @@
       "notice_ids": [
         295
       ]
+    },
+    "editing:248715145": {
+      "kind": "notice",
+      "status": "pending",
+      "parts": [
+        "I received your feedback. I’m asking the AI to update the report."
+      ],
+      "notice_ids": []
     }
   },
   "webhook_processed_ids": [
@@ -36160,7 +36189,8 @@
     248715141,
     248715142,
     248715143,
-    248715144
+    248715144,
+    248715145
   ],
   "manual_retest_requests": {
     "41192170935": {
