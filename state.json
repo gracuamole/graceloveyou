@@ -35559,7 +35559,12 @@
       "reasoning_edits": [
         "intermediate is inside break not outside break\n\nchange\n-06:00–07:00 and 13:00–17:00 — Outside break\n+06:00–07:00 and 13:00–17:00 — Inside break",
         "add a cautions section and say it’s windy from 1-3pm\n\nchange\n-\n+⚠️ Cautions:\n+• Windy from 1pm to 3pm"
-      ]
+      ],
+      "intent": {
+        "kind": "prompt",
+        "chat_id": -1003835479548,
+        "text_sha256": "d71a7f08a77d926b7c1bb51dd9c18202bb51519b0731ab4ae7d9d7fa10a4a0aa"
+      }
     }
   },
   "offset": 248715147,
