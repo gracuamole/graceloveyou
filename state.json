@@ -37055,7 +37055,9 @@
       ],
       "revision": 1,
       "status": "draft",
-      "draft_ids": [],
+      "draft_ids": [
+        323
+      ],
       "prompt_ids": [],
       "review_chat_id": -1003835479548,
       "generation_reasoning": "Spot: Old Man's / Batu Bolong. Sunrise 05:54, sunset 18:30. Round sunrise up and sunset down: 06:00–18:00.\nWave height uses the hourly Surfline surf_human descriptions within daylight.\n🌊 Wave height: thigh to stomach from 6am, then thigh to waist from 8am\n\nSurfline inputs shared by all levels, by hour\nTide: interpolated metres → nearest 0.1 m (half up). Wind/gust: knots × 1.852 → km/h rounded up.\n06:00 Thigh to stomach; 2.0–3.0 ft (max 0.914 m); FAIR; 125.6 kJ; tide 1.00279→1.0 m; wind/gust 5.8→11 / 7.8→15.\n07:00 Thigh to stomach; 2.0–3.0 ft (max 0.914 m); FAIR; 123.9 kJ; tide 1.38989→1.4 m; wind/gust 4.6→9 / 6.2→12.\n08:00 Thigh to waist; 2.0–3.0 ft (max 0.914 m); FAIR; 122.4 kJ; tide 1.74955→1.7 m; wind/gust 3.6→7 / 5.1→10.\n09:00 Thigh to waist; 2.0–3.0 ft (max 0.914 m); FAIR; 121.2 kJ; tide 1.9873→2.0 m; wind/gust 4.0→8 / 5.3→10.\n10:00 Thigh to waist; 2.0–3.0 ft (max 0.914 m); FAIR; 120.5 kJ; tide 2.05435→2.1 m; wind/gust 5.7→11 / 6.0→12.\n11:00 Thigh to waist; 2.0–3.0 ft (max 0.914 m); POOR_TO_FAIR; 120.6 kJ; tide 1.94767→1.9 m; wind/gust 6.4→12 / 6.4→12.\n12:00 Thigh to waist; 2.0–3.0 ft (max 0.914 m); POOR_TO_FAIR; 121.4 kJ; tide 1.71602→1.7 m; wind/gust 7.5→14 / 7.5→14.\n13:00 Thigh to waist; 2.0–3.0 ft (max 0.914 m); POOR_TO_FAIR; 122.6 kJ; tide 1.43561→1.4 m; wind/gust 7.3→14 / 7.3→14.\n14:00 Thigh to waist; 2.0–3.0 ft (max 0.914 m); POOR_TO_FAIR; 124.1 kJ; tide 1.19786→1.2 m; wind/gust 6.2→12 / 6.2→12.\n15:00 Thigh to waist; 2.0–3.0 ft (max 0.914 m); POOR_TO_FAIR; 125.3 kJ; tide 1.08509→1.1 m; wind/gust 7.5→14 / 7.5→14.\n16:00 Thigh to waist; 2.0–3.0 ft (max 0.914 m); POOR_TO_FAIR; 126.9 kJ; tide 1.1369→1.1 m; wind/gust 7.4→14 / 7.4→14.\n17:00 Thigh to waist; 2.0–3.0 ft (max 0.914 m); POOR_TO_FAIR; 127.8 kJ; tide 1.36855→1.4 m; wind/gust 6.9→13 / 6.9→13.\n\nRules for all levels: minimum 80 kJ. At rounded tide above 0.2 and below 1.5 m, 60–400 kJ inclusive qualifies under the low-tide exception. At 1.5 m or higher, minimum 400 kJ. At 1000 kJ or higher only advanced qualifies. Very poor excludes all; Poor permits beginner only; Poor to fair and better permit all subject to other limits. Wind adds a warning above 15 km/h on the three low ratings and at 20 km/h or higher on better ratings.\n\nBEGINNER\nInside: breaking surf below 2.5 m and tide at least 0.8 m unless the low-tide exception applies.\n06:00–08:00 and 13:00–18:00 — Inside break\n08:00: not recommended. At this tide at least 400 kJ is needed\n09:00: not recommended. At this tide at least 400 kJ is needed\n10:00: not recommended. At this tide at least 400 kJ is needed\n11:00: not recommended. At this tide at least 400 kJ is needed\n12:00: not recommended. At this tide at least 400 kJ is needed\n\nINTERMEDIATE\nOutside: apply the shared rules; no mid-tide restriction.\n06:00–08:00 and 13:00–18:00 — Outside break\n08:00: not recommended. At this tide at least 400 kJ is needed\n09:00: not recommended. At this tide at least 400 kJ is needed\n10:00: not recommended. At this tide at least 400 kJ is needed\n11:00: not recommended. At this tide at least 400 kJ is needed\n12:00: not recommended. At this tide at least 400 kJ is needed\n\nADVANCED\nOutside: apply the shared rules; no mid-tide restriction.\n06:00–08:00 and 13:00–18:00 — Outside break\n08:00: not recommended. At this tide at least 400 kJ is needed\n09:00: not recommended. At this tide at least 400 kJ is needed\n10:00: not recommended. At this tide at least 400 kJ is needed\n11:00: not recommended. At this tide at least 400 kJ is needed\n12:00: not recommended. At this tide at least 400 kJ is needed\n\nCautions\nBefore sunrise, rounded gust ≥17 km/h triggers choppiness. Gusts (km/h): 00:00 10, 01:00 9, 02:00 11, 03:00 14, 04:00 15, 05:00 16.\nWindy later: rising wind or gusts with daylight wind ≥17 km/h, or any windy hour. Strong currents: qualifying advanced hour with energy ≥1000 kJ.\nNo caution triggered.\nBorderline calls: pre-sunrise gust 05:00 16 km/h.",
@@ -37073,12 +37075,7 @@
           "source_spot": "Old Man's / Batu Bolong"
         }
       ],
-      "memory_pending": false,
-      "intent": {
-        "kind": "draft",
-        "chat_id": -1003835479548,
-        "text_sha256": "0d171d2fdc507efa1933e0d8e245d2e12a3030529b5aa942703c1570180eb827"
-      }
+      "memory_pending": false
     }
   },
   "offset": 248715152,
