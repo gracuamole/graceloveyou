@@ -35598,6 +35598,16 @@
           "feedback_update_ids": [
             248715147
           ]
+        },
+        {
+          "revision": 3,
+          "reason": "checker REJECT",
+          "detail": "P0L7, P0L10, P0L13, the proposed changes completely restructure the format into separate skill levels (BEGINNER, INTERMEDIATE, ADVANCED) with new time slots and split breaks, which conflicts with the request that only provided a single consolidated \"All levels\" block with \"Inside break for beginners, outside break for other levels\" under the 6:00 AM–7:00 AM and 1:00 PM–5:00 PM time windows. The smallest correction needed is to revert the separate skill level headers and maintain the single combined schedule line as requested.",
+          "proposed_edit": "```json\n[\n  {\"id\": \"P0L7\", \"new\": [\"06:00 AM–7:00 AM and 1:00 PM–5:00 PM — Inside break\"]},\n  {\"id\": \"P0L10\", \"new\": [\"06:00 AM–7:00 AM and 1:00 PM–5:00 PM — Outside break\"]},\n  {\"id\": \"P0L13\", \"new\": [\"06:00 AM–7:00 AM and 1:00 PM–5:00 PM — Outside break\"]}\n]\n```",
+          "truncated": false,
+          "feedback_update_ids": [
+            248715149
+          ]
         }
       ],
       "failure_text": "The suggested changes did not match what you asked for. The report is unchanged.\n\nThere are no tries left for this request. To start again, reply here with \"cancel change\", then reply to the report or approval message with your request in your own words, ending in \"change\".",
