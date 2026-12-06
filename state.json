@@ -35591,6 +35591,16 @@
           "feedback_update_ids": [
             248715147
           ]
+        },
+        {
+          "revision": 3,
+          "reason": "checker REJECT",
+          "detail": "P0L7, 06:00–07:00 and 13:00–17:00 — Inside break, it conflicts with the current request because the request specifies formatting the time as \"6:00 AM–7:00 AM and 1:00 PM–5:00 PM — Inside break for beginners, outside break for other levels\", and the smallest correction needed is to update the line to match the requested time format and text.",
+          "proposed_edit": "```json\n[\n  {\"id\": \"P0L7\", \"new\": [\"06:00 AM–07:00 AM and 1:00 PM–5:00 PM — Inside break\"]}\n]\n```",
+          "truncated": false,
+          "feedback_update_ids": [
+            248715147
+          ]
         }
       ]
     }
