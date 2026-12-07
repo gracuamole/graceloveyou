@@ -84,10 +84,10 @@ class ReleaseEight(unittest.TestCase):
             self.assertEqual(retry['draft'][edit['id']]['text'], '🟢 BATU BOLONG')
             self.assertIn('unrelated', retry['validation_feedback'])
             self.assertIn(rejected['new'][0], retry['rejected_edit'][0]['after'])
-        with patch('review_bot.gemini_request', side_effect=[json.dumps([edit]), 'REJECT'] * 2) as model:
+        with patch('review_bot.gemini_request', side_effect=[json.dumps([edit]), 'REJECT'] * 11) as model:
             with self.assertRaisesRegex(SafeError, 'checker REJECT'):
                 scoped_revision(self.report, feedback)
-            self.assertEqual(model.call_count, 4)
+            self.assertEqual(model.call_count, 22)
         self.assertEqual(self.report['parts'][0], old)
 
     def test_reasoning_distinguishes_saved_reviewer_edit_from_forecast(self):
@@ -132,16 +132,16 @@ class ReleaseEight(unittest.TestCase):
         self.bot.advance(today)
         target = self.report['draft_ids'][0]
         self.bot.process(self.message('keep it short change', target), today)
-        with patch('review_bot.gemini_request', side_effect=['[]','OK eventually','[]','unknown']) as model:
+        with patch('review_bot.gemini_request', side_effect=['[]','unknown'] * 11) as model:
             with self.assertRaisesRegex(SafeError, 'checker REJECT'):
                 self.bot.advance(today)
-            self.assertEqual(model.call_count, 4)
+            self.assertEqual(model.call_count, 22)
         store = Store(self.store.path)
         bot = Review(store, self.tg, 11, -200, -300, owner=12, bot_username='ReviewBot')
         report = bot.s['reports'][self.date]
         self.assertEqual(report['feedback_log'][-1]['reply_to_message_id'], target)
-        self.assertEqual(report['pending_feedback'][0]['ai_calls'], 4)
-        self.assertEqual([f['reason'] for f in report['edit_failures']], ['checker REJECT']*2)
+        self.assertEqual(report['pending_feedback'][0]['ai_calls'], 22)
+        self.assertEqual([f['reason'] for f in report['edit_failures']], ['checker REJECT']*11)
         self.assertEqual(report['status'], 'revision_pending')
         self.assertIn('no tries left', report['failure_text'])
         self.assertIn('cancel change', report['failure_text'])
@@ -149,7 +149,7 @@ class ReleaseEight(unittest.TestCase):
         self.assertNotIn('copy', report['failure_text'])
         self.assertEqual(bot.process(self.message('Retry', report['failure_ids'][-1]), today), 'revision_retry')
         with patch('review_bot.gemini_request') as model:
-            with self.assertRaisesRegex(SafeError, 'Four AI calls'):
+            with self.assertRaisesRegex(SafeError, 'attempt limit reached'):
                 bot.advance(today)
             model.assert_not_called()
         failure = report['failure_ids'][-1]

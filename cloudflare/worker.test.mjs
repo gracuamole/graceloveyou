@@ -62,7 +62,7 @@ test('authenticated Telegram update is persisted before waking the existing work
   const [url, options] = f.calls[0];
   assert.equal(url, 'https://api.github.com/repos/owner/repo/actions/workflows/surf-review.yml/dispatches');
   assert.equal(options.headers.Authorization, 'Bearer PAT_SECRET');
-  assert.deepEqual(JSON.parse(options.body), { ref: 'main' });
+  assert.deepEqual(JSON.parse(options.body), { ref: 'main', inputs: { mode: 'review' } });
   assert.equal(options.redirect, 'manual');
   assert.equal(url.includes('SECRET'), false);
   const inbox = await (await f.run('/inbox')).json();
@@ -101,7 +101,7 @@ test('configured review group accepts only Leo and preserves the usual dispatch 
     assert.equal((await f.run('/telegram', update)).status, 200);
     assert.deepEqual((await (await f.run('/inbox')).json()).updates, [update]);
     assert.equal(f.calls.length, 1);
-    assert.deepEqual(JSON.parse(f.calls[0][1].body), { ref: 'main' });
+    assert.deepEqual(JSON.parse(f.calls[0][1].body), { ref: 'main', inputs: { mode: 'review' } });
     // Telegram retry must not dispatch or store twice.
     await f.run('/telegram', update);
     assert.equal(f.calls.length, 1);
@@ -140,7 +140,7 @@ test('both explicitly configured reviewers can queue group replies and no one el
   }
   const saved = (await (await f.run('/inbox')).json()).updates;
   assert.deepEqual(saved.map((update) => update.message.from.id), [42, 99]);
-  assert.deepEqual(JSON.parse(f.calls[0][1].body), { ref: 'main' });
+  assert.deepEqual(JSON.parse(f.calls[0][1].body), { ref: 'main', inputs: { mode: 'review' } });
   for (const override of [{ from: { id: 100 } }, { from: { id: 99, is_bot: true } },
     { sender_chat: { id: -200 } }, { forward_origin: { type: 'user' } },
     { chat: { id: 99, type: 'private' } }, { chat: { id: -201, type: 'supergroup' } }]) {
@@ -301,6 +301,7 @@ test('daily draft wakeup is once per Bali day after 03:07', async () => {
   f.advance(60_000);
   await f.worker.scheduled({}, f.env, {});
   assert.equal(f.calls.length, 1);
+  assert.deepEqual(JSON.parse(f.calls[0][1].body), { ref: 'main', inputs: { mode: 'auto' } });
   await f.run('/complete', {});
   f.advance();
   await f.worker.scheduled({}, f.env, {});

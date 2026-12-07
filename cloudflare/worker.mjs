@@ -100,7 +100,7 @@ export function createWorker(fetcher = globalThis.fetch, clock = Date.now) {
     }
   }
 
-  async function wake(env, dailyDay = '') {
+  async function wake(env, dailyDay = '', mode = 'auto') {
     const repo = env.GITHUB_REPOSITORY, workflow = env.GITHUB_WORKFLOW || 'surf-review.yml';
     if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo || '')
         || !/^[A-Za-z0-9_.-]+\.ya?ml$/.test(workflow) || !env.GITHUB_ACTIONS_TOKEN) {
@@ -125,7 +125,7 @@ export function createWorker(fetcher = globalThis.fetch, clock = Date.now) {
             Accept: 'application/vnd.github+json', 'User-Agent': 'surf-review-webhook',
             'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ ref: env.GITHUB_REF || 'main' }),
+          body: JSON.stringify({ ref: env.GITHUB_REF || 'main', inputs: { mode } }),
           // Workers rejects redirect:'error' before sending a request. Manual
           // returns 3xx to the status check below without forwarding the PAT.
           signal: AbortSignal.timeout(15_000), redirect: 'manual',
@@ -179,7 +179,7 @@ export function createWorker(fetcher = globalThis.fetch, clock = Date.now) {
             // Neither GitHub dispatch latency/failure nor setup delays the receipt.
             ctx.waitUntil(receipt(env, update));
             await env.DB.prepare('UPDATE control SET work_pending = 1, next_wake_at = 0 WHERE id = 1').run();
-            ctx.waitUntil(wake(env));
+            ctx.waitUntil(wake(env, '', 'review'));
           }
           return json({ ok: true });
         }
