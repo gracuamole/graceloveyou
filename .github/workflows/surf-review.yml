@@ -5,6 +5,11 @@ on:
     - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
+      mode:
+        description: "auto: review then daily generation; review: saved data only; generation: drafts only"
+        type: choice
+        options: [auto, review, generation]
+        default: auto
       resend_published:
         description: 'Send report again for testing (fresh approval required)'
         type: boolean
@@ -26,8 +31,13 @@ jobs:
     # In webhook mode replies trigger workflow_dispatch; keep only daily cron as backup.
     if: ${{ vars.SURF_REVIEW_ENABLED == 'true' && (vars.SURF_REVIEW_TRANSPORT != 'webhook' || github.event_name != 'schedule' || github.event.schedule == '7 19 * * *') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
+      - name: Validate manual mode selection
+        if: ${{ inputs.mode == 'generation' && (inputs.resend_published || inputs.move_review_chat) }}
+        run: |
+          echo 'Use auto or review mode for resend/move, not generation.'
+          exit 1
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -36,12 +46,15 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: requirements.txt
+          cache-dependency-path: |
+            requirements.txt
+            requirements-review.txt
       - name: Verify this commit passed full tests
         env:
           GH_TOKEN: ${{ github.token }}
         run: python test_gate.py
-      - run: pip install -r requirements.txt
+      - name: Install lightweight review dependencies
+        run: pip install -r requirements-review.txt
       # Missing branch intentionally fails before accessing Telegram.
       - uses: actions/checkout@v4
         with:
@@ -54,6 +67,7 @@ jobs:
       - name: Inspect saved review status (read-only)
         run: python review_bot.py --status --state review-state/state.json
       - name: Poll reviews and advance durable workflow
+        if: ${{ inputs.mode != 'generation' }}
         env:
           SURF_ATTEMPT_FILE: review-state/fetch-attempt.json
           SURF_ATTEMPT_PERSIST_GIT: 'true'
@@ -82,4 +96,55 @@ jobs:
           if [ "$SURF_MOVE_REVIEW_CHAT" = "true" ]; then
             args+=(--move-review-chat)
           fi
-          python review_bot.py --run --persist-git --state review-state/state.json "${args[@]}"
+          python review_bot.py --run --persist-git --state review-state/state.json --mode review --defer-complete "${args[@]}"
+      - name: Check daily generation work
+        id: generation
+        env:
+          SURF_RUN_MODE: ${{ inputs.mode || 'auto' }}
+          SURF_RESEND_PUBLISHED: ${{ inputs.resend_published && 'true' || 'false' }}
+          SURF_MOVE_REVIEW_CHAT: ${{ inputs.move_review_chat && 'true' || 'false' }}
+        run: python generation_route.py
+      - name: Install forecast dependencies only for generation
+        if: steps.generation.outputs.needed == 'true'
+        run: pip install -r requirements.txt
+      - name: Generate or finish next-day draft (cannot publish)
+        if: steps.generation.outputs.needed == 'true'
+        env:
+          SURF_ATTEMPT_FILE: review-state/fetch-attempt.json
+          SURF_ATTEMPT_PERSIST_GIT: 'true'
+          SURF_REQUEST_PROTECTION: ${{ vars.SURF_REQUEST_PROTECTION || 'true' }}
+          SURF_INCOMPLETE_DRAFTS: ${{ vars.SURF_INCOMPLETE_DRAFTS || 'true' }}
+          SURF_STATE_RETENTION: ${{ vars.SURF_STATE_RETENTION || 'true' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          LEO_TELEGRAM_USER_ID: ${{ secrets.LEO_TELEGRAM_USER_ID }}
+          OWNER_TELEGRAM_USER_ID: ${{ secrets.OWNER_TELEGRAM_USER_ID }}
+          LEO_TELEGRAM_CHAT_ID: ${{ secrets.LEO_TELEGRAM_CHAT_ID }}
+          LLM_PROVIDER: gemini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          SURF_REVIEW_TRANSPORT: ${{ vars.SURF_REVIEW_TRANSPORT || 'poll' }}
+          SURF_WEBHOOK_URL: ${{ vars.SURF_WEBHOOK_URL }}
+          SURF_WEBHOOK_TOKEN: ${{ secrets.SURF_WEBHOOK_TOKEN }}
+          # Webhook/cron dispatches omit this input and cannot resend a complete review.
+          SURF_RESEND_PUBLISHED: ${{ github.event_name == 'workflow_dispatch' && inputs.resend_published == true && 'true' || 'false' }}
+          SURF_MOVE_REVIEW_CHAT: ${{ github.event_name == 'workflow_dispatch' && inputs.move_review_chat == true && 'true' || 'false' }}
+        run: python review_bot.py --run --persist-git --state review-state/state.json --mode generation
+      - name: Confirm durable workflow completion
+        env:
+          SURF_RUN_MODE: ${{ inputs.mode || 'auto' }}
+          SURF_REVIEW_TRANSPORT: ${{ vars.SURF_REVIEW_TRANSPORT || 'poll' }}
+          SURF_WEBHOOK_URL: ${{ vars.SURF_WEBHOOK_URL }}
+          SURF_WEBHOOK_TOKEN: ${{ secrets.SURF_WEBHOOK_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          from review_bot import WebhookInbox, setting, Store, BALI, datetime
+          from generation_route import needed
+          state = Store('review-state/state.json').data
+          if os.environ.get('SURF_RUN_MODE') == 'review' and needed(state, datetime.now(BALI)):
+              print('Review complete; daily generation remains pending for cron recovery.')
+              raise SystemExit(0)
+          if os.environ.get('SURF_REVIEW_TRANSPORT') == 'webhook':
+              WebhookInbox(setting('SURF_WEBHOOK_URL'), setting('SURF_WEBHOOK_TOKEN')).complete()
+          PY
