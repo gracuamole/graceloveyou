@@ -7665,6 +7665,548 @@
               ]
             }
           }
+        },
+        "bb0ce5b63e2349fb0abbc67a3f49c91201afd02a1068ed90e04daae060c05d07": {
+          "spec": {
+            "endpoint": "tides",
+            "params": {
+              "cacheEnabled": "true",
+              "days": "3",
+              "spotId": "605112930a374f33cf5f8f05",
+              "units[tideHeight]": "FT"
+            }
+          },
+          "captured": 1796756924.4893675,
+          "data": {
+            "associated": {
+              "utcOffset": 8,
+              "units": {
+                "tideHeight": "FT"
+              },
+              "tideLocation": {
+                "name": "Canggu, West Bali",
+                "min": -1.02,
+                "max": 11.58,
+                "mean": 0,
+                "lat": -8.6562,
+                "lon": 115.124
+              }
+            },
+            "data": {
+              "tides": [
+                {
+                  "timestamp": 1796745600,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 6.71
+                },
+                {
+                  "timestamp": 1796749200,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 5.03
+                },
+                {
+                  "timestamp": 1796752800,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 3.39
+                },
+                {
+                  "timestamp": 1796756400,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 2.13
+                },
+                {
+                  "timestamp": 1796760000,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 1.5
+                },
+                {
+                  "timestamp": 1796761264,
+                  "utcOffset": 8,
+                  "type": "LOW",
+                  "height": 1.44
+                },
+                {
+                  "timestamp": 1796763600,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 1.61
+                },
+                {
+                  "timestamp": 1796767200,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 2.4
+                },
+                {
+                  "timestamp": 1796770800,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 3.65
+                },
+                {
+                  "timestamp": 1796774400,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 5.02
+                },
+                {
+                  "timestamp": 1796778000,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 6.15
+                },
+                {
+                  "timestamp": 1796781600,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 6.78
+                },
+                {
+                  "timestamp": 1796783448,
+                  "utcOffset": 8,
+                  "type": "HIGH",
+                  "height": 6.86
+                },
+                {
+                  "timestamp": 1796785200,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 6.79
+                },
+                {
+                  "timestamp": 1796788800,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 6.24
+                },
+                {
+                  "timestamp": 1796792400,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 5.34
+                },
+                {
+                  "timestamp": 1796796000,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 4.39
+                },
+                {
+                  "timestamp": 1796799600,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 3.69
+                },
+                {
+                  "timestamp": 1796802640,
+                  "utcOffset": 8,
+                  "type": "LOW",
+                  "height": 3.48
+                },
+                {
+                  "timestamp": 1796803200,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 3.49
+                },
+                {
+                  "timestamp": 1796806800,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 3.9
+                },
+                {
+                  "timestamp": 1796810400,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 4.89
+                },
+                {
+                  "timestamp": 1796814000,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 6.23
+                },
+                {
+                  "timestamp": 1796817600,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 7.6
+                },
+                {
+                  "timestamp": 1796821200,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 8.63
+                },
+                {
+                  "timestamp": 1796824800,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 9.04
+                },
+                {
+                  "timestamp": 1796824939,
+                  "utcOffset": 8,
+                  "type": "HIGH",
+                  "height": 9.06
+                },
+                {
+                  "timestamp": 1796828400,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 8.68
+                },
+                {
+                  "timestamp": 1796832000,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 7.59
+                },
+                {
+                  "timestamp": 1796835600,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 6.0
+                },
+                {
+                  "timestamp": 1796839200,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 4.24
+                },
+                {
+                  "timestamp": 1796842800,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 2.68
+                },
+                {
+                  "timestamp": 1796846400,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 1.63
+                },
+                {
+                  "timestamp": 1796849671,
+                  "utcOffset": 8,
+                  "type": "LOW",
+                  "height": 1.31
+                },
+                {
+                  "timestamp": 1796850000,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 1.32
+                },
+                {
+                  "timestamp": 1796853600,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 1.76
+                },
+                {
+                  "timestamp": 1796857200,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 2.83
+                },
+                {
+                  "timestamp": 1796860800,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 4.23
+                },
+                {
+                  "timestamp": 1796864400,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 5.58
+                },
+                {
+                  "timestamp": 1796868000,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 6.55
+                },
+                {
+                  "timestamp": 1796871600,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 6.94
+                },
+                {
+                  "timestamp": 1796871953,
+                  "utcOffset": 8,
+                  "type": "HIGH",
+                  "height": 6.96
+                },
+                {
+                  "timestamp": 1796875200,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 6.7
+                },
+                {
+                  "timestamp": 1796878800,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 5.95
+                },
+                {
+                  "timestamp": 1796882400,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 4.97
+                },
+                {
+                  "timestamp": 1796886000,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 4.06
+                },
+                {
+                  "timestamp": 1796889600,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 3.53
+                },
+                {
+                  "timestamp": 1796891155,
+                  "utcOffset": 8,
+                  "type": "LOW",
+                  "height": 3.48
+                },
+                {
+                  "timestamp": 1796893200,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 3.57
+                },
+                {
+                  "timestamp": 1796896800,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 4.25
+                },
+                {
+                  "timestamp": 1796900400,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 5.43
+                },
+                {
+                  "timestamp": 1796904000,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 6.83
+                },
+                {
+                  "timestamp": 1796907600,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 8.09
+                },
+                {
+                  "timestamp": 1796911200,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 8.87
+                },
+                {
+                  "timestamp": 1796913293,
+                  "utcOffset": 8,
+                  "type": "HIGH",
+                  "height": 8.99
+                },
+                {
+                  "timestamp": 1796914800,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 8.93
+                },
+                {
+                  "timestamp": 1796918400,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 8.22
+                },
+                {
+                  "timestamp": 1796922000,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 6.88
+                },
+                {
+                  "timestamp": 1796925600,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 5.16
+                },
+                {
+                  "timestamp": 1796929200,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 3.45
+                },
+                {
+                  "timestamp": 1796932800,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 2.08
+                },
+                {
+                  "timestamp": 1796936400,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 1.36
+                },
+                {
+                  "timestamp": 1796937936,
+                  "utcOffset": 8,
+                  "type": "LOW",
+                  "height": 1.28
+                },
+                {
+                  "timestamp": 1796940000,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 1.42
+                },
+                {
+                  "timestamp": 1796943600,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 2.21
+                },
+                {
+                  "timestamp": 1796947200,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 3.49
+                },
+                {
+                  "timestamp": 1796950800,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 4.93
+                },
+                {
+                  "timestamp": 1796954400,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 6.14
+                },
+                {
+                  "timestamp": 1796958000,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 6.86
+                },
+                {
+                  "timestamp": 1796960328,
+                  "utcOffset": 8,
+                  "type": "HIGH",
+                  "height": 6.99
+                },
+                {
+                  "timestamp": 1796961600,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 6.96
+                },
+                {
+                  "timestamp": 1796965200,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 6.47
+                },
+                {
+                  "timestamp": 1796968800,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 5.58
+                },
+                {
+                  "timestamp": 1796972400,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 4.59
+                },
+                {
+                  "timestamp": 1796976000,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 3.81
+                },
+                {
+                  "timestamp": 1796979589,
+                  "utcOffset": 8,
+                  "type": "LOW",
+                  "height": 3.51
+                },
+                {
+                  "timestamp": 1796979600,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 3.51
+                },
+                {
+                  "timestamp": 1796983200,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 3.83
+                },
+                {
+                  "timestamp": 1796986800,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 4.75
+                },
+                {
+                  "timestamp": 1796990400,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 6.05
+                },
+                {
+                  "timestamp": 1796994000,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 7.4
+                },
+                {
+                  "timestamp": 1796997600,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 8.44
+                },
+                {
+                  "timestamp": 1797001200,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 8.87
+                },
+                {
+                  "timestamp": 1797001558,
+                  "utcOffset": 8,
+                  "type": "HIGH",
+                  "height": 8.89
+                },
+                {
+                  "timestamp": 1797004800,
+                  "utcOffset": 8,
+                  "type": "NORMAL",
+                  "height": 8.57
+                }
+              ]
+            }
+          }
         }
       },
       "requests": {
@@ -7725,25 +8267,11 @@
           }
         }
       },
-      "failed": {
-        "605112930a374f33cf5f8f05:tides": {
-          "endpoint": "tides",
-          "params": {
-            "cacheEnabled": "true",
-            "days": "3",
-            "spotId": "605112930a374f33cf5f8f05",
-            "units[tideHeight]": "FT"
-          }
-        }
-      },
+      "failed": {},
       "closed": false,
       "alternates": {}
     }
   },
-  "cooldowns": {
-    "605112930a374f33cf5f8f05:tides": {
-      "until": 1796757222.731312
-    }
-  },
+  "cooldowns": {},
   "last_request": 1796756922.7313118
 }
