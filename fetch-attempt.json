@@ -1444,6 +1444,1047 @@
               ]
             }
           }
+        },
+        "6a495cb93ad1f6b81f20f3c2db775e838513ca523e432ca8f675b1a261243168": {
+          "spec": {
+            "endpoint": "surf",
+            "params": {
+              "cacheEnabled": "true",
+              "days": "3",
+              "intervalHours": "1",
+              "spotId": "605112930a374f33cf5f8f05",
+              "units[waveHeight]": "FT"
+            }
+          },
+          "captured": 1796756910.5263298,
+          "data": {
+            "associated": {
+              "units": {
+                "waveHeight": "FT"
+              },
+              "location": {
+                "lat": -8.658239153703311,
+                "lon": 115.1275
+              },
+              "forecastLocation": {
+                "lat": -8.7,
+                "lon": 115.05
+              },
+              "runInitializationTimestamp": 1796709600
+            },
+            "data": {
+              "surf": [
+                {
+                  "timestamp": 1796745600,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.40502,
+                      "max": 2.85596
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796749200,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.65345,
+                      "max": 2.81838
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796752800,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.57829,
+                      "max": 2.74323
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796756400,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.54072,
+                      "max": 2.70565
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796760000,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.50314,
+                      "max": 2.66807
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796763600,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.46556,
+                      "max": 2.63049
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796767200,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.46556,
+                      "max": 2.63049
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796770800,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.42798,
+                      "max": 2.59291
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796774400,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.46556,
+                      "max": 2.63049
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796778000,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.50314,
+                      "max": 2.63049
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796781600,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.54072,
+                      "max": 2.66807
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796785200,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.54072,
+                      "max": 2.70565
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796788800,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.57829,
+                      "max": 2.74323
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796792400,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.69103,
+                      "max": 2.85596
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796796000,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.40502,
+                      "max": 2.85596
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796799600,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.72861,
+                      "max": 2.85596
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796803200,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.69103,
+                      "max": 2.85596
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796806800,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.65345,
+                      "max": 2.7808
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796810400,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.57829,
+                      "max": 2.74323
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796814000,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.50314,
+                      "max": 2.66807
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796817600,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.42798,
+                      "max": 2.55533
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796821200,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.35282,
+                      "max": 2.51776
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796824800,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 1.0,
+                    "max": 2.0,
+                    "plus": false,
+                    "humanRelation": "Knee to thigh",
+                    "raw": {
+                      "min": 1.31525,
+                      "max": 2.48018
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796828400,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 1.0,
+                    "max": 2.0,
+                    "plus": false,
+                    "humanRelation": "Knee to thigh",
+                    "raw": {
+                      "min": 1.24009,
+                      "max": 2.36744
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796832000,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 1.0,
+                    "max": 2.0,
+                    "plus": false,
+                    "humanRelation": "Knee to thigh",
+                    "raw": {
+                      "min": 1.20251,
+                      "max": 2.32986
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796835600,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 1.0,
+                    "max": 2.0,
+                    "plus": false,
+                    "humanRelation": "Knee to thigh",
+                    "raw": {
+                      "min": 1.16493,
+                      "max": 2.32986
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796839200,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 1.0,
+                    "max": 2.0,
+                    "plus": false,
+                    "humanRelation": "Knee to thigh",
+                    "raw": {
+                      "min": 1.16493,
+                      "max": 2.29228
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796842800,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 1.0,
+                    "max": 2.0,
+                    "plus": false,
+                    "humanRelation": "Knee to thigh",
+                    "raw": {
+                      "min": 1.12735,
+                      "max": 2.25471
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796846400,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 1.0,
+                    "max": 2.0,
+                    "plus": false,
+                    "humanRelation": "Knee to thigh",
+                    "raw": {
+                      "min": 1.08977,
+                      "max": 2.21713
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796850000,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 1.0,
+                    "max": 2.0,
+                    "plus": false,
+                    "humanRelation": "Knee to thigh",
+                    "raw": {
+                      "min": 1.0522,
+                      "max": 2.21713
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796853600,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 1.0,
+                    "max": 2.0,
+                    "plus": false,
+                    "humanRelation": "Knee to thigh",
+                    "raw": {
+                      "min": 1.0522,
+                      "max": 2.17955
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796857200,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 1.0,
+                    "max": 2.0,
+                    "plus": false,
+                    "humanRelation": "Knee to thigh",
+                    "raw": {
+                      "min": 1.0522,
+                      "max": 2.17955
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796860800,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 1.0,
+                    "max": 2.0,
+                    "plus": false,
+                    "humanRelation": "Knee to thigh",
+                    "raw": {
+                      "min": 1.0522,
+                      "max": 2.21713
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796864400,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 1.0,
+                    "max": 2.0,
+                    "plus": false,
+                    "humanRelation": "Knee to thigh",
+                    "raw": {
+                      "min": 1.0522,
+                      "max": 2.21713
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796868000,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 1.0,
+                    "max": 2.0,
+                    "plus": false,
+                    "humanRelation": "Knee to thigh",
+                    "raw": {
+                      "min": 1.12735,
+                      "max": 2.25471
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796871600,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 1.0,
+                    "max": 2.0,
+                    "plus": false,
+                    "humanRelation": "Knee to thigh",
+                    "raw": {
+                      "min": 1.16493,
+                      "max": 2.29228
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796875200,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 1.0,
+                    "max": 2.0,
+                    "plus": false,
+                    "humanRelation": "Knee to thigh",
+                    "raw": {
+                      "min": 1.20251,
+                      "max": 2.36744
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796878800,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 1.0,
+                    "max": 2.0,
+                    "plus": false,
+                    "humanRelation": "Knee to thigh",
+                    "raw": {
+                      "min": 1.24009,
+                      "max": 2.40502
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796882400,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 1.0,
+                    "max": 2.0,
+                    "plus": false,
+                    "humanRelation": "Knee to thigh",
+                    "raw": {
+                      "min": 1.31525,
+                      "max": 2.4426
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796886000,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.35282,
+                      "max": 2.51776
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796889600,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.3904,
+                      "max": 2.51776
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796893200,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.42798,
+                      "max": 2.55533
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796896800,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.54072,
+                      "max": 2.66807
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796900400,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.57829,
+                      "max": 2.74323
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796904000,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.65345,
+                      "max": 2.7808
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796907600,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 1.69103,
+                      "max": 2.85596
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796911200,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.4426,
+                      "max": 2.93112
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796914800,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.48018,
+                      "max": 2.93112
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796918400,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.40502,
+                      "max": 2.89354
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796922000,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.4426,
+                      "max": 2.93112
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796925600,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.48018,
+                      "max": 2.9687
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796929200,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.51776,
+                      "max": 3.00628
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796932800,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.51776,
+                      "max": 3.04385
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796936400,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.48018,
+                      "max": 2.9687
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796940000,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.48018,
+                      "max": 2.9687
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796943600,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.51776,
+                      "max": 3.00628
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796947200,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.63049,
+                      "max": 3.11901
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796950800,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.66807,
+                      "max": 3.15659
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796954400,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.66807,
+                      "max": 3.19417
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796958000,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.70565,
+                      "max": 3.23175
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796961600,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.70565,
+                      "max": 3.23175
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796965200,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.70565,
+                      "max": 3.23175
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796968800,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.70565,
+                      "max": 3.23175
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796972400,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": true,
+                    "humanRelation": "Thigh to stomach",
+                    "raw": {
+                      "min": 2.74323,
+                      "max": 3.3069
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796976000,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": true,
+                    "humanRelation": "Thigh to stomach",
+                    "raw": {
+                      "min": 2.7808,
+                      "max": 3.3069
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796979600,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": true,
+                    "humanRelation": "Thigh to stomach",
+                    "raw": {
+                      "min": 2.70565,
+                      "max": 3.26932
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796983200,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": true,
+                    "humanRelation": "Thigh to stomach",
+                    "raw": {
+                      "min": 2.74323,
+                      "max": 3.26932
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796986800,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": false,
+                    "humanRelation": "Thigh to waist",
+                    "raw": {
+                      "min": 2.66807,
+                      "max": 3.19417
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796990400,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": true,
+                    "humanRelation": "Thigh to stomach",
+                    "raw": {
+                      "min": 2.74323,
+                      "max": 3.26932
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796994000,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": true,
+                    "humanRelation": "Thigh to stomach",
+                    "raw": {
+                      "min": 2.81838,
+                      "max": 3.34448
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1796997600,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": true,
+                    "humanRelation": "Thigh to stomach",
+                    "raw": {
+                      "min": 2.29228,
+                      "max": 3.45722
+                    }
+                  }
+                },
+                {
+                  "timestamp": 1797001200,
+                  "utcOffset": 8,
+                  "surf": {
+                    "min": 2.0,
+                    "max": 3.0,
+                    "plus": true,
+                    "humanRelation": "Thigh to stomach",
+                    "raw": {
+                      "min": 2.40502,
+                      "max": 3.53237
+                    }
+                  }
+                }
+              ]
+            }
+          }
         }
       },
       "requests": {
@@ -1475,26 +2516,11 @@
           }
         }
       },
-      "failed": {
-        "605112930a374f33cf5f8f05:surf": {
-          "endpoint": "surf",
-          "params": {
-            "cacheEnabled": "true",
-            "days": "3",
-            "intervalHours": "1",
-            "spotId": "605112930a374f33cf5f8f05",
-            "units[waveHeight]": "FT"
-          }
-        }
-      },
+      "failed": {},
       "closed": false,
       "alternates": {}
     }
   },
-  "cooldowns": {
-    "605112930a374f33cf5f8f05:surf": {
-      "until": 1796757209.02833
-    }
-  },
+  "cooldowns": {},
   "last_request": 1796756909.02833
 }
