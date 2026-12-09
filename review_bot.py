@@ -395,7 +395,7 @@ REVISION_INSTRUCTIONS = (
     'Use report_format.qualifying_windows as the baseline for the initial report. '
     'The following surf rules describe the baseline, not a reason to undo reviewer corrections. '
     'For Batu Bolong, yellow/Poor to fair permits all tiers and orange/Poor permits beginners only. '
-    'Use nearshore wave energy: at rounded tide >=1.5 m at least 400 kJ is required; for tide >0.2 and <1.5 m, 60–400 inclusive qualifies all tiers subject to other rules; '
+    'Use nearshore wave energy: at rounded tide >=1.6 m at least 400 kJ is required; for tide >0.2 and <1.6 m, 60–400 inclusive qualifies all tiers subject to other rules; '
     '1000 or above permits advanced only. Beginners use inside, others outside. '
     'Beginners require breaking surf below 2.5 m and inside tide at least 0.8 m except the stated low tide exception. '
     'Do not impose old 2 ft/4 ft, period, 600-energy, or intermediate mid-tide limits on Batu Bolong. '
@@ -603,7 +603,7 @@ def revision_input(report, feedback):
                                            'strong_wind_kmh': 20, 'flat_energy_feed': 100,
                                            'beginner_energy_max_feed': 600, 'batu_low_tide_min_kj': 60, 'batu_high_tide_min_kj': 400, 'low_rating_wind_above_kmh': 15,
                                            'batu_advanced_only_energy_kj': 1000, 'batu_beginner_surf_max_m': 2.5,
-                                           'batu_high_tide_energy_boundary_m': 1.5, 'batu_inside_tide_min_m': 0.8, 'batu_red_gust_kmh': 17},
+                                           'batu_high_tide_energy_boundary_m': 1.6, 'batu_inside_tide_min_m': 0.8, 'batu_red_gust_kmh': 17},
                        },
                        'required_verbatim_text': []},
                       ensure_ascii=False)

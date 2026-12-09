@@ -113,7 +113,7 @@ export function createWorker(fetcher = globalThis.fetch, clock = Date.now) {
       `UPDATE control SET wake_at = ?, wake_attempts = wake_attempts + 1,
        next_wake_at = ? + CASE WHEN wake_attempts = 0 THEN 60000
                               WHEN wake_attempts = 1 THEN 120000
-                              WHEN wake_attempts = 2 THEN 240000 ELSE 900000 END
+                              WHEN wake_attempts = 2 THEN 240000 ELSE 300000 END
        WHERE id = 1 AND wake_at <= ? AND next_wake_at <= ? RETURNING id`,
     ).bind(now, now, now - 30_000, now).first();
     if (!claimed) return false;

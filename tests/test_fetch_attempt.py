@@ -50,7 +50,7 @@ class AttemptTests(unittest.TestCase):
             self.assertEqual(fetch(self.source, a, URL), PAYLOAD)
         self.source.request_json.assert_not_called()
 
-    def test_403_has_only_one_minimal_fallback_and_no_repeat_cycle(self):
+    def test_403_has_one_immediate_fallback_then_waits(self):
         self.status = 403
         with self.attempt().locked() as a:
             self.assertEqual(fetch(self.source, a, URL), {'data': {'wind': []}})
@@ -58,7 +58,7 @@ class AttemptTests(unittest.TestCase):
         self.assertIn('days=2', self.source.request_json.call_args.args[0])
         with self.attempt().locked() as a:
             fetch(self.source, a, URL)
-            self.assertFalse(a.pending())
+            self.assertTrue(a.pending())
         self.assertEqual(self.source.request_json.call_count, 2)
 
     def test_minimal_success_is_saved_under_actual_request_not_days_three(self):
@@ -93,7 +93,7 @@ class AttemptTests(unittest.TestCase):
             fetch(self.source, a, BASE + 'energy?spotId=spot&days=3')
         self.assertEqual(self.source.request_json.call_count, 1)
 
-    def test_second_failure_exhausts_budget_and_blocked_endpoint_first(self):
+    def test_second_failure_waits_and_blocked_endpoint_first(self):
         self.status = 500
         with self.attempt().locked() as a:
             fetch(self.source, a, URL)
@@ -105,9 +105,10 @@ class AttemptTests(unittest.TestCase):
         self.source.request_json.assert_not_called()
         self.now += 300
         with self.attempt().locked() as a:
-            preflight(self.source, a)
+            with self.assertRaises(FetchDeferred):
+                preflight(self.source, a)
             fetch(self.source, a, URL)
-            self.assertFalse(a.pending())
+            self.assertTrue(a.pending())
         self.assertEqual(self.source.request_json.call_count, 1)
 
     def test_inflight_attempt_survives_cancellation(self):
@@ -120,13 +121,61 @@ class AttemptTests(unittest.TestCase):
             self.assertTrue(a.begin(SPEC))
         self.now += 300
         with self.attempt().locked() as a:
-            self.assertFalse(a.begin(SPEC))
+            self.assertTrue(a.begin(SPEC))
 
     def test_checkpoint_failure_prevents_http(self):
         with self.attempt(persist=True).locked() as a, patch('fetch_attempt.subprocess.run', side_effect=OSError):
             with self.assertRaises(CheckpointFailed):
                 fetch(self.source, a, URL)
         self.source.request_json.assert_not_called()
+
+    def test_release52_five_403_attempts_survive_restart_then_stop(self):
+        self.status = 403
+        with self.attempt().locked() as a:
+            fetch(self.source, a, URL)
+        self.assertEqual(self.source.request_json.call_count, 2)
+        for expected in (3, 4, 5):
+            self.now += 300
+            with self.attempt().locked() as a:
+                fetch(self.source, a, URL)
+                self.assertEqual(a.pending(), expected < 5)
+            self.assertEqual(self.source.request_json.call_count, expected)
+        self.now += 300
+        with self.attempt().locked() as a:
+            fetch(self.source, a, URL)
+            self.assertFalse(a.may_request(SPEC))
+        self.assertEqual(self.source.request_json.call_count, 5)
+
+    def test_release52_deadline_and_closed_cycle_cannot_be_reopened(self):
+        self.status = 500
+        with self.attempt().locked() as a:
+            fetch(self.source, a, URL)
+        self.now += 1800
+        with self.attempt().locked() as a:
+            fetch(self.source, a, URL)
+            self.assertFalse(a.pending())
+        self.assertEqual(self.source.request_json.call_count, 1)
+        with self.attempt('2026-11-08').locked() as a:
+            a.cycle['closed'] = True
+            a.save()
+        with self.attempt('2026-11-08').locked() as a:
+            fetch(self.source, a, URL)
+        self.assertEqual(self.source.request_json.call_count, 1)
+
+    def test_release52_success_on_fifth_attempt_clears_failure(self):
+        self.status = 500
+        for attempt_number in range(1, 6):
+            if attempt_number == 5:
+                self.status = 200
+            with self.attempt().locked() as a:
+                result = fetch(self.source, a, URL)
+            self.now += 300
+        self.assertEqual(result, PAYLOAD)
+        self.assertEqual(self.source.request_json.call_count, 5)
+        with self.attempt().locked() as a:
+            self.assertFalse(a.pending())
+            self.assertEqual(fetch(self.source, a, URL), PAYLOAD)
+        self.assertEqual(self.source.request_json.call_count, 5)
 
     def test_expired_and_different_target_responses_not_used(self):
         with self.attempt().locked() as a:
@@ -139,7 +188,7 @@ class AttemptTests(unittest.TestCase):
             self.assertIsNone(a.cached(SPEC))
             self.assertTrue(a.may_request(SPEC))
 
-    def test_empty_200_not_cached_and_only_retried_once(self):
+    def test_empty_200_not_cached_and_second_failure_remains_pending(self):
         self.source.request_json.side_effect = None
         self.source.request_json.return_value = {'data': {'wind': []}}
         with self.attempt().locked() as a:
@@ -149,7 +198,7 @@ class AttemptTests(unittest.TestCase):
         self.now += 300
         with self.attempt().locked() as a:
             fetch(self.source, a, URL)
-            self.assertFalse(a.pending())
+            self.assertTrue(a.pending())
         self.assertEqual(self.source.request_json.call_count, 2)
 
     def test_success_clears_cooldown_and_records_capture(self):

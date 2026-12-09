@@ -38,7 +38,7 @@ class ReleaseSeven(unittest.TestCase):
                 self.assertEqual(windy_hour(self.row), expected)
 
     def test_low_tide_exception_and_high_tide_minimum(self):
-        for tide, energy, allowed in [(.5,60,True),(.5,400,True),(1.45,399,False),(1.45,400,True),(.75,399,True),(1.44,60,True)]:
+        for tide, energy, allowed in [(.5,60,True),(.5,400,True),(1.55,399,False),(1.45,400,True),(.75,399,True),(1.44,60,True)]:
             self.row['energy']['nearshore'] = energy
             for tier in ('beginner','intermediate','advanced'):
                 advice = batu_recommend(self.row, {'height_m':tide}, tier)

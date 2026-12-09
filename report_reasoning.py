@@ -53,7 +53,7 @@ def capture(report):
                          f"swell periods (s): {[s.get('period_s') for s in row.get('swells', [])]}.")
         if batu:
             boundary = []
-            if height in (.2,.8,1.5):
+            if height in (.2,.8,1.6):
                 boundary.append(f'rounded tide {height} m')
             if number(energy) and any(abs(energy - limit) <= 1 for limit in (60, 80, 400, 1000)):
                 boundary.append(f'{energy} kJ')
@@ -73,8 +73,8 @@ def capture(report):
                 lines.append(f"{clock(hour['start'])}: matching reviewer rule permits "
                              + (', '.join(rule['tiers']) or 'no tiers') + ', subject to the physical limits.')
     if batu:
-        lines.extend(['', 'Rules for all levels: minimum 80 kJ. At rounded tide above 0.2 and below 1.5 m, '
-                      '60–400 kJ inclusive qualifies under the low-tide exception. At 1.5 m or higher, minimum 400 kJ. '
+        lines.extend(['', 'Rules for all levels: minimum 80 kJ. At rounded tide above 0.2 and below 1.6 m, '
+                      '60–400 kJ inclusive qualifies under the low-tide exception. At 1.6 m or higher, minimum 400 kJ. '
                       'At 1000 kJ or higher only advanced qualifies. Very poor excludes all; Poor permits beginner only; '
                       'Poor to fair and better permit all subject to other limits. Wind adds a warning above 15 km/h '
                       'on the three low ratings and at 20 km/h or higher on better ratings.'])

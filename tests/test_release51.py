@@ -34,22 +34,22 @@ class Release51(unittest.TestCase):
 
     def test_slow_wave_note_needs_known_high_tide_and_low_energy(self):
         day = {'date': '2026-12-10'}
-        item = {'tide': {'height_m': 1.5}, 'row': {'energy': {'nearshore': 200}}}
+        item = {'tide': {'height_m': 1.6}, 'row': {'energy': {'nearshore': 200}}}
         self.assertEqual(len(general_guidance(day, [item])), 2)
         self.assertIn('not included', general_guidance(day, [item])[1])
-        for height, energy in [(1.44, 200), (1.5, 400), (1.6, None)]:
+        for height, energy in [(1.54, 200), (1.6, 400), (1.6, None)]:
             item['tide']['height_m'], item['row']['energy']['nearshore'] = height, energy
             self.assertEqual(len(general_guidance(day, [item])), 1)
 
     def test_tide_threshold_unchanged_and_half_up(self):
         row = dict(surf_min_ft=1, surf_max_ft=2, wind={'speed_kts': 2},
                    energy={'nearshore': 200}, rating={'key': 'FAIR'})
-        self.assertEqual(rounded_tide(1.45), 1.5)
-        for height in (1.45, 1.5, 1.6):
+        self.assertEqual(rounded_tide(1.55), 1.6)
+        for height in (1.55, 1.6, 1.7):
             for tier in ('beginner', 'intermediate', 'advanced'):
                 self.assertEqual(batu_recommend(row, {'height_m': height}, tier)['status'], 'not recommended')
         for tier in ('beginner', 'intermediate', 'advanced'):
-            self.assertEqual(batu_recommend(row, {'height_m': 1.44}, tier)['status'], 'suitable to consider')
+            self.assertEqual(batu_recommend(row, {'height_m': 1.54}, tier)['status'], 'suitable to consider')
 
     def test_combined_section_keeps_advanced_only_distinction(self):
         sample = json.loads((Path(__file__).parent / 'fixtures/november_1_2026.json').read_text())

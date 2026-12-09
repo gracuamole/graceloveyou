@@ -361,6 +361,18 @@ test('unsuccessful work backs off instead of waking GitHub every minute forever'
   assert.equal(f.calls.length, 3);
 });
 
+test('recovery backoff caps at five minutes to fit forecast retries in the window', async () => {
+  const f = fixture();
+  await f.run('/telegram', f.update());
+  await f.run('/ack', { ids: [10] });
+  for (const minutes of [1, 2, 4, 5, 5]) {
+    const before = f.calls.length;
+    f.advance(minutes * 60000);
+    await f.worker.scheduled({}, f.env, {});
+    assert.equal(f.calls.length, before + 1);
+  }
+});
+
 
 test('diagnostic explains rejection without exposing message text or IDs', async (t) => {
   const logs = t.mock.method(console, 'warn', () => {});

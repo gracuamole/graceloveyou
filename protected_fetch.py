@@ -1,7 +1,7 @@
 """Release 2 transport policy layered over the existing Surfline parser."""
 from urllib.parse import urlencode
 
-from fetch_attempt import request_key, request_spec, FetchDeferred
+from fetch_attempt import request_key, request_spec, FetchDeferred, MAX_ENDPOINT_ATTEMPTS
 from run_log import log_event
 
 BASE = 'https://services.surfline.com/kbyg/spots/forecasts/'
@@ -75,7 +75,7 @@ def preflight(source, attempt):
         if attempt.may_request(spec):
             fetch(source, attempt, BASE + spec['endpoint'] + '?' + urlencode(spec['params']))
         family = attempt.family(spec)
-        if (family in attempt.cycle['failed'] and attempt.cycle['counts'].get(family, 0) < 2
+        if (family in attempt.cycle['failed'] and attempt.cycle['counts'].get(family, 0) < MAX_ENDPOINT_ATTEMPTS
                 and max(attempt.clock(), attempt.data.get('rate_limit_until', 0),
                         attempt.data['cooldowns'].get(family, {}).get('until', 0))
                     < attempt.cycle['started'] + 1800):

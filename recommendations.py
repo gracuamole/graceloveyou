@@ -200,8 +200,8 @@ def batu_recommend(row, tide, tier):
         return advice
     reasons = []
     height = rounded_tide(tide['height_m'])
-    low_exception = .2 < height < 1.5 and 60 <= energy <= 400
-    if height >= 1.5 and energy < 400:
+    low_exception = .2 < height < 1.6 and 60 <= energy <= 400
+    if height >= 1.6 and energy < 400:
         reasons.append('At this tide at least 400 kJ is needed')
     if energy < 80 and not low_exception:
         reasons.append('Wave energy is below 80 kJ')
@@ -411,7 +411,7 @@ def general_guidance(day, intervals):
         notes.append('During this season, from 11am onwards, wind usually makes the waves choppier and less consistent. '
                      'Surfing is still possible, but catching waves and paddling out can be harder. Before 11am, waves are usually smoother.')
     if any(i.get('tide') and number(i['tide'].get('height_m'))
-           and rounded_tide(i['tide']['height_m']) >= 1.5
+           and rounded_tide(i['tide']['height_m']) >= 1.6
            and positive((i['row'].get('energy') or {}).get('nearshore'))
            and i['row']['energy']['nearshore'] < 400 for i in intervals):
         notes.append('Other high-tide times may still work, but waves can be slow or flat when energy is low. '

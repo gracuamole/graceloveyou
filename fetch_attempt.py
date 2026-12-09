@@ -15,6 +15,7 @@ from urllib.parse import urlparse, parse_qsl
 from run_log import log_event
 
 WINDOW = 30 * 60
+MAX_ENDPOINT_ATTEMPTS = 5
 RETRY_DELAY = 5 * 60
 ENDPOINTS = {'conditions', 'rating', 'surf', 'swells', 'wind', 'tides', 'energy', 'weather'}
 PARAMS = {'spotId', 'days', 'intervalHours', 'cacheEnabled', 'units', 'units[waveHeight]', 'units[swellHeight]', 'units[windSpeed]', 'units[tideHeight]', 'units[temperature]'}
@@ -168,7 +169,7 @@ class Attempts:
     def may_request(self, spec):
         family = self.family(spec)
         return (not self.cycle['closed'] and self.clock() - self.cycle['started'] < WINDOW
-                and self.cycle['counts'].get(family, 0) < 2
+                and self.cycle['counts'].get(family, 0) < MAX_ENDPOINT_ATTEMPTS
                 and self.clock() >= self.data.get('rate_limit_until', 0)
                 and self.clock() >= self.data['cooldowns'].get(family, {}).get('until', 0))
 
@@ -208,10 +209,10 @@ class Attempts:
         delay = max(RETRY_DELAY, retry_after(header, self.clock()))
         if status == 429:
             self.data['rate_limit_until'] = self.clock() + delay
-        if status in (401, 403):
+        if status == 401:
             delay = WINDOW
         if allow_minimal and status == 403 and self.cycle['counts'].get(family, 0) == 1:
-            delay = 0  # The one tested alternate request consumes the second attempt.
+            delay = 0  # The tested alternate consumes an attempt; later failures wait at least five minutes.
         self.data['cooldowns'][family] = {'until': self.clock() + delay}
         self.cycle['failed'][family] = spec
         self.save()
@@ -232,7 +233,7 @@ class Attempts:
 
     def pending(self):
         deadline = self.cycle['started'] + WINDOW
-        return any(self.cycle['counts'].get(family, 0) < 2
+        return any(self.cycle['counts'].get(family, 0) < MAX_ENDPOINT_ATTEMPTS
                    and max(self.clock(), self.data.get('rate_limit_until', 0), self.data['cooldowns'].get(family, {}).get('until', 0)) < deadline
                    for family in self.cycle['failed']) and not self.cycle['closed']
 
