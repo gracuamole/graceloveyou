@@ -39759,11 +39759,13 @@
         "Forecast date: 10 December 2026\n\n🟢 BATU BOLONG\n\n1️⃣ BEGINNER\nNo qualifying window.\n\n2️⃣ INTERMEDIATE\nNo qualifying window.\n\n3️⃣ ADVANCED\nNo qualifying window."
       ],
       "revision": 2,
-      "status": "draft",
+      "status": "review",
       "draft_ids": [
         341
       ],
-      "prompt_ids": [],
+      "prompt_ids": [
+        342
+      ],
       "review_chat_id": -1003835479548,
       "generation_reasoning": "Spot: Old Man's / Batu Bolong. Sunrise 05:55, sunset 18:31. Round sunrise up and sunset down: 06:00–18:00.\nWave height uses the hourly Surfline surf_human descriptions within daylight.\n🌊 Wave height: knee to thigh from 6am, then thigh to waist from 3pm\n\nSurfline inputs shared by all levels, by hour\nTide: interpolated metres → nearest 0.1 m (half up). Wind/gust: knots × 1.852 → km/h rounded up.\n06:00 Knee to thigh; 1.0–2.0 ft (max 0.610 m); POOR_TO_FAIR; unavailable kJ; tide 0.53645→0.5 m; wind/gust 3.1→6 / 3.7→7.\n07:00 Knee to thigh; 1.0–2.0 ft (max 0.610 m); POOR_TO_FAIR; unavailable kJ; tide 0.86258→0.9 m; wind/gust 2.9→6 / 3.7→7.\n08:00 Knee to thigh; 1.0–2.0 ft (max 0.610 m); POOR_TO_FAIR; unavailable kJ; tide 1.2893→1.3 m; wind/gust 2.2→5 / 3.1→6.\n09:00 Knee to thigh; 1.0–2.0 ft (max 0.610 m); POOR_TO_FAIR; unavailable kJ; tide 1.70078→1.7 m; wind/gust 2.7→6 / 4.5→9.\n10:00 Knee to thigh; 1.0–2.0 ft (max 0.610 m); POOR_TO_FAIR; unavailable kJ; tide 1.99644→2.0 m; wind/gust 4.4→9 / 6.0→12.\n11:00 Knee to thigh; 1.0–2.0 ft (max 0.610 m); POOR_TO_FAIR; unavailable kJ; tide 2.11531→2.1 m; wind/gust 5.6→11 / 6.6→13.\n12:00 Knee to thigh; 1.0–2.0 ft (max 0.610 m); POOR_TO_FAIR; unavailable kJ; tide 2.04216→2.0 m; wind/gust 6.9→13 / 7.2→14.\n13:00 Knee to thigh; 1.0–2.0 ft (max 0.610 m); POOR_TO_FAIR; unavailable kJ; tide 1.81356→1.8 m; wind/gust 7.9→15 / 8.4→16.\n14:00 Knee to thigh; 1.0–2.0 ft (max 0.610 m); POOR_TO_FAIR; unavailable kJ; tide 1.51486→1.5 m; wind/gust 8.1→16 / 8.6→16.\n15:00 Thigh to waist; 2.0–3.0 ft (max 0.914 m); POOR_TO_FAIR; unavailable kJ; tide 1.23749→1.2 m; wind/gust 7.4→14 / 7.8→15.\n16:00 Thigh to waist; 2.0–3.0 ft (max 0.914 m); POOR_TO_FAIR; unavailable kJ; tide 1.07594→1.1 m; wind/gust 7.7→15 / 7.8→15.\n17:00 Thigh to waist; 2.0–3.0 ft (max 0.914 m); POOR_TO_FAIR; unavailable kJ; tide 1.08814→1.1 m; wind/gust 7.0→13 / 7.4→14.\n\nRules for all levels: minimum 80 kJ. At rounded tide above 0.2 and below 1.5 m, 60–400 kJ inclusive qualifies under the low-tide exception. At 1.5 m or higher, minimum 400 kJ. At 1000 kJ or higher only advanced qualifies. Very poor excludes all; Poor permits beginner only; Poor to fair and better permit all subject to other limits. Wind adds a warning above 15 km/h on the three low ratings and at 20 km/h or higher on better ratings.\n\nBEGINNER\nInside: breaking surf below 2.5 m and tide at least 0.8 m unless the low-tide exception applies.\nCould not confirm a suitable window from the available data.\n06:00: unknown. Missing wave energy\n07:00: unknown. Missing wave energy\n08:00: unknown. Missing wave energy\n09:00: unknown. Missing wave energy\n10:00: unknown. Missing wave energy\n11:00: unknown. Missing wave energy\n12:00: unknown. Missing wave energy\n13:00: unknown. Missing wave energy\n14:00: unknown. Missing wave energy\n15:00: unknown. Missing wave energy\n16:00: unknown. Missing wave energy\n17:00: unknown. Missing wave energy\n\nINTERMEDIATE\nOutside: apply the shared rules; no mid-tide restriction.\nCould not confirm a suitable window from the available data.\n06:00: unknown. Missing wave energy\n07:00: unknown. Missing wave energy\n08:00: unknown. Missing wave energy\n09:00: unknown. Missing wave energy\n10:00: unknown. Missing wave energy\n11:00: unknown. Missing wave energy\n12:00: unknown. Missing wave energy\n13:00: unknown. Missing wave energy\n14:00: unknown. Missing wave energy\n15:00: unknown. Missing wave energy\n16:00: unknown. Missing wave energy\n17:00: unknown. Missing wave energy\n\nADVANCED\nOutside: apply the shared rules; no mid-tide restriction.\nCould not confirm a suitable window from the available data.\n06:00: unknown. Missing wave energy\n07:00: unknown. Missing wave energy\n08:00: unknown. Missing wave energy\n09:00: unknown. Missing wave energy\n10:00: unknown. Missing wave energy\n11:00: unknown. Missing wave energy\n12:00: unknown. Missing wave energy\n13:00: unknown. Missing wave energy\n14:00: unknown. Missing wave energy\n15:00: unknown. Missing wave energy\n16:00: unknown. Missing wave energy\n17:00: unknown. Missing wave energy\n\nCautions\nBefore sunrise, rounded gust ≥17 km/h triggers choppiness. Gusts (km/h): 00:00 7, 01:00 7, 02:00 6, 03:00 8, 04:00 7, 05:00 6.\nWindy later: rising wind or gusts with daylight wind ≥17 km/h, or any windy hour. Strong currents: qualifying advanced hour with energy ≥1000 kJ.\nNo caution triggered.\nBorderline calls: 13:00 rounded wind 15 km/h at the warning boundary; 14:00 rounded tide 1.5 m, rounded wind 16 km/h at the warning boundary; 16:00 rounded wind 15 km/h at the warning boundary.",
       "remembered_feedback": [
@@ -39812,12 +39814,7 @@
           "memory_id": 6
         }
       ],
-      "feedback": "delete the \"Wave height\" section remember change",
-      "intent": {
-        "kind": "prompt",
-        "chat_id": -1003835479548,
-        "text_sha256": "dcc10dbf48540a3921fcd6cf92b0293380edbe4051c69ba86a3e37354cf02fb7"
-      }
+      "feedback": "delete the \"Wave height\" section remember change"
     }
   },
   "offset": 248715162,
