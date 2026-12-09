@@ -446,7 +446,7 @@ class ReviewTests(unittest.TestCase):
         self.tg.reset_mock()
         self.bot.advance('2026-10-31')
         self.assertEqual(self.tg.call.call_count, 3)
-        self.assertIn('8:00 AM–10:00 AM', self.tg.call.call_args_list[1].kwargs['text'])
+        self.assertIn('8 - 10 am', self.tg.call.call_args_list[1].kwargs['text'])
         self.assertTrue(self.tg.call.call_args_list[2].kwargs['text'].startswith('@Leonardosinaga'))
         self.assertNotIn('analysis_parts', self.report)
         self.assertNotIn('source_parts', self.report)
@@ -615,7 +615,7 @@ class ReviewTests(unittest.TestCase):
         self.assertTrue(self.bot.reopen_published(r['date'], '2026-10-31', '12345'))
         report = self.bot.s['reports'][r['date']]
         self.assertIn('06:00–12:00 — Inside break', '\n'.join(report['parts']))
-        self.assertIn('2️⃣ INTERMEDIATE\n06:00–12:00 — Outside break', '\n'.join(report['parts']))
+        self.assertIn('2️⃣ INTERMEDIATE-ADVANCED\n06:00–12:00 — Outside break', '\n'.join(report['parts']))
         self.assertIn('06:00–18:00', report['review_history'][0]['parts'][0])
         self.bot.advance('2026-10-31')
         self.assertEqual(self.tg.call.call_count, 2)

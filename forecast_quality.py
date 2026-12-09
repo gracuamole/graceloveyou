@@ -1,6 +1,6 @@
 """Describe absent inputs without treating them as favourable surf conditions."""
 from datetime import datetime
-from recommendations import BALI, number, positive, daylight_intervals, report_header
+from recommendations import BALI, number, positive, daylight_intervals, report_header, is_batu_bolong, general_guidance
 from phase2 import build_blocks, chunks
 
 LABELS = {'wind': 'Wind and gusts', 'tides': 'Tide', 'energy': 'Wave energy',
@@ -46,7 +46,12 @@ def render(data, target, name, missing, intervals):
     if intervals is None:
         report = report_header(target, name) + '\n🌊 Wave height: Unavailable\n\n' + '\n\n'.join(
             title + '\nCould not assess surf times because sunrise/sunset data is unavailable.'
-            for title in ('1️⃣ BEGINNER', '2️⃣ INTERMEDIATE', '3️⃣ ADVANCED'))
+            for title in (('1️⃣ BEGINNER', '2️⃣ INTERMEDIATE-ADVANCED') if is_batu_bolong(name)
+                          else ('1️⃣ BEGINNER', '2️⃣ INTERMEDIATE', '3️⃣ ADVANCED')))
+        if is_batu_bolong(name):
+            guidance = general_guidance({'date': target}, [])
+            if guidance:
+                report += '\n\nGeneral guidance\n' + '\n'.join('- ' + text for text in guidance)
         parts = chunks([report], limit=3000)
     else:
         parts = chunks(build_blocks(data, target, name), limit=3000)
@@ -68,4 +73,8 @@ def render(data, target, name, missing, intervals):
         elif endpoint == 'weather':
             detail += ', so I could not confirm the daylight surfing window'
         notes.append(detail + '.')
+        failure = data.get('endpoint_failures', {}).get(endpoint, {})
+        status = failure.get('http_status')
+        if type(status) is int and status >= 400:
+            notes.append(f'The last {LABELS[endpoint].lower()} request returned HTTP {status}.')
     return parts, ('Data notes: ' + ' '.join(notes) if notes else '')

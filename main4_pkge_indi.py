@@ -144,6 +144,13 @@ def empty_feed(endpoint):
 
 def curl_get_json(url):
     endpoint = urlparse(url).path.rsplit("/", 1)[-1]
+    if endpoint == 'tides':
+        parsed = urlparse(url)
+        params = dict(parse_qsl(parsed.query))
+        params['units[tideHeight]'] = 'M'
+        url = urlunparse(parsed._replace(query=urlencode(params)))
+        # Request metres; normalized_units still supplies FT to surf-mcp's
+        # fixed height_ft parser. Recommendation thresholds remain in metres.
     if endpoint == 'consistency':
         return empty_feed(endpoint)  # Wave counts are unused: no HTTP request.
     if attempt_context is not None:

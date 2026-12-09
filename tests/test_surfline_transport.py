@@ -131,6 +131,18 @@ class TransportTests(unittest.TestCase):
         self.curl.get.assert_not_called()
         self.plain.get.assert_not_called()
 
+    def test_primary_tide_request_asks_for_metres_without_extra_request(self):
+        from urllib.parse import urlparse, parse_qs
+        payload = {'associated': {'units': {'tideHeight': 'M'}},
+                   'data': {'tides': [{'timestamp': 123, 'height': 1.5}]}}
+        self.curl.get.return_value = self.response(200, payload)
+        result = self.transport.curl_get_json(self.base + 'tides' + self.query + '&units%5BtideHeight%5D=FT')
+        self.assertEqual(parse_qs(urlparse(self.curl.get.call_args.args[0]).query)['units[tideHeight]'], ['M'])
+        self.curl.get.assert_called_once()
+        self.plain.get.assert_not_called()
+        self.assertEqual(result['associated']['units']['tideHeight'], 'FT')
+        self.assertAlmostEqual(result['data']['tides'][0]['height'] * .3048, 1.5)
+
 
 if __name__ == '__main__':
     unittest.main()

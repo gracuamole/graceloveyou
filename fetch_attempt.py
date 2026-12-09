@@ -201,6 +201,10 @@ class Attempts:
 
     def failure(self, spec, status, header=None, allow_minimal=False):
         family = self.family(spec)
+        self.cycle.setdefault('failure_details', {})[spec['endpoint']] = {
+            'http_status': status if type(status) is int else 0,
+            'attempts': self.cycle['counts'].get(family, 0),
+        }
         delay = max(RETRY_DELAY, retry_after(header, self.clock()))
         if status == 429:
             self.data['rate_limit_until'] = self.clock() + delay
@@ -242,5 +246,7 @@ class Attempts:
             raise ValueError('Forecast capture spread exceeded')
         iso = lambda ts: datetime.fromtimestamp(ts, timezone.utc).isoformat()
         return {'captured_at_utc': iso(min(timestamps)),
+                'endpoint_failures': {k: v for k, v in self.cycle.get('failure_details', {}).items()
+                                      if k in {s['endpoint'] for s in self.cycle['failed'].values()}},
                 'endpoint_captures': {e['spec']['endpoint']: {'captured_at_utc': iso(e['captured']),
                      'request': e['spec'], 'source': 'Surfline'} for e in entries}}

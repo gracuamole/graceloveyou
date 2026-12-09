@@ -33,7 +33,7 @@ def report_header(target, name):
 
 def report_bold_entities(text):
     """Telegram entity offsets count UTF-16 units, including preceding emoji."""
-    headings = {'🟢 BEGINNER', '🟡 INTERMEDIATE', '🔵 ADVANCED', '⚠️ CAUTIONS'}
+    headings = {'🟢 BEGINNER', '🟡 INTERMEDIATE', '🔵 ADVANCED', '⚠️ CAUTIONS', 'General guidance'}
     entities, offset = [], 0
     for line in text.splitlines(keepends=True):
         content = line.rstrip('\r\n')
@@ -405,12 +405,48 @@ def report_cautions(intervals):
     return cautions
 
 
+def general_guidance(day, intervals):
+    notes = []
+    if int(day['date'][5:7]) in (12, 1, 2, 3):
+        notes.append('During this season, from 11am onwards, wind usually makes the waves choppier and less consistent. '
+                     'Surfing is still possible, but catching waves and paddling out can be harder. Before 11am, waves are usually smoother.')
+    if any(i.get('tide') and number(i['tide'].get('height_m'))
+           and rounded_tide(i['tide']['height_m']) >= 1.5
+           and positive((i['row'].get('energy') or {}).get('nearshore'))
+           and i['row']['energy']['nearshore'] < 400 for i in intervals):
+        notes.append('Other high-tide times may still work, but waves can be slow or flat when energy is low. '
+                     'These times are not included in the recommended windows.')
+    return notes
+
+
+def combined_windows(intervals):
+    common = tier_windows(intervals, 'intermediate')
+    if all(qualifies(i, 'intermediate') == qualifies(i, 'advanced') for i in intervals):
+        return common
+    # Never turn the existing advanced-only energy rule into intermediate advice.
+    extra = [dict(i, tiers={**i['tiers'], 'advanced': dict(i['tiers']['advanced'],
+                 status='not recommended' if qualifies(i, 'intermediate') else i['tiers']['advanced']['status'])})
+             for i in intervals]
+    if any(qualifies(i, 'advanced') for i in extra):
+        return ['Both levels: ' + line for line in common] + [
+            'Advanced only: ' + line for line in tier_windows(extra, 'advanced')]
+    return common
+
+
 def render_day(day, name):
     intervals = daylight_intervals(day, name)
     blocks = [report_header(day['date'], name) + '\n' + wave_line(intervals)]
-    for tier, heading in zip(TIERS, ('1️⃣ BEGINNER', '2️⃣ INTERMEDIATE', '3️⃣ ADVANCED')):
-        blocks.append(heading + '\n' + '\n'.join(tier_windows(intervals, tier)))
+    if is_batu_bolong(name):
+        blocks.append('1️⃣ BEGINNER\n' + '\n'.join(tier_windows(intervals, 'beginner')))
+        blocks.append('2️⃣ INTERMEDIATE-ADVANCED\n' + '\n'.join(combined_windows(intervals)))
+    else:
+        for tier, heading in zip(TIERS, ('1️⃣ BEGINNER', '2️⃣ INTERMEDIATE', '3️⃣ ADVANCED')):
+            blocks.append(heading + '\n' + '\n'.join(tier_windows(intervals, tier)))
     cautions = report_cautions(intervals)
     if cautions:
         blocks.append('⚠️ CAUTIONS\n' + '\n'.join('- ' + text for text in cautions))
+    if is_batu_bolong(name):
+        guidance = general_guidance(day, intervals)
+        if guidance:
+            blocks.append('General guidance\n' + '\n'.join('- ' + text for text in guidance))
     return blocks

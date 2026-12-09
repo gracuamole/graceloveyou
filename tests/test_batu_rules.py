@@ -23,8 +23,8 @@ class BatuRules(unittest.TestCase):
         report = json.loads((Path(__file__).parent / 'fixtures/november_1_2026.json').read_text())
         text = '\n\n'.join(build_blocks(report['forecast'], report['date'], report['name']))
         self.assertIn('1️⃣ BEGINNER\n06:00–12:00 — Inside break', text)
-        self.assertIn('2️⃣ INTERMEDIATE\n06:00–12:00 — Outside break', text)
-        self.assertIn('3️⃣ ADVANCED\n06:00–12:00 — Outside break', text)
+        self.assertIn('2️⃣ INTERMEDIATE-ADVANCED\n06:00–12:00 — Outside break', text)
+        self.assertNotIn('3️⃣ ADVANCED', text)
         self.assertIn('09:00 - 10:00 - forecasted to be windy, coach recommended', text)
         self.assertIn('🌊 Wave height: Unavailable', text)
 
@@ -39,7 +39,7 @@ class BatuRules(unittest.TestCase):
 
     def test_november_two_all_day_and_revision_share_policy(self):
         blocks = render_day(self.day, self.report['name'])
-        for index, label in ((1, 'Inside'), (2, 'Outside'), (3, 'Outside')):
+        for index, label in ((1, 'Inside'), (2, 'Outside')):
             self.assertIn('All day is surfable - ' + label + ' break', blocks[index])
         self.report['parts'] = blocks
         context = json.loads(revision_input(self.report, 'keep it short change'))
@@ -125,7 +125,7 @@ class BatuRules(unittest.TestCase):
             blocks = render_day(self.day, self.report['name'])
             self.assertEqual(blocks[1], '1️⃣ BEGINNER\nAll day is surfable - Inside break\n'
                 '15:00 - 16:00 - forecasted to be windy, coach recommended')
-            for index, heading in ((2, '2️⃣ INTERMEDIATE'), (3, '3️⃣ ADVANCED')):
+            for index, heading in ((2, '2️⃣ INTERMEDIATE-ADVANCED'),):
                 self.assertEqual(blocks[index], heading + '\nAll day is surfable - Outside break\n'
                     '15:00 - 16:00 - forecasted to be windy, but up to your personal preference if you want to surf')
 
@@ -134,7 +134,7 @@ class BatuRules(unittest.TestCase):
             row['wind']['speed_kts'] = 25 / 1.852
         self.day['hourly'][12]['energy']['nearshore'] = None
         blocks = render_day(self.day, self.report['name'])
-        for block in blocks[1:4]:
+        for block in blocks[1:3]:
             self.assertNotIn('All day', block)
             self.assertIn('06:00 - 12:00 - forecasted', block)
             self.assertIn('13:00 - 18:00 - forecasted', block)
@@ -163,7 +163,7 @@ class BatuRules(unittest.TestCase):
         revised = '\n\n'.join(self.report['parts']) + '\n- Reviewer custom note.'
         with patch.dict('os.environ', {'LLM_PROVIDER': 'gemini'}), patch('review_bot.gemini_text', return_value=revised):
             result = '\n\n'.join(revise(self.report, 'add Reviewer custom note change'))
-        self.assertEqual(result.count('forecasted to be windy'), 3)
+        self.assertEqual(result.count('forecasted to be windy'), 2)
         self.assertIn('Reviewer custom note.', result)
 
 

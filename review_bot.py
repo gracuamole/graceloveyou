@@ -289,11 +289,17 @@ class Store:
 
 
 def display_12_hour(text):
-    """Display forecast clocks in AM/PM; leave dates and already formatted clocks alone."""
-    def replace(match):
-        hour, minute = int(match[1]), match[2]
-        return f'{hour % 12 or 12}:{minute} ' + ('AM' if hour < 12 else 'PM')
-    return re.sub(r'(?<![\d:])(2[0-3]|[01]?\d):([0-5]\d)(?![\d:]|\s*[AaPp][Mm]\b)', replace, text)
+    """Compact clocks: 6 - 8 am; crossing noon: 11 am - 2 pm."""
+    def clock(match):
+        hour, minute, suffix = int(match[1]), match[2], match[3]
+        suffix = suffix.lower() if suffix else ('am' if hour < 12 else 'pm')
+        return f'{hour % 12 or 12}' + (':' + minute if minute != '00' else '') + ' ' + suffix
+    text = re.sub(r'(?<![\w:+])(2[0-3]|[01]?\d):([0-5]\d)(?:[ \t]*([AaPp][Mm]))?\b', clock, text)
+    def span(match):
+        a, ap, b, bp = match.groups()
+        ap, bp = ap.lower(), bp.lower()
+        return f'{a} - {b} {bp}' if ap == bp else f'{a} {ap} - {b} {bp}'
+    return re.sub(r'\b(\d{1,2}(?::\d{2})?)[ \t]*(am|pm)[ \t]*[–—-][ \t]*(\d{1,2}(?::\d{2})?)[ \t]*(am|pm)\b', span, text, flags=re.I)
 
 
 class Telegram:
@@ -435,6 +441,8 @@ REVISION_INSTRUCTIONS = (
 )
 
 APPLY_MEMORY = ('Apply the supplied remembered_feedback to this fresh report using its current forecast. '
+                'Keep the current combined INTERMEDIATE-ADVANCED section and General guidance section unless the reviewer explicitly asks to change them. '
+                'Seasonal guidance is local experience, not measured wind data and not a new qualifying-window rule. '
                 'Return the complete report only. Keep current-date observations and apply remembered reviewer instructions over baseline surf recommendations. '
                 'This is a draft for human review, not approval or permission to publish.')
 
@@ -762,7 +770,7 @@ def scoped_revision(report, feedback, checkpoint=None):
     section = 'Header'
     for pi, lines in enumerate(parts):
         for li, text in enumerate(lines):
-            if re.fullmatch(r'(?:1️⃣|2️⃣|3️⃣|🟢|🟡|🔵|⚠️)\s+(?:BEGINNER|INTERMEDIATE|ADVANCED|CAUTIONS)', text):
+            if re.fullmatch(r'(?:1️⃣|2️⃣|3️⃣|🟢|🟡|🔵|⚠️)\s+(?:BEGINNER|INTERMEDIATE-ADVANCED|INTERMEDIATE|ADVANCED|CAUTIONS)', text):
                 section = text
             indexed[f'P{pi}L{li}'] = dict(section=section, text=text)
     line_ids = list(indexed)
