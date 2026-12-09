@@ -39759,7 +39759,7 @@
         "Forecast date: 10 December 2026\n\n🟢 BATU BOLONG\n🌊 Wave height: knee to thigh from 6am, then thigh to waist from 3pm\n\n1️⃣ BEGINNER\nNo qualifying window.\n\n2️⃣ INTERMEDIATE\nNo qualifying window.\n\n3️⃣ ADVANCED\nNo qualifying window."
       ],
       "revision": 1,
-      "status": "review",
+      "status": "revision_pending",
       "draft_ids": [
         336
       ],
@@ -39780,22 +39780,61 @@
           "source_date": "2026-11-08",
           "source_revision": 1,
           "source_spot": "Old Man's / Batu Bolong"
+        },
+        {
+          "user_id": 941560570,
+          "chat_id": -1003835479548,
+          "update_id": 248715161,
+          "revision": 1,
+          "text": "delete the \"Wave height\" section remember change",
+          "reply_to_message_id": 337,
+          "id": 6,
+          "active": true,
+          "source_date": "2026-12-10",
+          "source_revision": 1,
+          "source_spot": "Old Man's / Batu Bolong"
         }
       ],
       "memory_pending": false,
       "reasoning_edits": [
         "remove “OLD MAN’s” in location\n\nremember change\n-Could not confirm a suitable window from the available data.\n+No qualifying window.\n-Could not confirm a suitable window from the available data.\n+No qualifying window.\n-Could not confirm a suitable window from the available data.\n+No qualifying window."
+      ],
+      "memory_saved_ids": [
+        6
+      ],
+      "feedback_log": [
+        {
+          "user_id": 941560570,
+          "chat_id": -1003835479548,
+          "update_id": 248715161,
+          "revision": 1,
+          "text": "delete the \"Wave height\" section remember change",
+          "reply_to_message_id": 337,
+          "memory_id": 6
+        }
+      ],
+      "feedback": "delete the \"Wave height\" section remember change",
+      "pending_feedback": [
+        {
+          "user_id": 941560570,
+          "chat_id": -1003835479548,
+          "update_id": 248715161,
+          "revision": 1,
+          "text": "delete the \"Wave height\" section remember change",
+          "reply_to_message_id": 337,
+          "memory_id": 6
+        }
       ]
     }
   },
-  "offset": 248715161,
+  "offset": 248715162,
   "started": true,
   "binding": [
     941560570,
     -1003835479548,
     -1004476747924
   ],
-  "last_update_outcome": "ignored_unthreaded",
+  "last_update_outcome": "memory_revision_pending",
   "outbox": {
     "forecast-error:2026-11-01": {
       "kind": "notice",
@@ -40332,6 +40371,14 @@
       "notice_ids": [
         317
       ]
+    },
+    "editing:248715161": {
+      "kind": "notice",
+      "status": "pending",
+      "parts": [
+        "I received your feedback. I’m asking the AI to update the report."
+      ],
+      "notice_ids": []
     }
   },
   "webhook_processed_ids": [
@@ -40463,7 +40510,8 @@
     248715157,
     248715158,
     248715159,
-    248715160
+    248715160,
+    248715161
   ],
   "manual_retest_requests": {
     "41192170935": {
@@ -40519,7 +40567,7 @@
   ],
   "memory": {
     "version": 1,
-    "next_id": 6,
+    "next_id": 7,
     "entries": [
       {
         "user_id": 941560570,
@@ -40589,6 +40637,19 @@
         "source_spot": "Old Man's / Batu Bolong",
         "forgotten_by": 941560570,
         "forgotten_update_id": 248715129
+      },
+      {
+        "user_id": 941560570,
+        "chat_id": -1003835479548,
+        "update_id": 248715161,
+        "revision": 1,
+        "text": "delete the \"Wave height\" section remember change",
+        "reply_to_message_id": 337,
+        "id": 6,
+        "active": true,
+        "source_date": "2026-12-10",
+        "source_revision": 1,
+        "source_spot": "Old Man's / Batu Bolong"
       }
     ]
   },
