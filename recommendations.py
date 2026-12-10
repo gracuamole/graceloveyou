@@ -27,13 +27,15 @@ def forecast_date_label(target):
 
 
 def report_header(target, name):
-    label = 'BATU BOLONG' if name.casefold() == "old man's / batu bolong" else name.upper()
-    return f'Forecast date: {forecast_date_label(target)}\n\n🟢 {label}'
+    batu = name.casefold().replace(' ', '') in ("oldman's/batubolong", 'batubolong', 'batubolong,canggu')
+    label = 'Batubolong, Canggu' if batu else name.upper()
+    return f'📆 {forecast_date_label(target)}\n\n📍{label}'
 
 
 def report_bold_entities(text):
     """Telegram entity offsets count UTF-16 units, including preceding emoji."""
-    headings = {'🟢 BEGINNER', '🟡 INTERMEDIATE', '🔵 ADVANCED', '⚠️ CAUTIONS', 'General guidance'}
+    headings = {'BEGINNER', 'INTERMEDIATE', 'ADVANCED', 'INTERMEDIATE-ADVANCED', '⚠️ CAUTIONS', 'General guidance',
+                '🟢 BEGINNER', '🟡 INTERMEDIATE', '🔵 ADVANCED'}  # Last three: older saved drafts.
     entities, offset = [], 0
     for line in text.splitlines(keepends=True):
         content = line.rstrip('\r\n')
@@ -42,7 +44,7 @@ def report_bold_entities(text):
                 prefix = content.split(label, 1)[0]
                 entities.append({'type': 'bold', 'offset': offset + len(prefix.encode('utf-16-le')) // 2,
                                  'length': len(label)})
-        if content.startswith(('Forecast date:', '📍', '🟢 ', '1️⃣ ', '2️⃣ ', '3️⃣ ', 'The report failed to change')) or content in headings:
+        if content.startswith(('Forecast date:', '🟢 ', '1️⃣ ', '2️⃣ ', '3️⃣ ', 'The report failed to change')) or content in headings:
             entities.append({'type': 'bold', 'offset': offset,
                              'length': len(content.encode('utf-16-le')) // 2})
         offset += len(line.encode('utf-16-le')) // 2
@@ -174,7 +176,7 @@ BATU_POLICY = 'batu-bolong-2026-11-01'
 
 
 def is_batu_bolong(name):
-    return 'batu bolong' in str(name).casefold()
+    return 'batubolong' in str(name).casefold().replace(' ', '')
 
 
 def rounded_tide(height):
@@ -387,14 +389,13 @@ def report_cautions(intervals):
 def general_guidance(day, intervals):
     notes = []
     if int(day['date'][5:7]) in (12, 1, 2, 3):
-        notes.append('During this season, from 11am onwards, wind usually makes the waves choppier and less consistent. '
-                     'Surfing is still possible, but catching waves and paddling out can be harder. Before 11am, waves are usually smoother.')
+        notes.append('In this season, from 11am onwards, wind starts picking up so waves are choppy. '
+                     'Still surfable, but catching waves / paddling can be harder. Before 11am, waves usually glassy.')
     if any(i.get('tide') and number(i['tide'].get('height_m'))
            and rounded_tide(i['tide']['height_m']) >= 1.6
            and positive((i['row'].get('energy') or {}).get('nearshore'))
            and i['row']['energy']['nearshore'] < 400 for i in intervals):
-        notes.append('Other high-tide times may still work, but waves can be slow or flat when energy is low. '
-                     'These times are not included in the recommended windows.')
+        notes.append('Other times not included here are still surfable, but might be slow or flat.')
     return notes
 
 
@@ -416,10 +417,10 @@ def render_day(day, name):
     intervals = daylight_intervals(day, name)
     blocks = [report_header(day['date'], name)]
     if is_batu_bolong(name):
-        blocks.append('1️⃣ BEGINNER\n' + '\n'.join(tier_windows(intervals, 'beginner')))
-        blocks.append('2️⃣ INTERMEDIATE-ADVANCED\n' + '\n'.join(combined_windows(intervals)))
+        blocks.append('BEGINNER\n' + '\n'.join(tier_windows(intervals, 'beginner')))
+        blocks.append('INTERMEDIATE-ADVANCED\n' + '\n'.join(combined_windows(intervals)))
     else:
-        for tier, heading in zip(TIERS, ('1️⃣ BEGINNER', '2️⃣ INTERMEDIATE', '3️⃣ ADVANCED')):
+        for tier, heading in zip(TIERS, ('BEGINNER', 'INTERMEDIATE', 'ADVANCED')):
             blocks.append(heading + '\n' + '\n'.join(tier_windows(intervals, tier)))
     cautions = report_cautions(intervals)
     if cautions:

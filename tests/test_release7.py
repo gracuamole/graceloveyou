@@ -51,7 +51,7 @@ class ReleaseSeven(unittest.TestCase):
         self.assertNotIn('Wave height:', text)
         self.assertNotIn('Chest', text)
         self.assertNotIn('Shoulder', text)
-        self.assertEqual(text.count('2️⃣ INTERMEDIATE-ADVANCED'), 1)
+        self.assertEqual(text.count('INTERMEDIATE-ADVANCED'), 1)
 
     def reply(self, text, msg, seq):
         return self.bot.process({'update_id':seq,'message':{'text':text,'chat':{'type':'private','id':11},

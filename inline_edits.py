@@ -17,7 +17,7 @@ def pasted_text(feedback, original):
     first = body.split('\n')[0]
     label = re.sub(r'[*_]', '', first).strip()
     if re.match(r'^(?:Forecast date:|[1-3]️?⃣\s*(?:BEGINNER|INTERMEDIATE|ADVANCED)|'
-                r'(?:BEGINNER|INTERMEDIATE|ADVANCED|CAUTIONS)\s*$|[🟢🟡🔵📍🌊⚠️])', label):
+                r'(?:BEGINNER|INTERMEDIATE-ADVANCED|INTERMEDIATE|ADVANCED|CAUTIONS)\s*$|[📆🟢🟡🔵📍🌊⚠️])', label):
         return body
     # Single/multiline copied windows and cautions, including changed numbers.
     # Instruction-like prose continues through the existing natural-language path.
@@ -29,7 +29,7 @@ def pasted_text(feedback, original):
 
 
 def complete_report(paste, original):
-    if not re.match(r'^\*{0,2}Forecast date:', paste):
+    if not re.match(r'^\*{0,2}(?:Forecast date:|📆)', paste):
         return False
     # A pasted header or first chunk must not silently delete the other sections.
     sections = ('BEGINNER', 'INTERMEDIATE', 'ADVANCED', 'CAUTIONS')

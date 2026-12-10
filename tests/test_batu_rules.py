@@ -22,9 +22,9 @@ class BatuRules(unittest.TestCase):
     def test_november_first_uses_current_batu_rules(self):
         report = json.loads((Path(__file__).parent / 'fixtures/november_1_2026.json').read_text())
         text = '\n\n'.join(build_blocks(report['forecast'], report['date'], report['name']))
-        self.assertIn('1️⃣ BEGINNER\n06:00–12:00 and 17:00–18:00 — Inside break', text)
-        self.assertIn('2️⃣ INTERMEDIATE-ADVANCED\n06:00–12:00 and 17:00–18:00 — Outside break', text)
-        self.assertNotIn('3️⃣ ADVANCED', text)
+        self.assertIn('BEGINNER\n06:00–12:00 and 17:00–18:00 — Inside break', text)
+        self.assertIn('INTERMEDIATE-ADVANCED\n06:00–12:00 and 17:00–18:00 — Outside break', text)
+        self.assertNotIn('\nADVANCED\n', text)
         self.assertIn('09:00 - 10:00 - forecasted to be windy, coach recommended', text)
         self.assertNotIn('Wave height:', text)
 
@@ -123,9 +123,9 @@ class BatuRules(unittest.TestCase):
                 row['wind']['speed_kts'] = 10 / 1.852
             self.day['hourly'][15]['wind']['speed_kts'] = speed / 1.852
             blocks = render_day(self.day, self.report['name'])
-            self.assertEqual(blocks[1], '1️⃣ BEGINNER\nAll day is surfable - Inside break\n'
+            self.assertEqual(blocks[1], 'BEGINNER\nAll day is surfable - Inside break\n'
                 '15:00 - 16:00 - forecasted to be windy, coach recommended')
-            for index, heading in ((2, '2️⃣ INTERMEDIATE-ADVANCED'),):
+            for index, heading in ((2, 'INTERMEDIATE-ADVANCED'),):
                 self.assertEqual(blocks[index], heading + '\nAll day is surfable - Outside break\n'
                     '15:00 - 16:00 - forecasted to be windy, but up to your personal preference if you want to surf')
 

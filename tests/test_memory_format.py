@@ -40,9 +40,9 @@ class MemoryFormatTests(unittest.TestCase):
 
     def assert_format(self, parts):
         text = '\n\n'.join(parts)
-        self.assertEqual(text.count('2️⃣ INTERMEDIATE-ADVANCED'), 1)
-        self.assertNotIn('2️⃣ INTERMEDIATE\n', text)
-        self.assertNotIn('3️⃣ ADVANCED', text)
+        self.assertEqual(text.count('INTERMEDIATE-ADVANCED'), 1)
+        self.assertNotIn('\nINTERMEDIATE\n', text)
+        self.assertNotIn('\nADVANCED\n', text)
         self.assertNotIn('Wave height:', text)
 
     def test_daily_memory_reaches_scoped_editor_and_checker_when_already_met(self):
@@ -96,8 +96,8 @@ class MemoryFormatTests(unittest.TestCase):
 
     def test_scoped_memory_deletes_legacy_wave_line_without_rewriting_other_lines(self):
         report = self.generate()
-        report['parts'][0] = report['parts'][0].replace('🟢 BATU BOLONG',
-            '🟢 BATU BOLONG\n🌊 Wave height: chest height all day')
+        report['parts'][0] = report['parts'][0].replace('📍Batubolong, Canggu',
+            '📍Batubolong, Canggu\n🌊 Wave height: chest height all day')
         old = deepcopy(report['parts'])
         expected = [p.replace('\n🌊 Wave height: chest height all day', '') for p in old]
 

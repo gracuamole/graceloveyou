@@ -29,7 +29,7 @@ class Release51(unittest.TestCase):
             text = '\n'.join(general_guidance({'date': f'2026-{month:02d}-10'}, []))
             self.assertEqual(bool(text), month in (12, 1, 2, 3))
             if text:
-                self.assertTrue(text.startswith('During this season, from 11am onwards'))
+                self.assertTrue(text.startswith('In this season, from 11am onwards'))
                 self.assertIn('Before 11am', display_12_hour(text))
 
     def test_slow_wave_note_needs_known_high_tide_and_low_energy(self):
@@ -58,8 +58,8 @@ class Release51(unittest.TestCase):
             row['energy'] = {'nearshore': 1200}
             row['rating'] = {'key': 'FAIR'}
         text = '\n\n'.join(render_day(day, sample['name']))
-        self.assertEqual(text.count('2️⃣ INTERMEDIATE-ADVANCED'), 1)
-        self.assertNotIn('3️⃣ ADVANCED', text)
+        self.assertEqual(text.count('INTERMEDIATE-ADVANCED'), 1)
+        self.assertNotIn('\nADVANCED\n', text)
         self.assertIn('Advanced only:', text)
         self.assertIn('Both levels: No qualifying window.', text)
 
@@ -69,7 +69,7 @@ class Release51(unittest.TestCase):
         self.assertIn('INTERMEDIATE-ADVANCED', text)
         self.assertNotIn('Wave height:', text)
         self.assertIn('General guidance', text)
-        self.assertNotIn('3️⃣ ADVANCED', text)
+        self.assertNotIn('\nADVANCED\n', text)
         self.assertIn('Wave energy', notes)
 
     def test_failure_diagnostics_are_persisted_without_headers_or_urls(self):

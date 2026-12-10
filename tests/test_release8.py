@@ -67,22 +67,22 @@ class ReleaseEight(unittest.TestCase):
         self.assertEqual(self.bot.process(self.message('Correct', prompt), '2026-10-31'), 'ignored_not_reviewing')
 
     def test_exact_line_edit_preserves_all_other_words_and_spacing(self):
-        feedback = 'Replace BATU BOLONG with Batu Bolong change'
+        feedback = 'Replace Batubolong, Canggu with Batu Bolong change'
         old = self.report['parts'][0]
-        line = old.split('\n').index('🟢 BATU BOLONG')
-        edit = dict(id=f'P0L{line}', new=['🟢 Batu Bolong'])
+        line = old.split('\n').index('📍Batubolong, Canggu')
+        edit = dict(id=f'P0L{line}', new=['📍Batu Bolong'])
         with patch('review_bot.gemini_request', side_effect=[json.dumps([edit]), 'OK']):
             revised = scoped_revision(self.report, feedback)
-        self.assertEqual(revised, [old.replace('🟢 BATU BOLONG', edit['new'][0])] + self.report['parts'][1:])
+        self.assertEqual(revised, [old.replace('📍Batubolong, Canggu', edit['new'][0])] + self.report['parts'][1:])
         for invalid in ([dict(edit, old='wrong anchor')], [edit, edit], [dict(edit, request='invented request')]):
             with patch('review_bot.gemini_request', return_value=json.dumps(invalid)), self.assertRaises(SafeError):
                 scoped_revision(self.report, feedback)
-        rejected = dict(edit, new=['🟢 Batu Bolong surf report'])
+        rejected = dict(edit, new=['📍Batu Bolong surf report'])
         with patch('review_bot.gemini_request', side_effect=[
                 json.dumps([rejected]), f"REJECT: {edit['id']} adds unrelated words.", json.dumps([edit]), 'OK']) as model:
             self.assertEqual(scoped_revision(self.report, feedback), revised)
             retry = json.loads(model.call_args_list[2].args[1])
-            self.assertEqual(retry['draft'][edit['id']]['text'], '🟢 BATU BOLONG')
+            self.assertEqual(retry['draft'][edit['id']]['text'], '📍Batubolong, Canggu')
             self.assertIn('unrelated', retry['validation_feedback'])
             self.assertIn(rejected['new'][0], retry['rejected_edit'][0]['after'])
         with patch('review_bot.gemini_request', side_effect=[json.dumps([edit]), 'REJECT'] * 11) as model:

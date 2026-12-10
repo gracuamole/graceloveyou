@@ -383,7 +383,7 @@ class WebhookInbox:
 REVISION_INSTRUCTIONS = (
     'Revise a next-day Bali surf report using the reviewer\'s feedback. '
     'Return only the complete revised report as plain text. '
-    'Use report_format.header. For Batu Bolong, keep 1️⃣ BEGINNER and one 2️⃣ INTERMEDIATE-ADVANCED section. '
+    'Use report_format.header. For Batu Bolong, keep BEGINNER and one INTERMEDIATE-ADVANCED section, without number emojis. '
     'Keep advanced-only hours labelled Advanced only within that combined section; never recommend them to intermediate surfers. '
     'For other spots, preserve the existing skill sections. '
     'For good conditions, display only the time windows, without commentary or wave heights. '
@@ -417,7 +417,7 @@ REVISION_INSTRUCTIONS = (
     'Preserve the target date. Allow reviewer-requested edits to the displayed location name. Preserve skill/coach cautions unless the reviewer changes them. '
     'Omit the WITA label, source attribution and the generic sentence '
     '"Check conditions locally; recommendations are not safety guarantees." '
-    'Keep a nonempty location line prefixed with 🟢. Preserve its current wording unless feedback or remembered instructions change it. Location edits change the display only, not the saved forecast source. Use only numeric '
+    'Keep a nonempty location line prefixed with 📍. Preserve its current wording unless feedback or remembered instructions change it. Location edits change the display only, not the saved forecast source. Use only numeric '
     'values already present in the supplied draft, daylight forecast, report_format.rule_values '
     'or explicit feedback; '
     'do not add conversions, estimates, extra times or numeric list labels. '
@@ -589,7 +589,7 @@ def revision_input(report, feedback):
                                                if entry['active']],
                        'report_format': {
                            'header': report_header(report['date'], spot) if spot else
-                                     'Forecast date: ' + forecast_date_label(report['date']),
+                                     '📆 ' + forecast_date_label(report['date']),
                            'cautions': report_cautions(intervals),
                            'qualifying_windows': {tier: tier_windows(intervals, tier)
                                                   for tier in ('beginner', 'intermediate', 'advanced')},
@@ -605,19 +605,22 @@ def revision_input(report, feedback):
 
 def retain_revision_labels(report, result):
     """Format the reviewer-editable location without changing the forecast identity."""
-    result = clean_report_text(result).replace('🟢 BEGINNER','1️⃣ BEGINNER').replace('🟡 INTERMEDIATE','2️⃣ INTERMEDIATE').replace('🔵 ADVANCED','3️⃣ ADVANCED').replace('📍','🟢 ')
+    # Normalize older headings first, so the only remaining 🟢 line is an older location line.
+    result = re.sub(r'^(?:[123]️?⃣|🟢|🟡|🔵)[ \t]*(?=(?:BEGINNER|INTERMEDIATE|ADVANCED)\b)', '',
+                    clean_report_text(result), flags=re.MULTILINE)
+    result = re.sub(r'^🟢[ \t]*', '📍', result, flags=re.MULTILINE)
     labels = protected_revision_labels(report)
-    pin_lines = [line for line in result.splitlines() if line.startswith('🟢')]
+    pin_lines = [line for line in result.splitlines() if line.startswith('📍')]
     if pin_lines and (len(pin_lines) != 1 or not pin_lines[0][1:].strip()):
         raise SafeError('LLM revision requires one nonempty location line. Feedback remains pending.')
     spot = pin_lines[0][1:].strip() if pin_lines else labels.get('spot')
     if spot and normalized_spot(spot) in normalized_spot(result):
         body = []
         for line in result.splitlines():
-            if line.startswith('🟢'):
-                if normalized_spot(line.removeprefix('🟢').strip()) != normalized_spot(spot):
+            if line.startswith('📍'):
+                if normalized_spot(line.removeprefix('📍').strip()) != normalized_spot(spot):
                     raise SafeError('LLM revision changed the spot. Feedback remains pending.')
-            elif line.casefold().startswith('forecast date:'):
+            elif line.casefold().startswith(('📆', 'forecast date:')):
                 if not report_date_present(line, report['date']):
                     raise SafeError('LLM revision failed report validation (incorrect forecast date).')
             elif '|' in line and report['date'] in line and normalized_spot(spot) in normalized_spot(line):
@@ -759,7 +762,7 @@ def scoped_revision(report, feedback, checkpoint=None):
     section = 'Header'
     for pi, lines in enumerate(parts):
         for li, text in enumerate(lines):
-            if re.fullmatch(r'(?:1️⃣|2️⃣|3️⃣|🟢|🟡|🔵|⚠️)\s+(?:BEGINNER|INTERMEDIATE-ADVANCED|INTERMEDIATE|ADVANCED|CAUTIONS)', text):
+            if re.fullmatch(r'(?:(?:1️⃣|2️⃣|3️⃣|🟢|🟡|🔵|⚠️)\s+)?(?:BEGINNER|INTERMEDIATE-ADVANCED|INTERMEDIATE|ADVANCED|CAUTIONS)', text):
                 section = text
             indexed[f'P{pi}L{li}'] = dict(section=section, text=text)
     line_ids = list(indexed)

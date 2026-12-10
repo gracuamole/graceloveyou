@@ -615,7 +615,7 @@ class ReviewTests(unittest.TestCase):
         self.assertTrue(self.bot.reopen_published(r['date'], '2026-10-31', '12345'))
         report = self.bot.s['reports'][r['date']]
         self.assertIn('06:00–12:00 and 17:00–18:00 — Inside break', '\n'.join(report['parts']))
-        self.assertIn('2️⃣ INTERMEDIATE-ADVANCED\n06:00–12:00 and 17:00–18:00 — Outside break', '\n'.join(report['parts']))
+        self.assertIn('INTERMEDIATE-ADVANCED\n06:00–12:00 and 17:00–18:00 — Outside break', '\n'.join(report['parts']))
         self.assertIn('06:00–18:00', report['review_history'][0]['parts'][0])
         self.bot.advance('2026-10-31')
         self.assertEqual(self.tg.call.call_count, 2)
@@ -1195,12 +1195,12 @@ class GeminiRevisionTests(unittest.TestCase):
         original = self.report['parts'][0]
         self.set_result(original)
         result = ''.join(revise(self.report, 'keep formatting change'))
-        self.assertTrue(result.startswith("Forecast date: 30 October 2026\n\n🟢 BATU BOLONG"))
+        self.assertTrue(result.startswith("📆 30 October 2026\n\n📍Batubolong, Canggu"))
         self.assertIn('16:00–17:00\nBreaking surf: 2–3 ft', result)
         self.assertIn('17:00–18:00\nBreaking surf: 2–3 ft', result)
         self.set_result(original.replace("Old Man's / Batu Bolong", 'Old Man’s/Batu Bolong'))
         result = ''.join(revise(self.report, 'tidy formatting change'))
-        self.assertIn('🟢 BATU BOLONG', result)
+        self.assertIn('📍Batubolong, Canggu', result)
         for removed in ('WITA', 'Source: Surfline', 'recommendations are not safety guarantees'):
             self.assertNotIn(removed, result)
 
@@ -1273,32 +1273,32 @@ class GeminiRevisionTests(unittest.TestCase):
         original_forecast = deepcopy(self.report['forecast'])
         self.set_result('Forecast date: 30 October 2026\n\n🟢 BATU BOLONG\nSurf report')
         parts = revise(self.report, 'remove "OLD MAN\'s" in the location line\n\nchange')
-        self.assertIn('🟢 BATU BOLONG', '\n'.join(parts))
+        self.assertIn('📍Batubolong, Canggu', '\n'.join(parts))
         self.assertNotIn("OLD MAN", '\n'.join(parts))
         self.assertEqual(self.report['name'], original_name)
         self.assertEqual(self.report['forecast'], original_forecast)
         self.report['parts'] = parts
         from review_bot import revision_input
         context = json.loads(revision_input(self.report, 'shorten cautions change'))
-        self.assertIn('🟢 BATU BOLONG', context['report_format']['header'])
+        self.assertIn('📍Batubolong, Canggu', context['report_format']['header'])
         self.assertEqual(context['required_verbatim_text'], [])
         self.set_result('Forecast date: 30 October 2026\n\n🟢 BATU BOLONG\nUpdated report')
-        self.assertIn('🟢 BATU BOLONG', '\n'.join(revise(self.report, 'shorten cautions change')))
+        self.assertIn('📍Batubolong, Canggu', '\n'.join(revise(self.report, 'shorten cautions change')))
 
     def test_legacy_report_spot_is_protected_without_state_reset(self):
         self.report['parts'] = ["Old Man's / Batu Bolong | " + TARGET + ' | WITA\nSurf report']
         with self.assertRaisesRegex(SafeError, 'removed the spot'):
             validate_revision_text(self.report, 'shorter change', 'Kuta | ' + TARGET + ' | WITA\nSurf report')
         self.set_result('Old Man’s/Batu Bolong | ' + TARGET + ' | WITA\nSurf report')
-        self.assertIn('🟢 BATU BOLONG', ''.join(revise(self.report, 'tidy formatting change')))
+        self.assertIn('📍Batubolong, Canggu', ''.join(revise(self.report, 'tidy formatting change')))
 
     def test_simple_format_date_and_caution_thresholds_are_allowed_but_new_measurements_are_not(self):
         self.report['name'] = "Old Man's / Batu Bolong"
         self.report['parts'] = ["Old Man's / Batu Bolong | " + TARGET + '\n06:00–09:00\nBreaking surf: 3 ft']
-        simple = ("Forecast date: 30 October 2026\n\n🟢 BATU BOLONG\n\n"
-                  '1️⃣ BEGINNER\n06:00–09:00 — Inside break\n\n'
-                  '2️⃣ INTERMEDIATE\n06:00–09:00\n\n'
-                  '3️⃣ ADVANCED\n06:00–09:00 — Breaking waves 3 ft\n\n'
+        simple = ("📆 30 October 2026\n\n📍Batubolong, Canggu\n\n"
+                  'BEGINNER\n06:00–09:00 — Inside break\n\n'
+                  'INTERMEDIATE\n06:00–09:00\n\n'
+                  'ADVANCED\n06:00–09:00 — Breaking waves 3 ft\n\n'
                   '⚠️ CAUTIONS\n- Wind above 20 km/h: surf only if comfortable; beginners should go with a coach.\n'
                   '- Below 100 kJ: generally too flat for worthwhile surfing.')
         self.set_result(simple)
@@ -1343,7 +1343,7 @@ class GeminiRevisionTests(unittest.TestCase):
 
     def test_revised_windows_cannot_extend_daylight_even_when_feedback_supplies_the_numbers(self):
         self.daylight_report()
-        header = "Forecast date: 30 October 2026\n\n🟢 BATU BOLONG\n\n1️⃣ BEGINNER\n"
+        header = "📆 30 October 2026\n\n📍Batubolong, Canggu\n\nBEGINNER\n"
         feedback = 'Consider 05:00, 19:00, 06:15 and 07:00, but use daylight only change'
         for window in ('05:00–06:00', '17:00–19:00', '06:15–07:00', '17:00–06:00', '18:00–18:00'):
             with self.subTest(window=window):
