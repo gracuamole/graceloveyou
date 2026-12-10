@@ -67,6 +67,7 @@ class Release51(unittest.TestCase):
         parts, notes = render({}, '2026-12-10', "Old Man's / Batu Bolong", {'weather','energy'}, None)
         text = '\n'.join(parts)
         self.assertIn('INTERMEDIATE-ADVANCED', text)
+        self.assertNotIn('Wave height:', text)
         self.assertIn('General guidance', text)
         self.assertNotIn('3️⃣ ADVANCED', text)
         self.assertIn('Wave energy', notes)

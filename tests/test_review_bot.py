@@ -1351,7 +1351,7 @@ class GeminiRevisionTests(unittest.TestCase):
                 with self.assertRaisesRegex(SafeError, 'rounded daylight window'):
                     revise(self.report, feedback)
         self.set_result(header + '06:00–18:00')
-        self.assertEqual(''.join(revise(self.report, feedback)), header.replace('🟢 BATU BOLONG', '🟢 BATU BOLONG\n🌊 Wave height: Unavailable') + '06:00–18:00')
+        self.assertEqual(''.join(revise(self.report, feedback)), header + '06:00–18:00')
         self.report['forecast']['daily'][0]['sunlight'] = None
         self.post.reset_mock()
         with self.assertRaisesRegex(SafeError, 'Saved forecast cannot supply'):

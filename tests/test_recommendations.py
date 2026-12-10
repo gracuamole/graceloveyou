@@ -135,7 +135,7 @@ class Coverage(unittest.TestCase):
         self.day['hourly'][15].update(row(3, 800))
         with patch('recommendations.tide_at', return_value=TIDE):
             blocks = render_day(self.day, "Legacy test spot")
-        self.assertEqual(blocks[0], "Forecast date: 30 October 2026\n\n🟢 LEGACY TEST SPOT\n🌊 Wave height: Unavailable")
+        self.assertEqual(blocks[0], "Forecast date: 30 October 2026\n\n🟢 LEGACY TEST SPOT")
         self.assertEqual(blocks[1], '1️⃣ BEGINNER\n06:00–08:00 and 09:00–12:00\n'
                          '08:00–09:00 — Inside break only, coach recommended')
         self.assertEqual(blocks[2], '2️⃣ INTERMEDIATE\n06:00–12:00 and 15:00–16:00')
@@ -236,17 +236,17 @@ class Coverage(unittest.TestCase):
             self.day['hourly'][hour].update(row(10, 5000, 25, 50))
         with patch('recommendations.tide_at', return_value=TIDE):
             blocks = render_day(self.day, 'Test')
-        self.assertEqual(blocks, ['Forecast date: 30 October 2026\n\n🟢 TEST\n🌊 Wave height: Unavailable',
+        self.assertEqual(blocks, ['Forecast date: 30 October 2026\n\n🟢 TEST',
                                  '1️⃣ BEGINNER\n06:00–18:00',
                                  '2️⃣ INTERMEDIATE\n06:00–18:00',
                                  '3️⃣ ADVANCED\n06:00–18:00'])
 
     def test_bold_entities_use_utf16_offsets_after_draft_prefix_and_emoji(self):
-        text = 'DRAFT 2026-10-30 v2 (1/1)\n\n🌊\nForecast date: 30 October 2026\n\n🟢 TEST\n🌊 Wave height: Unavailable\n\n1️⃣ BEGINNER\n06:00–09:00 — Inside break'
+        text = 'DRAFT 2026-10-30 v2 (1/1)\n\n🌊\nForecast date: 30 October 2026\n\n🟢 TEST\n\n1️⃣ BEGINNER\n06:00–09:00 — Inside break'
         encoded = text.encode('utf-16-le')
         highlighted = [encoded[e['offset'] * 2:(e['offset'] + e['length']) * 2].decode('utf-16-le')
                        for e in report_bold_entities(text)]
-        self.assertEqual(highlighted, ['Forecast date: 30 October 2026', '🟢 TEST', 'Wave height:', '1️⃣ BEGINNER'])
+        self.assertEqual(highlighted, ['Forecast date: 30 October 2026', '🟢 TEST', '1️⃣ BEGINNER'])
 
 
 if __name__ == '__main__':

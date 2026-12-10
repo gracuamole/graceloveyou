@@ -44,7 +44,7 @@ def inspect(data, target):
 
 def render(data, target, name, missing, intervals):
     if intervals is None:
-        report = report_header(target, name) + '\n🌊 Wave height: Unavailable\n\n' + '\n\n'.join(
+        report = report_header(target, name) + '\n\n' + '\n\n'.join(
             title + '\nCould not assess surf times because sunrise/sunset data is unavailable.'
             for title in (('1️⃣ BEGINNER', '2️⃣ INTERMEDIATE-ADVANCED') if is_batu_bolong(name)
                           else ('1️⃣ BEGINNER', '2️⃣ INTERMEDIATE', '3️⃣ ADVANCED')))

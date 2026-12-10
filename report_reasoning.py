@@ -4,7 +4,7 @@ from datetime import datetime
 from difflib import unified_diff
 from recommendations import (BALI, TIERS, LOW_RATINGS, daylight_intervals, is_batu_bolong,
                              number, qualifies, report_cautions, rounded_tide, tier_windows,
-                             wave_line, wind_kmh)
+                             wind_kmh)
 
 
 def clock(timestamp):
@@ -27,8 +27,7 @@ def capture(report):
     sun = day['sunlight']
     lines = [f"Spot: {report['name']}. Sunrise {clock(sun['sunrise_ts'])}, sunset {clock(sun['sunset_ts'])}. "
              f"Round sunrise up and sunset down: {clock(hours[0]['start'])}–{clock(hours[-1]['end'])}.",
-             'Wave height uses the hourly Surfline surf_human descriptions within daylight.',
-             wave_line(hours), '', 'Surfline inputs shared by all levels, by hour',
+             '', 'Surfline inputs shared by all levels, by hour',
              'Tide: interpolated metres → nearest 0.1 m (half up). Wind/gust: knots × 1.852 → km/h rounded up.']
     borderline = []
     for hour in hours:

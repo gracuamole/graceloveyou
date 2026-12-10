@@ -26,7 +26,7 @@ class BatuRules(unittest.TestCase):
         self.assertIn('2️⃣ INTERMEDIATE-ADVANCED\n06:00–12:00 and 17:00–18:00 — Outside break', text)
         self.assertNotIn('3️⃣ ADVANCED', text)
         self.assertIn('09:00 - 10:00 - forecasted to be windy, coach recommended', text)
-        self.assertIn('🌊 Wave height: Unavailable', text)
+        self.assertNotIn('Wave height:', text)
 
     def test_low_tide_above_exception_energy_excludes_only_inside(self):
         self.tide['height_m'] = 0.5

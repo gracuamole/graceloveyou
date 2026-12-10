@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 import test_review_bot as existing
 from forecast_sources import Forecast
 from phase2 import build_blocks, chunks
-from review_bot import APPLY_MEMORY, Review, SafeError, Store, active_memory, revise
+from review_bot import Review, SafeError, Store, active_memory, revise
 
 TODAY, TARGET = existing.TODAY, existing.TARGET
 FUTURE_TODAY, FUTURE_DATE = '2026-10-31', '2026-11-01'
@@ -128,7 +128,7 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(saved['draft_ids'] + saved['prompt_ids'], [])
         self.llm.assert_not_called()
         def memory_edit(draft, feedback):
-            self.assertEqual(feedback, APPLY_MEMORY)
+            self.assertEqual(feedback, 'Please remember to keep commentary short')
             self.assertEqual(draft['date'], FUTURE_DATE)
             self.assertEqual(draft['forecast']['daily'][0]['date'], FUTURE_DATE)
             self.assertEqual(draft['remembered_feedback'][0]['source_date'], TARGET)
@@ -237,7 +237,7 @@ class MemoryTests(unittest.TestCase):
         self.bot.consume_updates([self.owner_update('/dryrun@surf_test_bot', 97)], TODAY)
         self.bot.advance(TODAY)
         self.llm.assert_called_once()
-        self.assertEqual(self.llm.call_args.args[1], APPLY_MEMORY)
+        self.assertEqual(self.llm.call_args.args[1], 'Please remember to keep commentary short')
         self.assertEqual(self.report, before)
         self.assertIn('preview with the saved style', self.bot.s['outbox']['dryrun:97']['parts'][0])
         self.assertFalse(self.sends_to_channel())
@@ -292,7 +292,7 @@ class MemoryTests(unittest.TestCase):
         with patch.dict('os.environ', {'LLM_PROVIDER': 'gemini', 'GEMINI_MODEL': 'gemini-test',
                                        'GEMINI_API_KEY': 'PRIVATE_KEY'}, clear=True), \
                 patch.dict('sys.modules', {'requests': Mock(post=post)}):
-            revised = revise(report, APPLY_MEMORY)
+            revised = revise(report, 'Keep commentary short')
             self.assertTrue(revised)
             context = json.loads(post.call_args.kwargs['json']['contents'][0]['parts'][0]['text'])
             self.assertEqual(context['remembered_feedback'], ['Please remember to keep commentary short change'])
@@ -303,7 +303,7 @@ class MemoryTests(unittest.TestCase):
             response.json.return_value['candidates'][0]['content']['parts'] = [
                 {'text': result + '\nWind 987.65 km/h'}]
             with self.assertRaisesRegex(SafeError, 'unsupported number'):
-                revise(report, APPLY_MEMORY)
+                revise(report, 'Keep commentary short')
 
     def test_memory_times_cannot_bypass_the_daylight_validator(self):
         self.remember('remember consider 19:00–20:00 change')
@@ -315,7 +315,7 @@ class MemoryTests(unittest.TestCase):
                                        'GEMINI_API_KEY': 'PRIVATE_KEY'}, clear=True), \
                 patch.dict('sys.modules', {'requests': Mock(post=Mock(return_value=response))}):
             with self.assertRaisesRegex(SafeError, 'rounded daylight window'):
-                revise(report, APPLY_MEMORY)
+                revise(report, 'Consider 19:00–20:00')
 
     def test_group_move_preserves_pending_memory_application(self):
         self.remember()

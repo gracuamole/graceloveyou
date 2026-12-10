@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from recommendations import batu_recommend, windy_hour, wave_line
+from recommendations import batu_recommend, windy_hour, render_day
 from review_bot import Store, Review
 
 class ReleaseSeven(unittest.TestCase):
@@ -44,13 +44,14 @@ class ReleaseSeven(unittest.TestCase):
                 advice = batu_recommend(self.row, {'height_m':tide}, tier)
                 self.assertEqual(advice['status']=='suitable to consider', allowed)
 
-    def test_partial_wave_height_does_not_claim_all_day(self):
-        intervals = [dict(start=i*3600, end=(i+1)*3600, row={'surf_human':label})
-                     for i,label in enumerate(('Chest',None,'Shoulder'))]
-        text = wave_line(intervals)
-        self.assertIn('chest',text)
-        self.assertIn('shoulder',text)
-        self.assertNotIn('all day',text)
+    def test_wave_height_description_is_not_a_report_section(self):
+        for index, row in enumerate(self.day['hourly']):
+            row['surf_human'] = ('Chest', None, 'Shoulder')[index % 3]
+        text = '\n\n'.join(render_day(self.day, self.name))
+        self.assertNotIn('Wave height:', text)
+        self.assertNotIn('Chest', text)
+        self.assertNotIn('Shoulder', text)
+        self.assertEqual(text.count('2️⃣ INTERMEDIATE-ADVANCED'), 1)
 
     def reply(self, text, msg, seq):
         return self.bot.process({'update_id':seq,'message':{'text':text,'chat':{'type':'private','id':11},

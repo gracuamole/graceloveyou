@@ -34,9 +34,10 @@ class ReleaseEight(unittest.TestCase):
 
     def test_saved_reasoning_is_read_only_and_survives_restart(self):
         snapshot = self.report['generation_reasoning']
-        for evidence in ('400 kJ', '0.8 m', 'half up', 'rounded up', 'Wave height:', 'BEGINNER',
+        for evidence in ('400 kJ', '0.8 m', 'half up', 'rounded up', 'surf below 2.5 m', 'BEGINNER',
                          'INTERMEDIATE', 'ADVANCED', 'Cautions', 'Borderline calls:', '06:00–12:00'):
             self.assertIn(evidence, snapshot)
+        self.assertNotIn('Wave height:', snapshot)
         del self.report['forecast']
         self.store.save()
         bot = Review(Store(self.store.path), self.tg, 11, -200, -300, owner=12, bot_username='ReviewBot')
@@ -189,10 +190,11 @@ class ReleaseEight(unittest.TestCase):
             result = scoped_revision(self.report, feedback)
         self.assertEqual(result, [original.replace('08:00 — Inside', '18:00 — Inside')])
         checker = json.loads(model.call_args_list[1].args[1])
-        self.assertEqual(set(checker), {'changes','request'})
+        self.assertEqual(set(checker), {'changes','request','full_result'})
         self.assertEqual(checker['request'], feedback)
         self.assertEqual([d['section'] for d in checker['changes']], ['1️⃣ BEGINNER','2️⃣ INTERMEDIATE','3️⃣ ADVANCED'])
-        self.assertNotIn('chest to head', json.dumps(checker))
+        self.assertIn('chest to head', '\n'.join(checker['full_result']))
+        self.assertEqual(checker['full_result'], [original.replace('08:00', '09:00')])
         retry = json.loads(model.call_args_list[2].args[1])
         self.assertIn(reason, retry['validation_feedback'])
         self.assertEqual(retry['draft'], json.loads(model.call_args_list[0].args[1])['draft'])

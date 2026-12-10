@@ -37,7 +37,7 @@ def report_bold_entities(text):
     entities, offset = [], 0
     for line in text.splitlines(keepends=True):
         content = line.rstrip('\r\n')
-        for label in ('Wave height:', 'Retry the AI again:', 'Cancel change & start again:', 'what should the forecast for this data be?'):
+        for label in ('Retry the AI again:', 'Cancel change & start again:', 'what should the forecast for this data be?'):
             if label in content:
                 prefix = content.split(label, 1)[0]
                 entities.append({'type': 'bold', 'offset': offset + len(prefix.encode('utf-16-le')) // 2,
@@ -227,27 +227,6 @@ def windy_hour(row):
                                   or (rating in GOOD_RATINGS and speed >= 20))
 
 
-def wave_line(intervals):
-    runs = []
-    for interval in intervals:
-        label = (interval['row'].get('surf_human') or '').strip().casefold()
-        if runs and runs[-1][0] == label:
-            runs[-1][2] = interval['end']
-        else:
-            runs.append([label, interval['start'], interval['end']])
-    clock = lambda t: datetime.fromtimestamp(t, BALI).strftime('%I%p').lower().lstrip('0')
-    if len(runs) == 1 and runs[0][0]:
-        description = runs[0][0] + ' all day'
-    elif runs and all(label for label, _, _ in runs):
-        description = runs[0][0] + ' from ' + clock(runs[0][1])
-        for label, start, _ in runs[1:]:
-            description += ', then ' + label + ' from ' + clock(start)
-    else:
-        description = ', '.join(f'{label} from {clock(start)} to {clock(end)}'
-                                for label, start, end in runs if label) or 'Unavailable'
-    return '🌊 Wave height: ' + description
-
-
 def batu_cautions(day, intervals):
     cautions = []
     sunrise = day['sunlight']['sunrise_ts']
@@ -435,7 +414,7 @@ def combined_windows(intervals):
 
 def render_day(day, name):
     intervals = daylight_intervals(day, name)
-    blocks = [report_header(day['date'], name) + '\n' + wave_line(intervals)]
+    blocks = [report_header(day['date'], name)]
     if is_batu_bolong(name):
         blocks.append('1️⃣ BEGINNER\n' + '\n'.join(tier_windows(intervals, 'beginner')))
         blocks.append('2️⃣ INTERMEDIATE-ADVANCED\n' + '\n'.join(combined_windows(intervals)))
