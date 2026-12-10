@@ -47330,14 +47330,14 @@
       ]
     }
   },
-  "offset": 248715170,
+  "offset": 248715171,
   "started": true,
   "binding": [
     941560570,
     -1003835479548,
     -1004476747924
   ],
-  "last_update_outcome": "memory_requested",
+  "last_update_outcome": "memory_forgotten",
   "outbox": {
     "forecast-error:2026-11-01": {
       "kind": "notice",
@@ -47894,6 +47894,14 @@
       "notice_ids": [
         355
       ]
+    },
+    "forget:-1003835479548:248715170": {
+      "kind": "notice",
+      "status": "pending",
+      "parts": [
+        "Remembered feedback 1 will no longer be applied to new reports."
+      ],
+      "notice_ids": []
     }
   },
   "webhook_processed_ids": [
@@ -48034,7 +48042,8 @@
     248715166,
     248715167,
     248715168,
-    248715169
+    248715169,
+    248715170
   ],
   "manual_retest_requests": {
     "41192170935": {
@@ -48103,10 +48112,12 @@
         "revision": 1,
         "text": "remove “OLD MAN’s” in location\n\nremember change",
         "id": 1,
-        "active": true,
+        "active": false,
         "source_date": "2026-11-08",
         "source_revision": 1,
-        "source_spot": "Old Man's / Batu Bolong"
+        "source_spot": "Old Man's / Batu Bolong",
+        "forgotten_by": 941560570,
+        "forgotten_update_id": 248715170
       },
       {
         "user_id": 6723114444,
