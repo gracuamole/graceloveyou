@@ -47330,14 +47330,14 @@
       ]
     }
   },
-  "offset": 248715172,
+  "offset": 248715173,
   "started": true,
   "binding": [
     941560570,
     -1003835479548,
     -1004476747924
   ],
-  "last_update_outcome": "memory_forgotten",
+  "last_update_outcome": "dryrun_requested",
   "outbox": {
     "forecast-error:2026-11-01": {
       "kind": "notice",
@@ -47914,6 +47914,12 @@
       "notice_ids": [
         359
       ]
+    },
+    "dryrun:248715172": {
+      "kind": "dryrun",
+      "status": "pending",
+      "date": "2026-12-11",
+      "notice_ids": []
     }
   },
   "webhook_processed_ids": [
@@ -48056,7 +48062,8 @@
     248715168,
     248715169,
     248715170,
-    248715171
+    248715171,
+    248715172
   ],
   "manual_retest_requests": {
     "41192170935": {
