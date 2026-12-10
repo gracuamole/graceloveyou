@@ -47330,7 +47330,7 @@
       ]
     }
   },
-  "offset": 248715171,
+  "offset": 248715172,
   "started": true,
   "binding": [
     941560570,
@@ -47902,6 +47902,14 @@
         "Remembered feedback 1 will no longer be applied to new reports."
       ],
       "notice_ids": []
+    },
+    "forget:-1003835479548:248715171": {
+      "kind": "notice",
+      "status": "pending",
+      "parts": [
+        "Remembered feedback 6 will no longer be applied to new reports."
+      ],
+      "notice_ids": []
     }
   },
   "webhook_processed_ids": [
@@ -48043,7 +48051,8 @@
     248715167,
     248715168,
     248715169,
-    248715170
+    248715170,
+    248715171
   ],
   "manual_retest_requests": {
     "41192170935": {
@@ -48184,10 +48193,12 @@
         "text": "delete the \"Wave height\" section remember change",
         "reply_to_message_id": 337,
         "id": 6,
-        "active": true,
+        "active": false,
         "source_date": "2026-12-10",
         "source_revision": 1,
-        "source_spot": "Old Man's / Batu Bolong"
+        "source_spot": "Old Man's / Batu Bolong",
+        "forgotten_by": 941560570,
+        "forgotten_update_id": 248715171
       }
     ]
   },
