@@ -827,13 +827,17 @@
         "conditions": {
           "http_status": 403,
           "attempts": 1
+        },
+        "rating": {
+          "http_status": 403,
+          "attempts": 1
         }
       }
     }
   },
   "cooldowns": {
     "605112930a374f33cf5f8f05:rating": {
-      "until": 1797016400.2360878
+      "until": 1797016101.7708788
     }
   },
   "last_request": 1797016100.2360876
