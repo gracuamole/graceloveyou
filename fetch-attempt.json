@@ -669,16 +669,15 @@
     "2026-12-13": {
       "started": 1797016094.1880233,
       "counts": {
-        "605112930a374f33cf5f8f05:conditions": 1
+        "605112930a374f33cf5f8f05:conditions": 2
       },
       "responses": {},
       "requests": {
         "605112930a374f33cf5f8f05:conditions": {
           "endpoint": "conditions",
           "params": {
-            "cacheEnabled": "true",
-            "days": "3",
-            "spotId": "605112930a374f33cf5f8f05"
+            "spotId": "605112930a374f33cf5f8f05",
+            "days": "2"
           }
         }
       },
@@ -686,14 +685,15 @@
         "605112930a374f33cf5f8f05:conditions": {
           "endpoint": "conditions",
           "params": {
-            "cacheEnabled": "true",
-            "days": "3",
-            "spotId": "605112930a374f33cf5f8f05"
+            "spotId": "605112930a374f33cf5f8f05",
+            "days": "2"
           }
         }
       },
       "closed": false,
-      "alternates": {},
+      "alternates": {
+        "f95496def83375ba2bb0377988124651f81beab55a9a3387b87107efc2c12591": "778099c1c14558dafe80003c7517258177d9e2759b38a9a99f9dfe4ec6d16bea"
+      },
       "failure_details": {
         "conditions": {
           "http_status": 403,
@@ -704,8 +704,8 @@
   },
   "cooldowns": {
     "605112930a374f33cf5f8f05:conditions": {
-      "until": 1797016095.7340665
+      "until": 1797016397.1900039
     }
   },
-  "last_request": 1797016094.189838
+  "last_request": 1797016097.1900034
 }
