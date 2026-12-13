@@ -1,4 +1,4 @@
-# graceloveyou surf review bot
+# surf bot for hanging surf club bali
 
 Surfline data → coded report → reviewer feedback → Gemini revision → fresh approval → channel publication.
 
