@@ -8748,13 +8748,17 @@
         "energy": {
           "http_status": 403,
           "attempts": 1
+        },
+        "weather": {
+          "http_status": 403,
+          "attempts": 1
         }
       }
     }
   },
   "cooldowns": {
     "605112930a374f33cf5f8f05:weather": {
-      "until": 1797290554.4704711
+      "until": 1797290255.6579623
     }
   },
   "last_request": 1797290254.4704707
