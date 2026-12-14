@@ -677,7 +677,8 @@
         "605112930a374f33cf5f8f05:rating": 1,
         "605112930a374f33cf5f8f05:surf": 2,
         "605112930a374f33cf5f8f05:swells": 1,
-        "605112930a374f33cf5f8f05:wind": 1
+        "605112930a374f33cf5f8f05:wind": 1,
+        "605112930a374f33cf5f8f05:tides": 1
       },
       "responses": {
         "f95496def83375ba2bb0377988124651f81beab55a9a3387b87107efc2c12591": {
@@ -7355,9 +7356,28 @@
             "spotId": "605112930a374f33cf5f8f05",
             "units[windSpeed]": "KTS"
           }
+        },
+        "605112930a374f33cf5f8f05:tides": {
+          "endpoint": "tides",
+          "params": {
+            "cacheEnabled": "true",
+            "days": "3",
+            "spotId": "605112930a374f33cf5f8f05",
+            "units[tideHeight]": "M"
+          }
         }
       },
-      "failed": {},
+      "failed": {
+        "605112930a374f33cf5f8f05:tides": {
+          "endpoint": "tides",
+          "params": {
+            "cacheEnabled": "true",
+            "days": "3",
+            "spotId": "605112930a374f33cf5f8f05",
+            "units[tideHeight]": "M"
+          }
+        }
+      },
       "closed": false,
       "alternates": {
         "6a495cb93ad1f6b81f20f3c2db775e838513ca523e432ca8f675b1a261243168": "9988027381586b5458486f53fc0c7b4149a647bdd4194dd5fa007b3237bc7023"
@@ -7370,6 +7390,10 @@
       }
     }
   },
-  "cooldowns": {},
-  "last_request": 1797290242.469898
+  "cooldowns": {
+    "605112930a374f33cf5f8f05:tides": {
+      "until": 1797290545.4700308
+    }
+  },
+  "last_request": 1797290245.4700303
 }
