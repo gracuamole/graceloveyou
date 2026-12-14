@@ -626,12 +626,18 @@
         }
       },
       "closed": false,
-      "alternates": {}
+      "alternates": {},
+      "failure_details": {
+        "conditions": {
+          "http_status": 403,
+          "attempts": 1
+        }
+      }
     }
   },
   "cooldowns": {
     "605112930a374f33cf5f8f05:conditions": {
-      "until": 1797237576.1321895
+      "until": 1797237277.2704363
     }
   },
   "last_request": 1797237276.1321893
