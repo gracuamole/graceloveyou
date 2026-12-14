@@ -1283,6 +1283,10 @@
         "wind": {
           "http_status": 403,
           "attempts": 2
+        },
+        "energy": {
+          "http_status": 403,
+          "attempts": 1
         }
       }
     }
@@ -1304,7 +1308,7 @@
       "until": 1797237604.7485487
     },
     "605112930a374f33cf5f8f05:energy": {
-      "until": 1797237609.1334229
+      "until": 1797237310.2085626
     }
   },
   "last_request": 1797237309.1334226
