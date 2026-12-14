@@ -1472,12 +1472,18 @@
         }
       },
       "closed": false,
-      "alternates": {}
+      "alternates": {},
+      "failure_details": {
+        "surf": {
+          "http_status": 403,
+          "attempts": 1
+        }
+      }
     }
   },
   "cooldowns": {
     "605112930a374f33cf5f8f05:surf": {
-      "until": 1797290532.7587755
+      "until": 1797290234.025301
     }
   },
   "last_request": 1797290232.7587755
