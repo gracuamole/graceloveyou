@@ -1,7 +1,7 @@
 import requests
 
 SPOT_ID = "605112930a374f33cf5f8f05"
-BASE = "https://services.surfline.com/kbyg/spots/forecasts"
+BASE = 
 
 tests = {
     "wave": f"{BASE}/wave",
