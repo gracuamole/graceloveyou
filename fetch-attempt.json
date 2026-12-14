@@ -650,6 +650,10 @@
         "conditions": {
           "http_status": 403,
           "attempts": 2
+        },
+        "rating": {
+          "http_status": 403,
+          "attempts": 1
         }
       }
     }
@@ -659,7 +663,7 @@
       "until": 1797237580.273033
     },
     "605112930a374f33cf5f8f05:rating": {
-      "until": 1797237582.1324565
+      "until": 1797237283.2428842
     }
   },
   "last_request": 1797237282.1324556
