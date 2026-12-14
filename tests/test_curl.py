@@ -1,7 +1,7 @@
 import requests
 from curl_cffi import requests as curl_requests
 
-URL = "https://services.surfline.com/kbyg/spots/forecasts/conditions"
+URL = 
 
 PARAMS = {
     "spotId": "605112930a374f33cf5f8f05",
