@@ -1305,6 +1305,10 @@
         "energy": {
           "http_status": 403,
           "attempts": 2
+        },
+        "weather": {
+          "http_status": 403,
+          "attempts": 1
         }
       }
     }
@@ -1329,7 +1333,7 @@
       "until": 1797237613.2728252
     },
     "605112930a374f33cf5f8f05:weather": {
-      "until": 1797237615.1336145
+      "until": 1797237316.2046895
     }
   },
   "last_request": 1797237315.1336143
