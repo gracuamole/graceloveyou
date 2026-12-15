@@ -2574,6 +2574,4503 @@
               ]
             }
           }
+        },
+        "5086fdc87ed42e8d5442eea0f0945605ab4fc5edbfd96e17581bd71ec3b577ec": {
+          "spec": {
+            "endpoint": "swells",
+            "params": {
+              "cacheEnabled": "true",
+              "days": "3",
+              "intervalHours": "1",
+              "spotId": "605112930a374f33cf5f8f05",
+              "units[swellHeight]": "FT"
+            }
+          },
+          "captured": 1797361701.5521715,
+          "data": {
+            "associated": {
+              "units": {
+                "swellHeight": "FT"
+              },
+              "location": {
+                "lat": -8.658239153703311,
+                "lon": 115.1275
+              },
+              "forecastLocation": {
+                "lat": -8.7,
+                "lon": 115.05
+              },
+              "runInitializationTimestamp": 1797314400
+            },
+            "data": {
+              "swells": [
+                {
+                  "timestamp": 1797350400,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 306.56354,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.69705,
+                      "period": 13,
+                      "impact": 0.7138,
+                      "power": 298.33895,
+                      "spectralPower": 404.3437,
+                      "direction": 229.7,
+                      "directionMin": 224.6
+                    },
+                    {
+                      "height": 1.67384,
+                      "period": 8,
+                      "impact": 0.2862,
+                      "power": 8.22459,
+                      "spectralPower": 27.80108,
+                      "direction": 215.2,
+                      "directionMin": 208
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797354000,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 303.88616,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.70485,
+                      "period": 13,
+                      "impact": 0.7135,
+                      "power": 295.65628,
+                      "spectralPower": 401.12606,
+                      "direction": 229.7,
+                      "directionMin": 224.6
+                    },
+                    {
+                      "height": 1.67366,
+                      "period": 7,
+                      "impact": 0.2865,
+                      "power": 8.22987,
+                      "spectralPower": 27.80714,
+                      "direction": 215.3,
+                      "directionMin": 208.1
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797357600,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 297.754,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.7069,
+                      "period": 13,
+                      "impact": 0.7124,
+                      "power": 289.48851,
+                      "spectralPower": 396.30094,
+                      "direction": 229.5,
+                      "directionMin": 224.5
+                    },
+                    {
+                      "height": 1.67339,
+                      "period": 8,
+                      "impact": 0.2876,
+                      "power": 8.26549,
+                      "spectralPower": 28.02836,
+                      "direction": 215.2,
+                      "directionMin": 207.9
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797361200,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 286.54217,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.70331,
+                      "period": 13,
+                      "impact": 0.7125,
+                      "power": 278.49986,
+                      "spectralPower": 388.92055,
+                      "direction": 229.3,
+                      "directionMin": 224.2
+                    },
+                    {
+                      "height": 1.64961,
+                      "period": 8,
+                      "impact": 0.2875,
+                      "power": 8.04231,
+                      "spectralPower": 27.83324,
+                      "direction": 214.9,
+                      "directionMin": 207.5
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797364800,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 275.81811,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.68319,
+                      "period": 12,
+                      "impact": 0.7097,
+                      "power": 267.62684,
+                      "spectralPower": 380.51169,
+                      "direction": 229,
+                      "directionMin": 223.9
+                    },
+                    {
+                      "height": 1.65533,
+                      "period": 8,
+                      "impact": 0.2903,
+                      "power": 8.19128,
+                      "spectralPower": 28.47198,
+                      "direction": 214.9,
+                      "directionMin": 207.6
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797368400,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 267.64183,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.66495,
+                      "period": 12,
+                      "impact": 0.7046,
+                      "power": 258.95991,
+                      "spectralPower": 374.25542,
+                      "direction": 228.7,
+                      "directionMin": 223.7
+                    },
+                    {
+                      "height": 1.68852,
+                      "period": 8,
+                      "impact": 0.2954,
+                      "power": 8.68193,
+                      "spectralPower": 29.92842,
+                      "direction": 215.1,
+                      "directionMin": 207.8
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797372000,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 272.29411,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.70524,
+                      "period": 12,
+                      "impact": 0.7112,
+                      "power": 264.33684,
+                      "spectralPower": 375.32692,
+                      "direction": 228.3,
+                      "directionMin": 223.1
+                    },
+                    {
+                      "height": 1.63479,
+                      "period": 8,
+                      "impact": 0.2888,
+                      "power": 7.95727,
+                      "spectralPower": 27.82342,
+                      "direction": 215.1,
+                      "directionMin": 207.5
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797375600,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 274.2353,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.73099,
+                      "period": 12,
+                      "impact": 0.7126,
+                      "power": 266.39117,
+                      "spectralPower": 375.7978,
+                      "direction": 228.1,
+                      "directionMin": 222.9
+                    },
+                    {
+                      "height": 1.62831,
+                      "period": 8,
+                      "impact": 0.2874,
+                      "power": 7.84413,
+                      "spectralPower": 27.43709,
+                      "direction": 214.5,
+                      "directionMin": 207
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797379200,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 276.62107,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.75717,
+                      "period": 12,
+                      "impact": 0.7134,
+                      "power": 268.81169,
+                      "spectralPower": 376.86154,
+                      "direction": 227.9,
+                      "directionMin": 222.8
+                    },
+                    {
+                      "height": 1.62955,
+                      "period": 8,
+                      "impact": 0.2866,
+                      "power": 7.80938,
+                      "spectralPower": 27.25256,
+                      "direction": 214.1,
+                      "directionMin": 206.7
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797382800,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 278.48602,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.77909,
+                      "period": 12,
+                      "impact": 0.7134,
+                      "power": 270.63684,
+                      "spectralPower": 377.48586,
+                      "direction": 227.8,
+                      "directionMin": 222.6
+                    },
+                    {
+                      "height": 1.63742,
+                      "period": 7,
+                      "impact": 0.2866,
+                      "power": 7.84918,
+                      "spectralPower": 27.25179,
+                      "direction": 213.9,
+                      "directionMin": 206.5
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797386400,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 293.57837,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.85431,
+                      "period": 12,
+                      "impact": 0.7318,
+                      "power": 287.64397,
+                      "spectralPower": 383.76696,
+                      "direction": 227.6,
+                      "directionMin": 222.4
+                    },
+                    {
+                      "height": 1.51506,
+                      "period": 7,
+                      "impact": 0.2682,
+                      "power": 5.93441,
+                      "spectralPower": 21.60345,
+                      "direction": 212.5,
+                      "directionMin": 204.9
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797390000,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 289.21328,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.84777,
+                      "period": 12,
+                      "impact": 0.7235,
+                      "power": 282.44764,
+                      "spectralPower": 381.73664,
+                      "direction": 227.8,
+                      "directionMin": 222.5
+                    },
+                    {
+                      "height": 1.5859,
+                      "period": 7,
+                      "impact": 0.2765,
+                      "power": 6.76564,
+                      "spectralPower": 23.92645,
+                      "direction": 212.7,
+                      "directionMin": 205.2
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797393600,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 296.71413,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.88395,
+                      "period": 12,
+                      "impact": 0.7336,
+                      "power": 290.83895,
+                      "spectralPower": 383.76892,
+                      "direction": 227.7,
+                      "directionMin": 222.3
+                    },
+                    {
+                      "height": 1.53748,
+                      "period": 7,
+                      "impact": 0.2664,
+                      "power": 5.87517,
+                      "spectralPower": 21.34829,
+                      "direction": 212.5,
+                      "directionMin": 205.2
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797397200,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 301.49848,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.91049,
+                      "period": 12,
+                      "impact": 0.7393,
+                      "power": 296.1363,
+                      "spectralPower": 384.19826,
+                      "direction": 227.8,
+                      "directionMin": 222.4
+                    },
+                    {
+                      "height": 1.49993,
+                      "period": 7,
+                      "impact": 0.2607,
+                      "power": 5.36218,
+                      "spectralPower": 19.7281,
+                      "direction": 211.9,
+                      "directionMin": 204.4
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797400800,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 299.42863,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.90803,
+                      "period": 12,
+                      "impact": 0.7371,
+                      "power": 293.85296,
+                      "spectralPower": 380.75869,
+                      "direction": 227.9,
+                      "directionMin": 222.5
+                    },
+                    {
+                      "height": 1.51094,
+                      "period": 7,
+                      "impact": 0.2629,
+                      "power": 5.57567,
+                      "spectralPower": 20.25594,
+                      "direction": 212.1,
+                      "directionMin": 204.5
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797404400,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 296.83915,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.89881,
+                      "period": 12,
+                      "impact": 0.7369,
+                      "power": 291.28394,
+                      "spectralPower": 376.09725,
+                      "direction": 228,
+                      "directionMin": 222.5
+                    },
+                    {
+                      "height": 1.50985,
+                      "period": 7,
+                      "impact": 0.2631,
+                      "power": 5.55521,
+                      "spectralPower": 20.08962,
+                      "direction": 212,
+                      "directionMin": 204.3
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797408000,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 448.99818,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.16385,
+                      "period": 12,
+                      "impact": 1,
+                      "power": 448.99818,
+                      "spectralPower": 390.15216,
+                      "direction": 225.9,
+                      "directionMin": 219.6
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797411600,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 440.77146,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.13547,
+                      "period": 12,
+                      "impact": 1,
+                      "power": 440.77146,
+                      "spectralPower": 382.12183,
+                      "direction": 225.9,
+                      "directionMin": 219.5
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797415200,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 349.07035,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.06488,
+                      "period": 12,
+                      "impact": 0.8197,
+                      "power": 346.99821,
+                      "spectralPower": 361.84632,
+                      "direction": 225.7,
+                      "directionMin": 219.3
+                    },
+                    {
+                      "height": 0.49019,
+                      "period": 16,
+                      "impact": 0.1803,
+                      "power": 2.07214,
+                      "spectralPower": 9.8237,
+                      "direction": 234.6,
+                      "directionMin": 231.6
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797418800,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 336.86986,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.01544,
+                      "period": 12,
+                      "impact": 0.8162,
+                      "power": 334.6863,
+                      "spectralPower": 349.93224,
+                      "direction": 225.6,
+                      "directionMin": 219.1
+                    },
+                    {
+                      "height": 0.49862,
+                      "period": 16,
+                      "impact": 0.1838,
+                      "power": 2.18355,
+                      "spectralPower": 10.1382,
+                      "direction": 235,
+                      "directionMin": 232.2
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797422400,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 321.62287,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.95869,
+                      "period": 12,
+                      "impact": 0.8079,
+                      "power": 319.06361,
+                      "spectralPower": 336.42675,
+                      "direction": 225.4,
+                      "directionMin": 218.9
+                    },
+                    {
+                      "height": 0.52598,
+                      "period": 16,
+                      "impact": 0.1921,
+                      "power": 2.55926,
+                      "spectralPower": 11.34902,
+                      "direction": 234.7,
+                      "directionMin": 231.4
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797426000,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 307.18776,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.90179,
+                      "period": 12,
+                      "impact": 0.8028,
+                      "power": 304.423,
+                      "spectralPower": 323.55259,
+                      "direction": 225.3,
+                      "directionMin": 218.7
+                    },
+                    {
+                      "height": 0.53755,
+                      "period": 16,
+                      "impact": 0.1972,
+                      "power": 2.76477,
+                      "spectralPower": 11.96262,
+                      "direction": 234.6,
+                      "directionMin": 231.4
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797429600,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 287.71412,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.83851,
+                      "period": 12,
+                      "impact": 0.7861,
+                      "power": 283.98488,
+                      "spectralPower": 309.02063,
+                      "direction": 225.2,
+                      "directionMin": 218.6
+                    },
+                    {
+                      "height": 0.59973,
+                      "period": 16,
+                      "impact": 0.2139,
+                      "power": 3.72923,
+                      "spectralPower": 14.91348,
+                      "direction": 232.1,
+                      "directionMin": 227.8
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797433200,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 271.39584,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.78526,
+                      "period": 11,
+                      "impact": 0.7823,
+                      "power": 267.49319,
+                      "spectralPower": 297.45202,
+                      "direction": 225.1,
+                      "directionMin": 218.4
+                    },
+                    {
+                      "height": 0.60312,
+                      "period": 16,
+                      "impact": 0.2177,
+                      "power": 3.90265,
+                      "spectralPower": 15.59475,
+                      "direction": 232.8,
+                      "directionMin": 228.9
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797436800,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 258.12219,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.73837,
+                      "period": 11,
+                      "impact": 0.7815,
+                      "power": 254.24848,
+                      "spectralPower": 287.39754,
+                      "direction": 225,
+                      "directionMin": 218.3
+                    },
+                    {
+                      "height": 0.57875,
+                      "period": 17,
+                      "impact": 0.2185,
+                      "power": 3.87372,
+                      "spectralPower": 15.66139,
+                      "direction": 234.8,
+                      "directionMin": 231.5
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797440400,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 263.8403,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.71964,
+                      "period": 11,
+                      "impact": 0.8297,
+                      "power": 262.56568,
+                      "spectralPower": 287.87166,
+                      "direction": 225.1,
+                      "directionMin": 218.4
+                    },
+                    {
+                      "height": 0.35937,
+                      "period": 18,
+                      "impact": 0.1703,
+                      "power": 1.27462,
+                      "spectralPower": 6.80843,
+                      "direction": 240.1,
+                      "directionMin": 237.9
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797444000,
+                  "utcOffset": 8,
+                  "probability": 90,
+                  "power": 191.85869,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.59659,
+                      "period": 11,
+                      "impact": 0.635,
+                      "power": 185.51066,
+                      "spectralPower": 258.35125,
+                      "direction": 224.8,
+                      "directionMin": 217.9
+                    },
+                    {
+                      "height": 0.46752,
+                      "period": 18,
+                      "impact": 0.1611,
+                      "power": 2.01978,
+                      "spectralPower": 11.08725,
+                      "direction": 236.8,
+                      "directionMin": 233.7
+                    },
+                    {
+                      "height": 0.71856,
+                      "period": 15,
+                      "impact": 0.204,
+                      "power": 4.32825,
+                      "spectralPower": 18.7628,
+                      "direction": 232.4,
+                      "directionMin": 228.5
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797447600,
+                  "utcOffset": 8,
+                  "probability": 90,
+                  "power": 182.07699,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.54696,
+                      "period": 11,
+                      "impact": 0.6203,
+                      "power": 174.54048,
+                      "spectralPower": 248.39756,
+                      "direction": 224.6,
+                      "directionMin": 217.7
+                    },
+                    {
+                      "height": 0.67236,
+                      "period": 17,
+                      "impact": 0.2058,
+                      "power": 5.04575,
+                      "spectralPower": 21.64377,
+                      "direction": 233.3,
+                      "directionMin": 229.3
+                    },
+                    {
+                      "height": 0.60728,
+                      "period": 15,
+                      "impact": 0.1739,
+                      "power": 2.49077,
+                      "spectralPower": 12.64405,
+                      "direction": 234.8,
+                      "directionMin": 232.3
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797451200,
+                  "utcOffset": 8,
+                  "probability": 90,
+                  "power": 172.94875,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.49629,
+                      "period": 11,
+                      "impact": 0.6048,
+                      "power": 164.12579,
+                      "spectralPower": 239.30558,
+                      "direction": 224.3,
+                      "directionMin": 217.4
+                    },
+                    {
+                      "height": 0.70161,
+                      "period": 17,
+                      "impact": 0.21,
+                      "power": 5.59905,
+                      "spectralPower": 23.51162,
+                      "direction": 232.8,
+                      "directionMin": 228.6
+                    },
+                    {
+                      "height": 0.66967,
+                      "period": 15,
+                      "impact": 0.1851,
+                      "power": 3.22391,
+                      "spectralPower": 15.35906,
+                      "direction": 234.8,
+                      "directionMin": 232.3
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797454800,
+                  "utcOffset": 8,
+                  "probability": 73.33333333333333,
+                  "power": 164.9439,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.44587,
+                      "period": 11,
+                      "impact": 0.5914,
+                      "power": 154.88365,
+                      "spectralPower": 230.72949,
+                      "direction": 224,
+                      "directionMin": 217.1
+                    },
+                    {
+                      "height": 0.72606,
+                      "period": 17,
+                      "impact": 0.2135,
+                      "power": 6.08176,
+                      "spectralPower": 25.09632,
+                      "direction": 232.8,
+                      "directionMin": 228.5
+                    },
+                    {
+                      "height": 0.7248,
+                      "period": 15,
+                      "impact": 0.195,
+                      "power": 3.97848,
+                      "spectralPower": 17.97471,
+                      "direction": 234.8,
+                      "directionMin": 232.3
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797458400,
+                  "utcOffset": 8,
+                  "probability": 73.33333333333333,
+                  "power": 154.27529,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.34669,
+                      "period": 11,
+                      "impact": 0.5655,
+                      "power": 138.86032,
+                      "spectralPower": 214.27621,
+                      "direction": 223.8,
+                      "directionMin": 216.8
+                    },
+                    {
+                      "height": 0.52328,
+                      "period": 18,
+                      "impact": 0.1657,
+                      "power": 2.59361,
+                      "spectralPower": 13.65871,
+                      "direction": 236.4,
+                      "directionMin": 233.4
+                    },
+                    {
+                      "height": 1.10071,
+                      "period": 15,
+                      "impact": 0.2688,
+                      "power": 12.82136,
+                      "spectralPower": 41.623,
+                      "direction": 230.9,
+                      "directionMin": 226.8
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797462000,
+                  "utcOffset": 8,
+                  "probability": 73.33333333333333,
+                  "power": 148.62496,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.29278,
+                      "period": 11,
+                      "impact": 0.5553,
+                      "power": 131.25199,
+                      "spectralPower": 206.02413,
+                      "direction": 223.7,
+                      "directionMin": 216.6
+                    },
+                    {
+                      "height": 0.52605,
+                      "period": 18,
+                      "impact": 0.1657,
+                      "power": 2.62001,
+                      "spectralPower": 13.78226,
+                      "direction": 236.3,
+                      "directionMin": 233.3
+                    },
+                    {
+                      "height": 1.15718,
+                      "period": 15,
+                      "impact": 0.279,
+                      "power": 14.75297,
+                      "spectralPower": 46.09088,
+                      "direction": 231.1,
+                      "directionMin": 227
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797465600,
+                  "utcOffset": 8,
+                  "probability": 80,
+                  "power": 172.28397,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.26687,
+                      "period": 11,
+                      "impact": 0.647,
+                      "power": 149.75649,
+                      "spectralPower": 206.52559,
+                      "direction": 223.8,
+                      "directionMin": 216.7
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 1.26382,
+                      "period": 15,
+                      "impact": 0.353,
+                      "power": 22.52748,
+                      "spectralPower": 56.94169,
+                      "direction": 232.3,
+                      "directionMin": 228.1
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797469200,
+                  "utcOffset": 8,
+                  "probability": 80,
+                  "power": 166.15717,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.17936,
+                      "period": 11,
+                      "impact": 0.6196,
+                      "power": 135.26296,
+                      "spectralPower": 192.07517,
+                      "direction": 223.4,
+                      "directionMin": 216.2
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 1.43388,
+                      "period": 15,
+                      "impact": 0.3804,
+                      "power": 30.89421,
+                      "spectralPower": 71.45626,
+                      "direction": 232.9,
+                      "directionMin": 228.9
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797472800,
+                  "utcOffset": 8,
+                  "probability": 80,
+                  "power": 164.48758,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.14515,
+                      "period": 11,
+                      "impact": 0.6084,
+                      "power": 129.50549,
+                      "spectralPower": 187.35986,
+                      "direction": 223.2,
+                      "directionMin": 216.1
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 1.50005,
+                      "period": 15,
+                      "impact": 0.3916,
+                      "power": 34.98209,
+                      "spectralPower": 78.62863,
+                      "direction": 233.2,
+                      "directionMin": 229.2
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797476400,
+                  "utcOffset": 8,
+                  "probability": 83.33333333333334,
+                  "power": 164.14948,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.11671,
+                      "period": 11,
+                      "impact": 0.5967,
+                      "power": 124.27833,
+                      "spectralPower": 183.48513,
+                      "direction": 223.1,
+                      "directionMin": 216
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 1.574,
+                      "period": 15,
+                      "impact": 0.4033,
+                      "power": 39.87115,
+                      "spectralPower": 87.09477,
+                      "direction": 232.9,
+                      "directionMin": 228.7
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797480000,
+                  "utcOffset": 8,
+                  "probability": 83.33333333333334,
+                  "power": 163.76552,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.04473,
+                      "period": 11,
+                      "impact": 0.572,
+                      "power": 112.9225,
+                      "spectralPower": 172.51845,
+                      "direction": 222.9,
+                      "directionMin": 215.7
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 1.73655,
+                      "period": 15,
+                      "impact": 0.428,
+                      "power": 50.84302,
+                      "spectralPower": 103.80987,
+                      "direction": 232.3,
+                      "directionMin": 228.2
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797483600,
+                  "utcOffset": 8,
+                  "probability": 83.33333333333334,
+                  "power": 125.69881,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.04853,
+                      "period": 11,
+                      "impact": 0.4667,
+                      "power": 92.27024,
+                      "spectralPower": 173.58931,
+                      "direction": 222.9,
+                      "directionMin": 215.8
+                    },
+                    {
+                      "height": 1.22711,
+                      "period": 16,
+                      "impact": 0.2738,
+                      "power": 19.3099,
+                      "spectralPower": 61.92209,
+                      "direction": 236.3,
+                      "directionMin": 232.7
+                    },
+                    {
+                      "height": 1.27266,
+                      "period": 14,
+                      "impact": 0.2595,
+                      "power": 14.11867,
+                      "spectralPower": 47.77004,
+                      "direction": 229,
+                      "directionMin": 225.2
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797487200,
+                  "utcOffset": 8,
+                  "probability": 56.66666666666666,
+                  "power": 125.42248,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.02548,
+                      "period": 11,
+                      "impact": 0.4559,
+                      "power": 88.37903,
+                      "spectralPower": 171.30162,
+                      "direction": 222.8,
+                      "directionMin": 215.7
+                    },
+                    {
+                      "height": 1.2698,
+                      "period": 16,
+                      "impact": 0.2769,
+                      "power": 20.88862,
+                      "spectralPower": 66.66051,
+                      "direction": 236.4,
+                      "directionMin": 232.8
+                    },
+                    {
+                      "height": 1.35046,
+                      "period": 13,
+                      "impact": 0.2671,
+                      "power": 16.15482,
+                      "spectralPower": 53.44537,
+                      "direction": 229.5,
+                      "directionMin": 225.7
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797490800,
+                  "utcOffset": 8,
+                  "probability": 56.66666666666666,
+                  "power": 127.16336,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.0035,
+                      "period": 11,
+                      "impact": 0.4465,
+                      "power": 84.87313,
+                      "spectralPower": 168.28888,
+                      "direction": 222.7,
+                      "directionMin": 215.6
+                    },
+                    {
+                      "height": 1.45172,
+                      "period": 16,
+                      "impact": 0.3021,
+                      "power": 28.85029,
+                      "spectralPower": 84.54854,
+                      "direction": 235.1,
+                      "directionMin": 231.7
+                    },
+                    {
+                      "height": 1.28643,
+                      "period": 13,
+                      "impact": 0.2514,
+                      "power": 13.43994,
+                      "spectralPower": 47.33022,
+                      "direction": 230.2,
+                      "directionMin": 225.9
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797494400,
+                  "utcOffset": 8,
+                  "probability": 56.66666666666666,
+                  "power": 127.74584,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.98399,
+                      "period": 11,
+                      "impact": 0.4362,
+                      "power": 81.37558,
+                      "spectralPower": 166.08236,
+                      "direction": 222.6,
+                      "directionMin": 215.4
+                    },
+                    {
+                      "height": 1.49195,
+                      "period": 16,
+                      "impact": 0.3038,
+                      "power": 30.66819,
+                      "spectralPower": 89.87013,
+                      "direction": 235.1,
+                      "directionMin": 231.6
+                    },
+                    {
+                      "height": 1.36823,
+                      "period": 13,
+                      "impact": 0.26,
+                      "power": 15.70208,
+                      "spectralPower": 53.76489,
+                      "direction": 230.7,
+                      "directionMin": 226.6
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797498000,
+                  "utcOffset": 8,
+                  "probability": 76.66666666666667,
+                  "power": 129.33772,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.96986,
+                      "period": 11,
+                      "impact": 0.4288,
+                      "power": 78.71161,
+                      "spectralPower": 164.40696,
+                      "direction": 222.5,
+                      "directionMin": 215.3
+                    },
+                    {
+                      "height": 1.57896,
+                      "period": 16,
+                      "impact": 0.3135,
+                      "power": 34.98196,
+                      "spectralPower": 99.94079,
+                      "direction": 233.9,
+                      "directionMin": 230
+                    },
+                    {
+                      "height": 1.37503,
+                      "period": 13,
+                      "impact": 0.2577,
+                      "power": 15.64415,
+                      "spectralPower": 54.3718,
+                      "direction": 232.2,
+                      "directionMin": 228.5
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797501600,
+                  "utcOffset": 8,
+                  "probability": 76.66666666666667,
+                  "power": 130.46691,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.95436,
+                      "period": 11,
+                      "impact": 0.4219,
+                      "power": 76.04127,
+                      "spectralPower": 162.5326,
+                      "direction": 222.5,
+                      "directionMin": 215.2
+                    },
+                    {
+                      "height": 1.631,
+                      "period": 16,
+                      "impact": 0.3183,
+                      "power": 37.74814,
+                      "spectralPower": 106.94477,
+                      "direction": 233.7,
+                      "directionMin": 229.8
+                    },
+                    {
+                      "height": 1.41421,
+                      "period": 13,
+                      "impact": 0.2598,
+                      "power": 16.6775,
+                      "spectralPower": 57.88851,
+                      "direction": 232.5,
+                      "directionMin": 229
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797505200,
+                  "utcOffset": 8,
+                  "probability": 76.66666666666667,
+                  "power": 131.50497,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.9432,
+                      "period": 11,
+                      "impact": 0.416,
+                      "power": 73.68783,
+                      "spectralPower": 161.15679,
+                      "direction": 222.5,
+                      "directionMin": 215.2
+                    },
+                    {
+                      "height": 1.6829,
+                      "period": 16,
+                      "impact": 0.3233,
+                      "power": 40.59028,
+                      "spectralPower": 114.22535,
+                      "direction": 233.7,
+                      "directionMin": 229.8
+                    },
+                    {
+                      "height": 1.43483,
+                      "period": 13,
+                      "impact": 0.2607,
+                      "power": 17.22685,
+                      "spectralPower": 60.11891,
+                      "direction": 232.6,
+                      "directionMin": 229.1
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797508800,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 136.64395,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.88657,
+                      "period": 11,
+                      "impact": 0.4197,
+                      "power": 70.45306,
+                      "spectralPower": 159.60199,
+                      "direction": 222.4,
+                      "directionMin": 215
+                    },
+                    {
+                      "height": 0.89869,
+                      "period": 16,
+                      "impact": 0.2025,
+                      "power": 7.83189,
+                      "spectralPower": 36.77212,
+                      "direction": 239,
+                      "directionMin": 237.3
+                    },
+                    {
+                      "height": 2.1375,
+                      "period": 14,
+                      "impact": 0.3778,
+                      "power": 58.359,
+                      "spectralPower": 146.8667,
+                      "direction": 232,
+                      "directionMin": 228.1
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797512400,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 177.14869,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.8775,
+                      "period": 10,
+                      "impact": 0.5032,
+                      "power": 81.49877,
+                      "spectralPower": 160.46749,
+                      "direction": 222.4,
+                      "directionMin": 215.1
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.36767,
+                      "period": 14,
+                      "impact": 0.4968,
+                      "power": 95.64991,
+                      "spectralPower": 190.75661,
+                      "direction": 233.1,
+                      "directionMin": 229.3
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797516000,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 184.85939,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.82852,
+                      "period": 10,
+                      "impact": 0.488,
+                      "power": 74.55205,
+                      "spectralPower": 149.21444,
+                      "direction": 221.8,
+                      "directionMin": 214.5
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.46791,
+                      "period": 14,
+                      "impact": 0.512,
+                      "power": 110.30734,
+                      "spectralPower": 210.42896,
+                      "direction": 233.5,
+                      "directionMin": 229.7
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797519600,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 210.62285,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.63585,
+                      "period": 10,
+                      "impact": 0.4453,
+                      "power": 55.38047,
+                      "spectralPower": 113.29317,
+                      "direction": 221.2,
+                      "directionMin": 213.7
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.71396,
+                      "period": 14,
+                      "impact": 0.5547,
+                      "power": 155.24239,
+                      "spectralPower": 254.94821,
+                      "direction": 232.3,
+                      "directionMin": 228.1
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797523200,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 228.12814,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.51344,
+                      "period": 10,
+                      "impact": 0.423,
+                      "power": 46.42789,
+                      "spectralPower": 97.16603,
+                      "direction": 220.2,
+                      "directionMin": 212.7
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.86241,
+                      "period": 15,
+                      "impact": 0.577,
+                      "power": 181.70025,
+                      "spectralPower": 278.77613,
+                      "direction": 232.3,
+                      "directionMin": 227.9
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797526800,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 222.50579,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.64021,
+                      "period": 10,
+                      "impact": 0.4405,
+                      "power": 55.55877,
+                      "spectralPower": 114.09625,
+                      "direction": 221.7,
+                      "directionMin": 214.2
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.7835,
+                      "period": 15,
+                      "impact": 0.5595,
+                      "power": 166.94702,
+                      "spectralPower": 269.92505,
+                      "direction": 232.1,
+                      "directionMin": 227.6
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797530400,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 172.24535,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.66641,
+                      "period": 10,
+                      "impact": 0.3742,
+                      "power": 48.79308,
+                      "spectralPower": 121.58795,
+                      "direction": 221.1,
+                      "directionMin": 213.7
+                    },
+                    {
+                      "height": 0.95178,
+                      "period": 12,
+                      "impact": 0.1785,
+                      "power": 4.28933,
+                      "spectralPower": 22.4072,
+                      "direction": 230,
+                      "directionMin": 230
+                    },
+                    {
+                      "height": 2.63139,
+                      "period": 15,
+                      "impact": 0.4473,
+                      "power": 119.16293,
+                      "spectralPower": 248.41532,
+                      "direction": 233.4,
+                      "directionMin": 229.3
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797534000,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 175.4359,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.63629,
+                      "period": 10,
+                      "impact": 0.3664,
+                      "power": 46.52618,
+                      "spectralPower": 118.36666,
+                      "direction": 221,
+                      "directionMin": 213.5
+                    },
+                    {
+                      "height": 1.00681,
+                      "period": 12,
+                      "impact": 0.1847,
+                      "power": 4.96642,
+                      "spectralPower": 25.06477,
+                      "direction": 230,
+                      "directionMin": 230
+                    },
+                    {
+                      "height": 2.68283,
+                      "period": 15,
+                      "impact": 0.4489,
+                      "power": 123.94331,
+                      "spectralPower": 257.3718,
+                      "direction": 233.5,
+                      "directionMin": 229.3
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797537600,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 139.15082,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.5799,
+                      "period": 10,
+                      "impact": 0.3362,
+                      "power": 40.80966,
+                      "spectralPower": 119.29399,
+                      "direction": 221,
+                      "directionMin": 213.5
+                    },
+                    {
+                      "height": 2.13756,
+                      "period": 12,
+                      "impact": 0.3236,
+                      "power": 41.68191,
+                      "spectralPower": 126.58795,
+                      "direction": 231.3,
+                      "directionMin": 227.2
+                    },
+                    {
+                      "height": 2.04195,
+                      "period": 15,
+                      "impact": 0.3401,
+                      "power": 56.65924,
+                      "spectralPower": 163.72588,
+                      "direction": 234.4,
+                      "directionMin": 230.5
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797541200,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 141.86173,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.55331,
+                      "period": 10,
+                      "impact": 0.3315,
+                      "power": 39.66751,
+                      "spectralPower": 117.59183,
+                      "direction": 220.8,
+                      "directionMin": 213.4
+                    },
+                    {
+                      "height": 2.21104,
+                      "period": 12,
+                      "impact": 0.3303,
+                      "power": 45.61408,
+                      "spectralPower": 135.71135,
+                      "direction": 231.6,
+                      "directionMin": 227.5
+                    },
+                    {
+                      "height": 2.04712,
+                      "period": 15,
+                      "impact": 0.3382,
+                      "power": 56.58014,
+                      "spectralPower": 164.40545,
+                      "direction": 234.2,
+                      "directionMin": 230.3
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797544800,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 258.71275,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 3.40521,
+                      "period": 12,
+                      "impact": 0.578,
+                      "power": 187.83263,
+                      "spectralPower": 280.93118,
+                      "direction": 225.7,
+                      "directionMin": 219
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.05108,
+                      "period": 15,
+                      "impact": 0.422,
+                      "power": 70.88013,
+                      "spectralPower": 145.20072,
+                      "direction": 233.9,
+                      "directionMin": 230
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797548400,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 250.44815,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.87508,
+                      "period": 12,
+                      "impact": 0.4833,
+                      "power": 102.24531,
+                      "spectralPower": 184.22149,
+                      "direction": 222,
+                      "directionMin": 215.2
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 2.77898,
+                      "period": 14,
+                      "impact": 0.5167,
+                      "power": 148.20284,
+                      "spectralPower": 249.76509,
+                      "direction": 234.2,
+                      "directionMin": 230.3
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797552000,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 590.19637,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.02215,
+                      "period": 14,
+                      "impact": 1,
+                      "power": 590.19637,
+                      "spectralPower": 441.99657,
+                      "direction": 227.9,
+                      "directionMin": 221.7
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797555600,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 575.75295,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.04082,
+                      "period": 14,
+                      "impact": 1,
+                      "power": 575.75295,
+                      "spectralPower": 448.65314,
+                      "direction": 227.9,
+                      "directionMin": 221.7
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797559200,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 542.36792,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.05634,
+                      "period": 13,
+                      "impact": 1,
+                      "power": 542.36792,
+                      "spectralPower": 454.51557,
+                      "direction": 227.9,
+                      "directionMin": 221.7
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797562800,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 540.21925,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.06592,
+                      "period": 13,
+                      "impact": 1,
+                      "power": 540.21925,
+                      "spectralPower": 458.96328,
+                      "direction": 227.9,
+                      "directionMin": 221.7
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797566400,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 540.59541,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.06953,
+                      "period": 13,
+                      "impact": 1,
+                      "power": 540.59541,
+                      "spectralPower": 462.15375,
+                      "direction": 227.9,
+                      "directionMin": 221.7
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797570000,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 542.60363,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.0714,
+                      "period": 13,
+                      "impact": 1,
+                      "power": 542.60363,
+                      "spectralPower": 465.03802,
+                      "direction": 227.9,
+                      "directionMin": 221.8
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797573600,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 546.57559,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.07485,
+                      "period": 13,
+                      "impact": 1,
+                      "power": 546.57559,
+                      "spectralPower": 468.01213,
+                      "direction": 227.9,
+                      "directionMin": 221.8
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797577200,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 555.24524,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.08593,
+                      "period": 14,
+                      "impact": 1,
+                      "power": 555.24524,
+                      "spectralPower": 472.32837,
+                      "direction": 228,
+                      "directionMin": 221.8
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797580800,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 571.60119,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.1056,
+                      "period": 14,
+                      "impact": 1,
+                      "power": 571.60119,
+                      "spectralPower": 478.62273,
+                      "direction": 228,
+                      "directionMin": 221.9
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797584400,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 603.50329,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.13517,
+                      "period": 14,
+                      "impact": 1,
+                      "power": 603.50329,
+                      "spectralPower": 487.39205,
+                      "direction": 228,
+                      "directionMin": 221.9
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797588000,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 631.47194,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.17163,
+                      "period": 14,
+                      "impact": 1,
+                      "power": 631.47194,
+                      "spectralPower": 497.78747,
+                      "direction": 228,
+                      "directionMin": 222
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797591600,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 651.51394,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.20784,
+                      "period": 14,
+                      "impact": 1,
+                      "power": 651.51394,
+                      "spectralPower": 508.15185,
+                      "direction": 228.1,
+                      "directionMin": 222
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797595200,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 667.29618,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.24082,
+                      "period": 14,
+                      "impact": 1,
+                      "power": 667.29618,
+                      "spectralPower": 517.77182,
+                      "direction": 228.1,
+                      "directionMin": 222.1
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797598800,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 679.05254,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.26769,
+                      "period": 14,
+                      "impact": 1,
+                      "power": 679.05254,
+                      "spectralPower": 525.75022,
+                      "direction": 228.2,
+                      "directionMin": 222.2
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797602400,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 686.05371,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.28607,
+                      "period": 14,
+                      "impact": 1,
+                      "power": 686.05371,
+                      "spectralPower": 531.23303,
+                      "direction": 228.3,
+                      "directionMin": 222.3
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                },
+                {
+                  "timestamp": 1797606000,
+                  "utcOffset": 8,
+                  "probability": 100,
+                  "power": 688.86448,
+                  "swells": [
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 4.29836,
+                      "period": 14,
+                      "impact": 1,
+                      "power": 688.86448,
+                      "spectralPower": 534.95114,
+                      "direction": 228.4,
+                      "directionMin": 222.4
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    },
+                    {
+                      "height": 0.0,
+                      "period": 0,
+                      "impact": 0,
+                      "power": 0,
+                      "spectralPower": 0,
+                      "direction": 0,
+                      "directionMin": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          }
         }
       },
       "requests": {
@@ -2615,26 +7112,11 @@
           }
         }
       },
-      "failed": {
-        "605112930a374f33cf5f8f05:swells": {
-          "endpoint": "swells",
-          "params": {
-            "cacheEnabled": "true",
-            "days": "3",
-            "intervalHours": "1",
-            "spotId": "605112930a374f33cf5f8f05",
-            "units[swellHeight]": "FT"
-          }
-        }
-      },
+      "failed": {},
       "closed": false,
       "alternates": {}
     }
   },
-  "cooldowns": {
-    "605112930a374f33cf5f8f05:swells": {
-      "until": 1797362000.4499102
-    }
-  },
+  "cooldowns": {},
   "last_request": 1797361700.44991
 }
