@@ -253,7 +253,7 @@ class ReviewTests(unittest.TestCase):
         self.tg.call.reset_mock()
         self.bot.poll(TODAY)
         self.tg.call.assert_called_once_with('getUpdates', offset=4, timeout=0,
-                                            allowed_updates=['message'], limit=100)
+                                            allowed_updates=['message', 'callback_query'], limit=100)
 
     def test_configuration_and_missing_state_fail_closed(self):
         with self.assertRaises(ValueError):

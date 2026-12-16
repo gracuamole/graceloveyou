@@ -102,7 +102,7 @@ class WebhookSetupTests(unittest.TestCase):
     def test_enable_preserves_pending_updates_and_verifies_registration(self):
         configure('enable')
         self.telegram.call.assert_any_call('setWebhook', url='https://surf.example/telegram',
-            secret_token='s' * 40, max_connections=1, allowed_updates=['message'], drop_pending_updates=False)
+            secret_token='s' * 40, max_connections=1, allowed_updates=['message', 'callback_query'], drop_pending_updates=False)
         self.assertFalse(any(call.args[0] == 'sendMessage' for call in self.telegram.call.call_args_list))
 
     def test_setup_refuses_active_poller_or_replacing_other_webhook(self):

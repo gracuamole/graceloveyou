@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
-import { createWorker } from './worker.mjs';
+import { createWorker, markedMarkup } from './worker.mjs';
 
 function fixture() {
   const sqlite = new DatabaseSync(':memory:');
@@ -527,4 +527,69 @@ test('absent Worker bot token preserves previous queue and dispatch behavior', a
   await f.run('/telegram', update);
   assert.equal(f.calls.length, 1);
   assert.match(f.calls[0][0], /api.github.com/);
+});
+
+const tap = (id = 20, changes = {}, from = { id: 42 }, chat = { id: 42, type: 'private' }) => ({
+  update_id: id, callback_query: {
+    id: 'cb' + id, from, data: 'pub:2026-10-30:1',
+    message: { message_id: 101, chat, reply_markup: { inline_keyboard: [
+      [{ text: '⚪ Change the report', callback_data: 'chg:2026-10-30:1' }],
+      [{ text: '⚪ Send report to HSC channel', callback_data: 'pub:2026-10-30:1' }],
+    ] } },
+    ...changes,
+  },
+});
+const telegramCalls = (f) => f.calls.filter(([url]) => url.includes('api.telegram.org'))
+  .map(([url, options]) => [url.split('/').pop(), JSON.parse(options.body)]);
+
+test('reviewer button tap is saved, wakes GitHub, and is answered and marked at once', async () => {
+  const f = fixture();
+  f.env.TELEGRAM_BOT_TOKEN = '123:BOT_SECRET';
+  f.responses.push(new Response(null, { status: 204 }));
+  assert.equal((await f.run('/telegram', tap())).status, 200);
+  const inbox = await (await f.run('/inbox')).json();
+  assert.deepEqual(inbox.updates, [tap()]);
+  assert.equal(f.calls.filter(([url]) => url.includes('api.github.com')).length, 1);
+  const calls = telegramCalls(f);
+  assert.deepEqual(calls.map(([method]) => method), ['answerCallbackQuery', 'editMessageReplyMarkup']);
+  assert.equal(calls[0][1].callback_query_id, 'cb20');
+  assert.deepEqual(calls[1][1].reply_markup.inline_keyboard.map((row) => row[0].text),
+    ['⚪ Change the report', '🔘 Send report to HSC channel']);
+  assert.equal(calls[1][1].message_id, 101);
+});
+
+test('non-reviewer taps are answered but never saved or dispatched', async () => {
+  const f = fixture();
+  f.env.TELEGRAM_BOT_TOKEN = '123:BOT_SECRET';
+  f.env.LEO_TELEGRAM_CHAT_ID = '-500';
+  const group = { id: -500, type: 'supergroup' };
+  assert.equal((await f.run('/telegram', tap(21, {}, { id: 99 }, group))).status, 200);
+  const calls = telegramCalls(f);
+  assert.deepEqual(calls.map(([method]) => method), ['answerCallbackQuery']);
+  assert.match(calls[0][1].text, /Only the reviewers/);
+  for (const update of [tap(22, {}, { id: 42, is_bot: true }, group), tap(23, {}, { id: 42 }, { id: -9, type: 'group' }),
+    tap(24, { data: undefined }, { id: 42 }, group), tap(25, { data: 'x'.repeat(65) }, { id: 42 }, group)]) {
+    assert.equal((await f.run('/telegram', update)).status, 200);
+  }
+  assert.equal(f.calls.filter(([url]) => url.includes('api.github.com')).length, 0);
+  assert.equal(telegramCalls(f).length, 1);
+  assert.deepEqual((await (await f.run('/inbox')).json()).updates, []);
+});
+
+test('group reviewers can tap, and a failed acknowledgement keeps the tap queued', async () => {
+  const f = fixture();
+  f.env.TELEGRAM_BOT_TOKEN = '123:BOT_SECRET';
+  f.env.LEO_TELEGRAM_CHAT_ID = '-500';
+  f.env.OWNER_TELEGRAM_USER_ID = '7';
+  f.responses.push(new Error('offline'), new Error('offline'), new Response(null, { status: 204 }));
+  assert.equal((await f.run('/telegram', tap(26, {}, { id: 7 }, { id: -500, type: 'group' }))).status, 200);
+  assert.equal((await (await f.run('/inbox')).json()).updates.length, 1);
+});
+
+test('button marking keeps labels and data, and tolerates odd markup', () => {
+  const once = markedMarkup({ inline_keyboard: [[{ text: '🔘 A', callback_data: 'a' }], [{ text: 'B', callback_data: 'b' }]] }, 'b');
+  assert.deepEqual(once.inline_keyboard.map((row) => row[0].text), ['⚪ A', '🔘 B']);
+  assert.equal(once.inline_keyboard[1][0].callback_data, 'b');
+  assert.deepEqual(markedMarkup(undefined, 'a'), { inline_keyboard: [] });
+  assert.deepEqual(markedMarkup({ inline_keyboard: [null] }, 'a'), { inline_keyboard: [[]] });
 });

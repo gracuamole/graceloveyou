@@ -68,7 +68,7 @@ def configure(action):
     if info.get('url') not in ('', expected):
         raise SafeError('A different Telegram webhook is active. Resolve the existing integration before replacing it.')
     telegram.call('setWebhook', url=expected, secret_token=secret, max_connections=1,
-                  allowed_updates=['message'], drop_pending_updates=False)
+                  allowed_updates=['message', 'callback_query'], drop_pending_updates=False)
     if telegram.call('getWebhookInfo').get('url') != expected:
         raise SafeError('Webhook registration did not match the expected Worker endpoint.')
     print('Webhook registered and verified. No Telegram chat message or LLM request was sent.')

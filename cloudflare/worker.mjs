@@ -32,6 +32,31 @@ function reviewerIds(env) {
   return [...new Set([user, owner])];
 }
 
+const RADIO_OFF = '⚪ ', RADIO_ON = '🔘 ';
+
+// Same buttons, with only the tapped one shown as selected (radio-style).
+export function markedMarkup(markup, chosen) {
+  const rows = Array.isArray(markup?.inline_keyboard) ? markup.inline_keyboard : [];
+  return { inline_keyboard: rows.map((row) => (Array.isArray(row) ? row : []).map((button) => ({
+    ...button,
+    text: (button?.callback_data === chosen ? RADIO_ON : RADIO_OFF)
+      + String(button?.text ?? '').replace(/^(?:⚪|🔘) /u, ''),
+  }))) };
+}
+
+function chatMatches(chatInfo, chat) {
+  return chatInfo?.id === chat
+    && (chat > 0 ? chatInfo?.type === 'private' : ['group', 'supergroup'].includes(chatInfo?.type));
+}
+
+function buttonRejection(query, chat, reviewers) {
+  if (query.from?.is_bot) return 'bot sender';
+  if (!reviewers.includes(query.from?.id)) return 'button tapped by someone who is not a configured reviewer';
+  if (!chatMatches(query.message?.chat, chat)) return 'button is not in the configured review chat';
+  if (typeof query.data !== 'string' || query.data.length > 64) return 'button has no valid data';
+  return null;
+}
+
 function rejectionReason(update, env) {
   const message = update?.message;
   const user = Number(env.LEO_TELEGRAM_USER_ID), chat = Number(env.LEO_TELEGRAM_CHAT_ID);
@@ -40,6 +65,7 @@ function rejectionReason(update, env) {
   if (!Number.isSafeInteger(chat) || !(chat < 0 || (chat === user && reviewers.length === 1)))
     return 'invalid review chat configuration';
   if (!safeId(update?.update_id)) return 'invalid update ID';
+  if (update?.callback_query) return buttonRejection(update.callback_query, chat, reviewers);
   if (!message) return 'not a new message (edited or service update)';
   if (message.sender_chat) return 'sent as a chat or anonymous administrator; send as your personal account';
   if (message.from?.is_bot) return 'bot sender';
@@ -66,7 +92,42 @@ function groupIdRequest(update, env) {
 }
 
 export function createWorker(fetcher = globalThis.fetch, clock = Date.now) {
+  async function telegram(env, method, body) {
+    const token = env.TELEGRAM_BOT_TOKEN;
+    if (typeof token !== 'string' || !/^[0-9]+:[A-Za-z0-9_-]+$/.test(token)) return false;
+    try {
+      const response = await fetcher(`https://api.telegram.org/bot${token}/${method}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+        signal: AbortSignal.timeout(5000), redirect: 'manual',
+      });
+      return response.ok && (await response.json()).ok === true;
+    } catch {
+      return false; // Never log the request URL (contains the token).
+    }
+  }
+
+  // Display only: stops the button spinner and marks the choice. GitHub still
+  // decides whether the tap is current; it replies in the chat if it is not.
+  async function buttonReceipt(env, query, accepted) {
+    if (typeof query?.id !== 'string') return;
+    const answered = await telegram(env, 'answerCallbackQuery', {
+      callback_query_id: query.id,
+      text: accepted ? 'Got it. Working on it…' : 'Only the reviewers can use these buttons.',
+    });
+    const message = query.message;
+    if (accepted && message?.reply_markup && safeId(message.message_id)) {
+      const marked = markedMarkup(message.reply_markup, query.data);
+      if (marked.inline_keyboard.length) {
+        await telegram(env, 'editMessageReplyMarkup', {
+          chat_id: message.chat.id, message_id: message.message_id, reply_markup: marked,
+        });
+      }
+    }
+    if (!answered) console.warn('Button tap could not be acknowledged in Telegram. The tap remains queued.');
+  }
+
   async function receipt(env, update) {
+    if (update.callback_query) return buttonReceipt(env, update.callback_query, true);
     const message = update.message, text = message.text.trim();
     const token = env.TELEGRAM_BOT_TOKEN;
     const botId = typeof token === 'string' && token.match(/^([0-9]+):[A-Za-z0-9_-]+$/)?.[1];
@@ -166,6 +227,8 @@ export function createWorker(fetcher = globalThis.fetch, clock = Date.now) {
           const rejected = rejectionReason(update, env);
           if (rejected) {
             console.warn(`Surf webhook diagnostic v1: ignored — ${rejected}.`);
+            if (update?.callback_query && rejected.startsWith('button tapped by'))
+              ctx.waitUntil(buttonReceipt(env, update.callback_query, false));
             return json({ ok: true });
           }
           const saved = await env.DB.prepare('INSERT OR IGNORE INTO inbox (update_id, payload) VALUES (?, ?)')
