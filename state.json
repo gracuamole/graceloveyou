@@ -42725,16 +42725,12 @@
         "missing_inputs": []
       },
       "parts": [
-        "📆 17 December 2026\n\n📍Batubolong, Canggu\n\nBEGINNER\n06:00–12:00 — Inside break\n\nINTERMEDIATE-ADVANCED\n06:00–12:00 — Outside break\n\nGeneral guidance\n- In this season, from 11am onwards, wind starts picking up so waves are choppy. Still surfable, but catching waves / paddling can be harder. Before 11am, waves usually glassy.\n- Other times not included here are still surfable, but might be slow or flat."
+        "📆 17 December 2026\n\n📍Batubolong, Canggu\n\nBEGINNER\n06:00–13:00 — Inside break\n\nINTERMEDIATE-ADVANCED\n06:00–13:00 — Outside break\n\nGeneral guidance\n- In this season, from 11am onwards, wind starts picking up so waves are choppy. Still surfable, but catching waves / paddling can be harder. Before 11am, waves usually glassy.\n- Other times not included here are still surfable, but might be slow or flat."
       ],
-      "revision": 2,
-      "status": "revision_pending",
-      "draft_ids": [
-        391
-      ],
-      "prompt_ids": [
-        392
-      ],
+      "revision": 3,
+      "status": "draft",
+      "draft_ids": [],
+      "prompt_ids": [],
       "review_chat_id": -1003835479548,
       "manual_request_id": "49806102843",
       "publication_history": [],
@@ -47515,18 +47511,6 @@
         }
       ],
       "feedback": "change the window to 1pm",
-      "pending_feedback": [
-        {
-          "user_id": 941560570,
-          "chat_id": -1003835479548,
-          "update_id": 248715186,
-          "revision": 2,
-          "text": "change the window to 1pm",
-          "reply_to_message_id": null,
-          "edit_attempts": 2,
-          "ai_calls": 4
-        }
-      ],
       "remembered_feedback": [],
       "edit_failures": [
         {
@@ -47539,6 +47523,9 @@
             248715186
           ]
         }
+      ],
+      "reasoning_edits": [
+        "change the window to 1pm\n-06:00–12:00 — Inside break\n+06:00–13:00 — Inside break\n-06:00–12:00 — Outside break\n+06:00–13:00 — Outside break"
       ]
     }
   },
