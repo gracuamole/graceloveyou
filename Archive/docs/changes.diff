@@ -1,0 +1,886 @@
+diff --git a/cloudflare/worker.mjs b/cloudflare/worker.mjs
+index 66a4d67..1fd8f03 100644
+--- a/cloudflare/worker.mjs
++++ b/cloudflare/worker.mjs
+@@ -32,6 +32,31 @@ function reviewerIds(env) {
+   return [...new Set([user, owner])];
+ }
+ 
++const RADIO_OFF = '⚪ ', RADIO_ON = '🔘 ';
++
++// Same buttons, with only the tapped one shown as selected (radio-style).
++export function markedMarkup(markup, chosen) {
++  const rows = Array.isArray(markup?.inline_keyboard) ? markup.inline_keyboard : [];
++  return { inline_keyboard: rows.map((row) => (Array.isArray(row) ? row : []).map((button) => ({
++    ...button,
++    text: (button?.callback_data === chosen ? RADIO_ON : RADIO_OFF)
++      + String(button?.text ?? '').replace(/^(?:⚪|🔘) /u, ''),
++  }))) };
++}
++
++function chatMatches(chatInfo, chat) {
++  return chatInfo?.id === chat
++    && (chat > 0 ? chatInfo?.type === 'private' : ['group', 'supergroup'].includes(chatInfo?.type));
++}
++
++function buttonRejection(query, chat, reviewers) {
++  if (query.from?.is_bot) return 'bot sender';
++  if (!reviewers.includes(query.from?.id)) return 'button tapped by someone who is not a configured reviewer';
++  if (!chatMatches(query.message?.chat, chat)) return 'button is not in the configured review chat';
++  if (typeof query.data !== 'string' || query.data.length > 64) return 'button has no valid data';
++  return null;
++}
++
+ function rejectionReason(update, env) {
+   const message = update?.message;
+   const user = Number(env.LEO_TELEGRAM_USER_ID), chat = Number(env.LEO_TELEGRAM_CHAT_ID);
+@@ -40,6 +65,7 @@ function rejectionReason(update, env) {
+   if (!Number.isSafeInteger(chat) || !(chat < 0 || (chat === user && reviewers.length === 1)))
+     return 'invalid review chat configuration';
+   if (!safeId(update?.update_id)) return 'invalid update ID';
++  if (update?.callback_query) return buttonRejection(update.callback_query, chat, reviewers);
+   if (!message) return 'not a new message (edited or service update)';
+   if (message.sender_chat) return 'sent as a chat or anonymous administrator; send as your personal account';
+   if (message.from?.is_bot) return 'bot sender';
+@@ -66,7 +92,42 @@ function groupIdRequest(update, env) {
+ }
+ 
+ export function createWorker(fetcher = globalThis.fetch, clock = Date.now) {
++  async function telegram(env, method, body) {
++    const token = env.TELEGRAM_BOT_TOKEN;
++    if (typeof token !== 'string' || !/^[0-9]+:[A-Za-z0-9_-]+$/.test(token)) return false;
++    try {
++      const response = await fetcher(`https://api.telegram.org/bot${token}/${method}`, {
++        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
++        signal: AbortSignal.timeout(5000), redirect: 'manual',
++      });
++      return response.ok && (await response.json()).ok === true;
++    } catch {
++      return false; // Never log the request URL (contains the token).
++    }
++  }
++
++  // Display only: stops the button spinner and marks the choice. GitHub still
++  // decides whether the tap is current; it replies in the chat if it is not.
++  async function buttonReceipt(env, query, accepted) {
++    if (typeof query?.id !== 'string') return;
++    const answered = await telegram(env, 'answerCallbackQuery', {
++      callback_query_id: query.id,
++      text: accepted ? 'Got it. Working on it…' : 'Only the reviewers can use these buttons.',
++    });
++    const message = query.message;
++    if (accepted && message?.reply_markup && safeId(message.message_id)) {
++      const marked = markedMarkup(message.reply_markup, query.data);
++      if (marked.inline_keyboard.length) {
++        await telegram(env, 'editMessageReplyMarkup', {
++          chat_id: message.chat.id, message_id: message.message_id, reply_markup: marked,
++        });
++      }
++    }
++    if (!answered) console.warn('Button tap could not be acknowledged in Telegram. The tap remains queued.');
++  }
++
+   async function receipt(env, update) {
++    if (update.callback_query) return buttonReceipt(env, update.callback_query, true);
+     const message = update.message, text = message.text.trim();
+     const token = env.TELEGRAM_BOT_TOKEN;
+     const botId = typeof token === 'string' && token.match(/^([0-9]+):[A-Za-z0-9_-]+$/)?.[1];
+@@ -166,6 +227,8 @@ export function createWorker(fetcher = globalThis.fetch, clock = Date.now) {
+           const rejected = rejectionReason(update, env);
+           if (rejected) {
+             console.warn(`Surf webhook diagnostic v1: ignored — ${rejected}.`);
++            if (update?.callback_query && rejected.startsWith('button tapped by'))
++              ctx.waitUntil(buttonReceipt(env, update.callback_query, false));
+             return json({ ok: true });
+           }
+           const saved = await env.DB.prepare('INSERT OR IGNORE INTO inbox (update_id, payload) VALUES (?, ?)')
+diff --git a/cloudflare/worker.test.mjs b/cloudflare/worker.test.mjs
+index 8e31754..1b68fe1 100644
+--- a/cloudflare/worker.test.mjs
++++ b/cloudflare/worker.test.mjs
+@@ -2,7 +2,7 @@ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import { DatabaseSync } from 'node:sqlite';
+ import { readFileSync } from 'node:fs';
+-import { createWorker } from './worker.mjs';
++import { createWorker, markedMarkup } from './worker.mjs';
+ 
+ function fixture() {
+   const sqlite = new DatabaseSync(':memory:');
+@@ -528,3 +528,68 @@ test('absent Worker bot token preserves previous queue and dispatch behavior', a
+   assert.equal(f.calls.length, 1);
+   assert.match(f.calls[0][0], /api.github.com/);
+ });
++
++const tap = (id = 20, changes = {}, from = { id: 42 }, chat = { id: 42, type: 'private' }) => ({
++  update_id: id, callback_query: {
++    id: 'cb' + id, from, data: 'pub:2026-10-30:1',
++    message: { message_id: 101, chat, reply_markup: { inline_keyboard: [
++      [{ text: '⚪ Change the report', callback_data: 'chg:2026-10-30:1' }],
++      [{ text: '⚪ Send report to HSC channel', callback_data: 'pub:2026-10-30:1' }],
++    ] } },
++    ...changes,
++  },
++});
++const telegramCalls = (f) => f.calls.filter(([url]) => url.includes('api.telegram.org'))
++  .map(([url, options]) => [url.split('/').pop(), JSON.parse(options.body)]);
++
++test('reviewer button tap is saved, wakes GitHub, and is answered and marked at once', async () => {
++  const f = fixture();
++  f.env.TELEGRAM_BOT_TOKEN = '123:BOT_SECRET';
++  f.responses.push(new Response(null, { status: 204 }));
++  assert.equal((await f.run('/telegram', tap())).status, 200);
++  const inbox = await (await f.run('/inbox')).json();
++  assert.deepEqual(inbox.updates, [tap()]);
++  assert.equal(f.calls.filter(([url]) => url.includes('api.github.com')).length, 1);
++  const calls = telegramCalls(f);
++  assert.deepEqual(calls.map(([method]) => method), ['answerCallbackQuery', 'editMessageReplyMarkup']);
++  assert.equal(calls[0][1].callback_query_id, 'cb20');
++  assert.deepEqual(calls[1][1].reply_markup.inline_keyboard.map((row) => row[0].text),
++    ['⚪ Change the report', '🔘 Send report to HSC channel']);
++  assert.equal(calls[1][1].message_id, 101);
++});
++
++test('non-reviewer taps are answered but never saved or dispatched', async () => {
++  const f = fixture();
++  f.env.TELEGRAM_BOT_TOKEN = '123:BOT_SECRET';
++  f.env.LEO_TELEGRAM_CHAT_ID = '-500';
++  const group = { id: -500, type: 'supergroup' };
++  assert.equal((await f.run('/telegram', tap(21, {}, { id: 99 }, group))).status, 200);
++  const calls = telegramCalls(f);
++  assert.deepEqual(calls.map(([method]) => method), ['answerCallbackQuery']);
++  assert.match(calls[0][1].text, /Only the reviewers/);
++  for (const update of [tap(22, {}, { id: 42, is_bot: true }, group), tap(23, {}, { id: 42 }, { id: -9, type: 'group' }),
++    tap(24, { data: undefined }, { id: 42 }, group), tap(25, { data: 'x'.repeat(65) }, { id: 42 }, group)]) {
++    assert.equal((await f.run('/telegram', update)).status, 200);
++  }
++  assert.equal(f.calls.filter(([url]) => url.includes('api.github.com')).length, 0);
++  assert.equal(telegramCalls(f).length, 1);
++  assert.deepEqual((await (await f.run('/inbox')).json()).updates, []);
++});
++
++test('group reviewers can tap, and a failed acknowledgement keeps the tap queued', async () => {
++  const f = fixture();
++  f.env.TELEGRAM_BOT_TOKEN = '123:BOT_SECRET';
++  f.env.LEO_TELEGRAM_CHAT_ID = '-500';
++  f.env.OWNER_TELEGRAM_USER_ID = '7';
++  f.responses.push(new Error('offline'), new Error('offline'), new Response(null, { status: 204 }));
++  assert.equal((await f.run('/telegram', tap(26, {}, { id: 7 }, { id: -500, type: 'group' }))).status, 200);
++  assert.equal((await (await f.run('/inbox')).json()).updates.length, 1);
++});
++
++test('button marking keeps labels and data, and tolerates odd markup', () => {
++  const once = markedMarkup({ inline_keyboard: [[{ text: '🔘 A', callback_data: 'a' }], [{ text: 'B', callback_data: 'b' }]] }, 'b');
++  assert.deepEqual(once.inline_keyboard.map((row) => row[0].text), ['⚪ A', '🔘 B']);
++  assert.equal(once.inline_keyboard[1][0].callback_data, 'b');
++  assert.deepEqual(markedMarkup(undefined, 'a'), { inline_keyboard: [] });
++  assert.deepEqual(markedMarkup({ inline_keyboard: [null] }, 'a'), { inline_keyboard: [[]] });
++});
+diff --git a/review_bot.py b/review_bot.py
+index 44fe283..2f9d0af 100644
+--- a/review_bot.py
++++ b/review_bot.py
+@@ -467,8 +467,50 @@ UPDATE_OUTCOMES = {
+     'status_requested': 'Saved-status reply queued for the review chat.',
+     'why_requested': 'Saved reasoning requested in the review chat.',
+     'dryrun_requested': 'Review-chat next-day preview queued; it cannot approve or publish a report.',
++    'change_requested': 'Change option chosen. Waiting for a reviewer to send the change as a chat message.',
++    'publish_confirm_requested': 'Send option chosen. Publish confirmation queued for the review chat.',
++    'publish_cancelled': 'Publication not confirmed; the report is still waiting for review.',
++    'ignored_stale_button': 'Ignored button: it is not on the latest message for an active report.',
+ }
+ 
++# Single-choice (radio-style) buttons. Telegram has no radio buttons, so the
++# chosen option is marked by editing the button labels.
++RADIO_OFF, RADIO_ON = '⚪ ', '🔘 '
++BUTTON_DATA = re.compile(r'(chg|rem|pub|pubyes|pubno|retry|cancel):(\d{4}-\d{2}-\d{2}):([0-9]+)(?::([0-9]+))?')
++
++
++def button_row(label, data):
++    return [{'text': RADIO_OFF + label, 'callback_data': data}]
++
++
++def approval_markup(report):
++    tag = f"{report['date']}:{report['revision']}"
++    return {'inline_keyboard': [button_row('Change the report', 'chg:' + tag),
++                                button_row('Remember the change for future reports', 'rem:' + tag),
++                                button_row('Send report to HSC channel', 'pub:' + tag)]}
++
++
++def failure_markup(report, retry=True):
++    tag = f"{report['date']}:{report['revision']}"
++    rows = [button_row('Try again', 'retry:' + tag)] if retry else []
++    return {'inline_keyboard': rows + [button_row('Cancel my change', 'cancel:' + tag)]}
++
++
++def confirm_markup(report, prompt_id):
++    tag = f"{report['date']}:{report['revision']}:{prompt_id}"
++    return {'inline_keyboard': [button_row('Yes, publish to HSC channel', 'pubyes:' + tag),
++                                button_row('No, not yet', 'pubno:' + tag)]}
++
++
++def marked_markup(markup, chosen):
++    """Return the same buttons with only the tapped one shown as selected."""
++    rows = []
++    for row in (markup or {}).get('inline_keyboard', []) if isinstance(markup, dict) else []:
++        rows.append([dict(button, text=(RADIO_ON if button.get('callback_data') == chosen else RADIO_OFF)
++                          + re.sub('^(?:' + RADIO_OFF + '|' + RADIO_ON + ')', '', str(button.get('text', ''))))
++                     for button in row if isinstance(button, dict)])
++    return {'inline_keyboard': rows}
++
+ 
+ def capture_label(forecast):
+     forecast = forecast or {}
+@@ -1027,6 +1069,7 @@ class Review:
+         self.reviewers = frozenset([user] + ([owner] if owner is not None else []))
+         self.forecast = forecast
+         self.bot_username = bot_username.casefold() if bot_username else None
++        self.button_ui = True  # Answer button taps here; the Worker does this in webhook mode.
+         binding = [user, chat, channel]
+         if self.s.get('binding') not in (None, binding):
+             if move_chat:
+@@ -1084,9 +1127,11 @@ class Review:
+         if any(entry.get('intent') for entry in entries):
+             raise RuntimeError('Uncertain send requires manual reconciliation')
+ 
+-    def queue_notice(self, key, text):
+-        self.s.setdefault('outbox', {}).setdefault(key, {
++    def queue_notice(self, key, text, markup=None):
++        item = self.s.setdefault('outbox', {}).setdefault(key, {
+             'kind': 'notice', 'status': 'pending', 'parts': split_text(text), 'notice_ids': []})
++        if markup:
++            item.setdefault('markup', markup)
+ 
+     def status_text(self, today):
+         lines = ['Saved surf review status (Bali date ' + today + ').',
+@@ -1103,8 +1148,8 @@ class Review:
+         if any(r.get('intent') for r in list(self.s['reports'].values())
+                + list(self.s.get('outbox', {}).values())):
+             lines.append('Delivery is uncertain; operator reconciliation is required before any further sends.')
+-        lines.append('Approve only by Reply to the latest FINAL review prompt with exactly correct. '
+-                     'Feedback must end in change. Include remember to save it for future reports. '
++        lines.append('Approve with the buttons on the latest FINAL review prompt, or Reply to it with exactly correct. '
++                     'Typed feedback must end in change. Include remember to save it for future reports. '
+                      f'{len(active_memory(self.s))} remembered instruction(s). '
+                      '/memory lists them. /dryrun sends a preview to this review chat.')
+         return '\n'.join(lines)
+@@ -1134,7 +1179,8 @@ class Review:
+                     item['parts'] = split_text('Review preview failed. ' + failure_detail(error))
+                 self.store.save()
+             for index in range(len(item.get('notice_ids', [])), len(item['parts'])):
+-                self.send(item, 'notice', item['parts'][index])
++                self.send(item, 'notice', item['parts'][index],
++                          item.get('markup') if index == len(item['parts']) - 1 else None)
+             item['status'] = 'sent'
+             self.store.save()
+ 
+@@ -1148,7 +1194,7 @@ class Review:
+                 self.store.save()
+             self.drain_outbox()
+ 
+-    def send(self, report, kind, text):
++    def send(self, report, kind, text, markup=None):
+         if kind not in ('draft', 'prompt', 'publish', 'notice', 'failure', 'question'):
+             raise SafeError('Only report, approval-prompt and command/notice delivery is enabled.')
+         # A crash, timeout or failed persistence after this checkpoint leaves an
+@@ -1173,6 +1219,8 @@ class Review:
+                                      'length': len(label.encode('utf-16-le')) // 2})
+         if entities:
+             payload['entities'] = entities
++        if markup:
++            payload['reply_markup'] = markup
+         result = self.tg.call('sendMessage', **payload)
+         message_id = result['message_id']
+         report.setdefault(kind + '_ids', []).append(message_id)
+@@ -1194,16 +1242,17 @@ class Review:
+                       f"({index + 1}/{len(report['parts'])})\n\n{report['parts'][index]}")
+         if not report.get('prompt_ids'):
+             prompt = ('@Leonardosinaga\n\n'
+-                      '1. Change the report: reply THIS message, write "change" at the end\n'
+-                      '2. Remember the change for future reports: reply THIS message, write "remember change" at the end\n'
+-                      '3. Send report to HSC channel: reply THIS message, write "correct"')
++                      'Tap one option below. You can still reply to THIS message instead:\n'
++                      '1. Change the report: write "change" at the end\n'
++                      '2. Remember the change for future reports: write "remember change" at the end\n'
++                      '3. Send report to HSC channel: write "correct"')
+             if report.get('manual_request_id') and report.get('publication_history'):
+                 prompt += ('\n\nManual test: this forecast date was already published. '
+                            'A new correct reply will post this report to the channel again.')
+             notes = (report.get('forecast') or {}).get('data_notes')
+             if notes:
+                 prompt += '\n\n' + notes
+-            self.send(report, 'prompt', prompt)
++            self.send(report, 'prompt', prompt, approval_markup(report))
+         if report['status'] != 'review':
+             report['status'] = 'review'
+             self.store.save()
+@@ -1213,7 +1262,99 @@ class Review:
+         report.update(status='draft', prompt_ids=[])
+         self.store.save()
+ 
++    def button_feedback(self, query, text, markup=None):
++        """Poll mode only: the Cloudflare Worker answers taps instantly in webhook mode."""
++        if not self.button_ui:
++            return
++        try:
++            self.tg.call('answerCallbackQuery', callback_query_id=query.get('id'), text=text)
++            message = query.get('message') or {}
++            if markup and markup['inline_keyboard']:
++                self.tg.call('editMessageReplyMarkup', chat_id=message['chat']['id'],
++                             message_id=message['message_id'], reply_markup=markup)
++        except Exception:
++            pass  # Display only; the saved decision never depends on it.
++
++    def process_button(self, update, today):
++        query = update['callback_query']
++        sender, message = query.get('from') or {}, query.get('message') or {}
++        chat = message.get('chat') or {}
++        if (sender.get('id') not in self.reviewers or sender.get('is_bot') or chat.get('id') != self.chat
++                or not (chat.get('type') == 'private' if self.chat > 0
++                        else chat.get('type') in ('group', 'supergroup'))):
++            self.button_feedback(query, 'Only the reviewers can use these buttons.')
++            return 'ignored_unauthorized'
++        data, message_id, key = query.get('data'), message.get('message_id'), f"button:{update['update_id']}"
++        match = BUTTON_DATA.fullmatch(data) if isinstance(data, str) else None
++        report = self.s['reports'].get(match[2]) if match else None
++        action = match[1] if match else None
++        if action in ('chg', 'rem', 'pub'):
++            current = report and message_id in report.get('prompt_ids', [])
++        elif action in ('retry', 'cancel'):
++            current = report and message_id in report.get('failure_ids', [])
++        else:
++            current = report and int(match[4] or 0) in report.get('prompt_ids', [])
++        if (not current or report.get('review_chat_id', self.chat) != self.chat
++                or report['revision'] != int(match[3])):
++            self.button_feedback(query, 'This button is from an older message.')
++            self.queue_notice(key, 'That button is from an older message. Use the buttons on the latest '
++                                   'approval message.')
++            return 'ignored_stale_button'
++        if report['date'] <= today:
++            self.button_feedback(query, 'This report has expired.')
++            self.queue_notice(key, f"The {forecast_date_label(report['date'])} report has expired, "
++                                   'so that button no longer works.')
++            return 'ignored_expired'
++        self.button_feedback(query, 'Got it.', marked_markup(message.get('reply_markup'), data))
++
++        def typed(text, reply_id):
++            # Reuse every check of the typed reply it stands for.
++            return self.process({'update_id': update['update_id'], 'button': True, 'message': {
++                'message_id': message_id, 'from': sender, 'chat': chat, 'text': text,
++                'reply_to_message': {'message_id': reply_id}}}, today)
++
++        if action in ('retry', 'cancel'):
++            return typed('retry' if action == 'retry' else 'cancel change', message_id)
++        if action in ('chg', 'rem'):
++            if report['status'] not in ('review', 'revision_pending'):
++                return 'ignored_not_reviewing'
++            report.pop('publish_request', None)
++            report['awaiting_change'] = {'mode': 'remember' if action == 'rem' else 'change',
++                                         'revision': report['revision'], 'user_id': sender['id'],
++                                         'update_id': update['update_id']}
++            self.queue_notice(key, 'Send your change as a message in this chat. You don’t need to reply to '
++                                   'anything or write "change" at the end.'
++                                   + (' It will also be remembered for future reports.' if action == 'rem' else ''))
++            return 'change_requested'
++        if action == 'pub':
++            report.pop('awaiting_change', None)
++            if report['status'] != 'review' or report.get('needs_replacement_feedback'):
++                self.queue_notice(key, 'This report can’t be sent yet because a change is still waiting. '
++                                       'Finish or cancel the change first.')
++                return 'ignored_not_reviewing'
++            self.queue_notice(key, f"Publish the {forecast_date_label(report['date'])} report to the HSC channel?",
++                              confirm_markup(report, message_id))
++            return 'publish_confirm_requested'
++        if action == 'pubno':
++            self.queue_notice(key, 'Not published. Choose an option on the approval message when you’re ready.')
++            return 'publish_cancelled'
++        return typed('correct', int(match[4]))
++
++    def waiting_report(self, today):
++        for report in self.s['reports'].values():
++            waiting = report.get('awaiting_change')
++            if not waiting:
++                continue
++            if (waiting.get('revision') == report['revision'] and report['date'] > today
++                    and report['status'] in ('review', 'revision_pending')
++                    and report.get('review_chat_id', self.chat) == self.chat):
++                return report
++            report.pop('awaiting_change')
++        return None
++
+     def process(self, update, today):
++        if 'callback_query' in update:
++            return self.process_button(update, today)
+         message = update.get('message', {})
+         chat_type = message.get('chat', {}).get('type')
+         authorized = (message.get('from', {}).get('id') in self.reviewers
+@@ -1273,6 +1414,19 @@ class Review:
+         retry_word = text.casefold() == 'retry'
+         recovery_command = retry_word or text.casefold() == 'cancel change'
+         reply_id = message.get('reply_to_message', {}).get('message_id')
++        waiting = None if update.get('button') else self.waiting_report(today)
++        if (waiting and text.strip() and not text.startswith('/')
++                and text.strip().casefold() not in ('correct', 'retry', 'cancel change', 'change')
++                and not any(reply_id in r.get('question_ids', []) for r in self.s['reports'].values())):
++            # The reviewer chose Change/Remember by button: their next chat message is the change.
++            remember = waiting.pop('awaiting_change')['mode'] == 'remember'
++            if text.startswith('note:') and not re.search(r'\bchange\s*\Z', text):
++                text += ' change'
++            self.save_feedback(waiting, update, text, remember=remember)
++            if remember:
++                return 'memory_revision_pending'
++            return ('note_pending' if all(item['text'].startswith('note:')
++                                         for item in waiting['pending_feedback']) else 'revision_pending')
+         for report in self.s['reports'].values():
+             if report.get('review_chat_id', self.chat) != self.chat:
+                 continue
+@@ -1331,6 +1485,7 @@ class Review:
+                 if len(report.get('draft_ids', [])) != len(report['parts']):
+                     self.queue_draft_completion(report)
+                     return 'ignored_draft_pending'
++                report.pop('awaiting_change', None)
+                 report.update(status='approved', approval={
+                     'user_id': message['from']['id'], 'chat_id': self.chat, 'update_id': update['update_id'],
+                     'revision': report['revision'], 'sha256': digest(report['parts'])})
+@@ -1346,12 +1501,13 @@ class Review:
+             return 'ignored_text'
+         return 'ignored_unthreaded' if reply_id is None else 'ignored_stale_prompt'
+ 
+-    def save_feedback(self, report, update, text):
++    def save_feedback(self, report, update, text, remember=False):
+         """Keep every accepted correction; apply the newest pending text per person."""
+         self.assert_no_uncertain()
+         report.pop('recovery_hold', None)
+         report.pop('needs_replacement_feedback', None)
+         report.pop('failure_ids', None)
++        report.pop('awaiting_change', None)
+         if not text.startswith('note:'):
+             self.queue_notice('editing:' + str(update['update_id']), 'I received your feedback. I’m asking the AI to update the report.')
+         user_id = update['message']['from']['id']
+@@ -1361,8 +1517,8 @@ class Review:
+             pending.append({'user_id': self.user, 'text': report['feedback']})
+         event = {'user_id': user_id, 'chat_id': self.chat, 'update_id': update['update_id'],
+                  'revision': report['revision'], 'text': text,
+-                 'reply_to_message_id': update['message']['reply_to_message']['message_id']}
+-        if re.search(r'\bremember\b', text, re.IGNORECASE):
++                 'reply_to_message_id': update['message'].get('reply_to_message', {}).get('message_id')}
++        if remember or re.search(r'\bremember\b', text, re.IGNORECASE):
+             event['memory_id'] = self.remember_feedback(report, event)
+         log = report.setdefault('feedback_log', [])
+         if event not in log:
+@@ -1459,7 +1615,8 @@ class Review:
+             if report['status'] == 'revision_pending':
+                 if report.get('recovery_hold'):
+                     if report.get('failure_text') and not report.get('failure_ids'):
+-                        self.send(report, 'failure', report['failure_text'])
++                        self.send(report, 'failure', report['failure_text'],
++                                  failure_markup(report, report.get('failure_retry', True)))
+                     continue
+                 failure_count = len(report.get('edit_failures', []))
+                 parts = None
+@@ -1495,13 +1652,14 @@ class Review:
+                         heading = 'I cannot tell which section your pasted edit belongs to. Please name the section in your next change.'
+                     exhausted = any(e.get('ai_calls', 0) >= EDIT_CALL_LIMIT or e.get('edit_attempts', 0) >= EDIT_ATTEMPT_LIMIT for e in pending) or 'limit reached for this feedback' in reason
+                     action = ('There are no tries left for this request.' if exhausted else
+-                              'Reply to this message with "retry" to try again.')
+-                    report.update(revision_failed=True, recovery_hold=True)
++                              'Tap "Try again", or reply to this message with "retry".')
++                    report.update(revision_failed=True, recovery_hold=True, failure_retry=not exhausted)
+                     report['failure_text'] = (heading + ' The report is unchanged.\n\n' + action
+-                        + ' To start again, reply here with "cancel change", then reply to the report or approval message '
++                        + ' To start again, tap "Cancel my change" or reply here with "cancel change". Then tap '
++                          '"Change the report" on the approval message, or reply to the report or approval message '
+                           'with your instructions or edited text, ending in "change".')
+                     self.store.save()
+-                    self.send(report, 'failure', report['failure_text'])
++                    self.send(report, 'failure', report['failure_text'], failure_markup(report, not exhausted))
+                     raise
+                 record_edit(report, report['parts'], parts, feedback)
+                 report.update(parts=parts, revision=report['revision'] + 1,
+@@ -1556,7 +1714,7 @@ class Review:
+     def poll(self, today, timeout=0):
+         # Persist inbox before confirming it via a subsequent getUpdates offset.
+         updates = self.tg.call('getUpdates', offset=self.s['offset'], timeout=timeout,
+-                               allowed_updates=['message'], limit=100)
++                               allowed_updates=['message', 'callback_query'], limit=100)
+         return self.consume_updates(updates, today)
+ 
+     def consume_updates(self, updates, today, ack=None):
+@@ -1773,12 +1931,16 @@ def main():
+         show_status(store, now)
+         return
+     transport = os.environ.get('SURF_REVIEW_TRANSPORT', 'poll').strip().lower()
+-    webhook = bot.tg.call('getWebhookInfo').get('url')
++    webhook_info = bot.tg.call('getWebhookInfo') or {}
++    webhook = webhook_info.get('url')
+     inbox = None
+     if transport == 'webhook':
+         inbox = WebhookInbox(setting('SURF_WEBHOOK_URL'), setting('SURF_WEBHOOK_TOKEN'))
+         if webhook != inbox.url + '/telegram':
+             raise SafeError('Telegram webhook does not match SURF_WEBHOOK_URL/telegram. Complete webhook setup first.')
++        bot.button_ui = False
++        if 'callback_query' not in (webhook_info.get('allowed_updates') or ['message']):
++            print('Approval buttons are not reaching the bot yet: rerun webhook setup with --action enable.')
+     elif transport != 'poll':
+         raise SafeError('SURF_REVIEW_TRANSPORT must be poll or webhook.')
+     elif webhook:
+diff --git a/tests/test_approval_buttons.py b/tests/test_approval_buttons.py
+new file mode 100644
+index 0000000..18596d0
+--- /dev/null
++++ b/tests/test_approval_buttons.py
+@@ -0,0 +1,315 @@
++"""Single-choice (radio-style) buttons on the approval and failure messages."""
++import json
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import Mock, patch
++
++from review_bot import Review, SafeError, Store, approval_markup, marked_markup, RADIO_ON, RADIO_OFF
++
++TODAY, TARGET = '2026-10-29', '2026-10-30'
++
++
++class ButtonTests(unittest.TestCase):
++    def setUp(self, chat=42, owner=None):
++        self.tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(self.tmp.cleanup)
++        path = Path(self.tmp.name) / 'state.json'
++        path.write_text(json.dumps(dict(version=1, reports={}, offset=0, started=True)))
++        self.store = Store(path)
++        self.tg = Mock()
++        self.counter = 100
++
++        def call(method, **kwargs):
++            if method == 'sendMessage':
++                self.counter += 1
++                return {'message_id': self.counter}
++            return True
++        self.tg.call.side_effect = call
++        self.llm = Mock(return_value=[TARGET + ' revised report'])
++        self.chat = chat
++        self.bot = Review(self.store, self.tg, 42, chat, -100, self.llm, owner=owner)
++        self.report = dict(date=TARGET, forecast={}, parts=[TARGET + ' surf report', 'part two'],
++                           revision=1, status='draft', draft_ids=[], prompt_ids=[])
++        self.bot.s['reports'][TARGET] = self.report
++        patch('review_bot.time.sleep').start()
++        self.addCleanup(patch.stopall)
++        self.update_id = 10
++
++    def chat_info(self):
++        return {'id': self.chat, 'type': 'private' if self.chat > 0 else 'group'}
++
++    def next_id(self):
++        self.update_id += 1
++        return self.update_id
++
++    def tap(self, data, message_id=None, user=42, markup=None):
++        message_id = self.report['prompt_ids'][-1] if message_id is None else message_id
++        return {'update_id': self.next_id(), 'callback_query': {
++            'id': 'q' + str(self.update_id), 'from': {'id': user}, 'data': data,
++            'message': {'message_id': message_id, 'chat': self.chat_info(),
++                        'reply_markup': markup or approval_markup(self.report)}}}
++
++    def say(self, text, user=42, reply_to=None):
++        message = {'message_id': 900 + self.update_id, 'text': text, 'chat': self.chat_info(),
++                   'from': {'id': user}}
++        if reply_to is not None:
++            message['reply_to_message'] = {'message_id': reply_to}
++        return {'update_id': self.next_id(), 'message': message}
++
++    def sends(self):
++        return [c.kwargs for c in self.tg.call.call_args_list if c.args[0] == 'sendMessage']
++
++    def published(self):
++        return [s for s in self.sends() if s['chat_id'] == -100]
++
++    def tag(self):
++        return f"{TARGET}:{self.report['revision']}"
++
++    def draft(self):
++        self.bot.advance(TODAY)
++        self.assertEqual(self.report['status'], 'review')
++
++
++class ApprovalButtonTests(ButtonTests):
++    def test_prompt_shows_three_single_choice_buttons_and_typed_instructions(self):
++        self.draft()
++        prompt = self.sends()[-1]
++        labels = [row[0]['text'] for row in prompt['reply_markup']['inline_keyboard']]
++        self.assertEqual(labels, [RADIO_OFF + 'Change the report',
++                                  RADIO_OFF + 'Remember the change for future reports',
++                                  RADIO_OFF + 'Send report to HSC channel'])
++        self.assertEqual([row[0]['callback_data'] for row in prompt['reply_markup']['inline_keyboard']],
++                         ['chg:' + self.tag(), 'rem:' + self.tag(), 'pub:' + self.tag()])
++        self.assertIn('Tap one option below', prompt['text'])
++        self.assertIn('3. Send report to HSC channel: write "correct"', prompt['text'])
++        self.assertTrue(all(len(b['callback_data'].encode()) <= 64
++                            for row in prompt['reply_markup']['inline_keyboard'] for b in row))
++
++    def test_send_button_asks_for_confirmation_then_yes_publishes(self):
++        self.draft()
++        prompt_id = self.report['prompt_ids'][-1]
++        self.assertEqual(self.bot.process(self.tap('pub:' + self.tag()), TODAY), 'publish_confirm_requested')
++        self.assertEqual(self.report['status'], 'review')
++        self.bot.advance(TODAY)
++        confirm = self.sends()[-1]
++        self.assertIn('Publish the 30 October 2026 report to the HSC channel?', confirm['text'])
++        buttons = [row[0]['callback_data'] for row in confirm['reply_markup']['inline_keyboard']]
++        self.assertEqual(buttons, [f'pubyes:{self.tag()}:{prompt_id}', f'pubno:{self.tag()}:{prompt_id}'])
++        self.assertFalse(self.published())
++        outcome = self.bot.process(self.tap(buttons[0], message_id=self.counter,
++                                            markup=confirm['reply_markup']), TODAY)
++        self.assertEqual(outcome, 'approved')
++        self.assertEqual(self.report['approval']['user_id'], 42)
++        self.bot.advance(TODAY)
++        self.assertEqual(len(self.published()), 2)
++        self.assertEqual(self.report['status'], 'published')
++
++    def test_no_keeps_the_report_waiting(self):
++        self.draft()
++        prompt_id = self.report['prompt_ids'][-1]
++        self.bot.process(self.tap('pub:' + self.tag()), TODAY)
++        self.assertEqual(self.bot.process(self.tap(f'pubno:{self.tag()}:{prompt_id}', message_id=555), TODAY),
++                         'publish_cancelled')
++        self.bot.advance(TODAY)
++        self.assertEqual(self.report['status'], 'review')
++        self.assertFalse(self.published())
++        self.assertIn('Not published', self.sends()[-1]['text'])
++
++    def test_change_button_takes_the_next_plain_chat_message(self):
++        self.draft()
++        self.assertEqual(self.bot.process(self.tap('chg:' + self.tag()), TODAY), 'change_requested')
++        self.bot.drain_outbox()
++        self.assertIn('Send your change as a message in this chat', self.sends()[-1]['text'])
++        self.assertNotIn('remembered', self.sends()[-1]['text'])
++        self.assertEqual(self.bot.process(self.say('make the wind line shorter'), TODAY), 'revision_pending')
++        self.assertNotIn('awaiting_change', self.report)
++        self.assertEqual(self.report['feedback'], 'make the wind line shorter')
++        self.assertIsNone(self.report['feedback_log'][-1]['reply_to_message_id'])
++        self.bot.advance(TODAY)
++        self.assertEqual(self.llm.call_args.args[1], 'make the wind line shorter')
++        self.assertEqual(self.report['revision'], 2)
++        self.assertEqual(self.report['status'], 'review')
++        # Only one message is taken as the change.
++        self.assertEqual(self.bot.process(self.say('thanks'), TODAY), 'ignored_unthreaded')
++
++    def test_remember_button_saves_the_next_message_for_future_reports(self):
++        self.draft()
++        self.assertEqual(self.bot.process(self.tap('rem:' + self.tag()), TODAY), 'change_requested')
++        self.bot.drain_outbox()
++        self.assertIn('remembered for future reports', self.sends()[-1]['text'])
++        self.assertEqual(self.bot.process(self.say('always list beginner times first'), TODAY),
++                         'memory_revision_pending')
++        entries = self.bot.s['memory']['entries']
++        self.assertEqual([e['text'] for e in entries], ['always list beginner times first'])
++        self.assertTrue(entries[0]['active'])
++
++    def test_commands_typed_replies_and_rule_answers_are_not_taken_as_the_change(self):
++        self.draft()
++        self.bot.process(self.tap('chg:' + self.tag()), TODAY)
++        self.assertEqual(self.bot.process(self.say('/status'), TODAY), 'status_requested')
++        self.assertEqual(self.bot.process(self.say('change'), TODAY), 'ignored_unthreaded')
++        self.assertIn('awaiting_change', self.report)
++        # Typing correct on the approval prompt still approves and ends the wait.
++        self.assertEqual(self.bot.process(self.say('correct', reply_to=self.report['prompt_ids'][-1]), TODAY),
++                         'approved')
++        self.assertNotIn('awaiting_change', self.report)
++
++    def test_typed_feedback_still_works_and_ends_the_wait(self):
++        self.draft()
++        self.bot.process(self.tap('chg:' + self.tag()), TODAY)
++        self.assertEqual(self.bot.process(self.say('fix wind change', reply_to=self.report['prompt_ids'][-1]),
++                                          TODAY), 'revision_pending')
++        self.assertEqual(self.report['feedback'], 'fix wind change')
++        self.assertNotIn('awaiting_change', self.report)
++
++    def test_note_through_the_change_button_needs_no_change_word(self):
++        self.draft()
++        self.bot.process(self.tap('chg:' + self.tag()), TODAY)
++        self.assertEqual(self.bot.process(self.say('note: reef is shallow at the left'), TODAY), 'note_pending')
++        self.bot.advance(TODAY)
++        self.llm.assert_not_called()
++        self.assertIn('Reviewer note (not Surfline data): reef is shallow at the left', self.report['parts'][-1])
++
++    def test_publish_tap_is_refused_while_a_change_is_pending(self):
++        self.draft()
++        self.bot.process(self.say('fix wind change', reply_to=self.report['prompt_ids'][-1]), TODAY)
++        self.assertEqual(self.bot.process(self.tap('pub:' + self.tag()), TODAY), 'ignored_not_reviewing')
++        self.assertIn("can’t be sent yet", self.bot.s['outbox'][f'button:{self.update_id}']['parts'][0])
++        self.assertNotIn('approval', self.report)
++
++    def test_old_buttons_are_ignored_with_a_notice(self):
++        self.draft()
++        old_prompt, old_tag = self.report['prompt_ids'][-1], self.tag()
++        self.bot.process(self.say('fix wind change', reply_to=old_prompt), TODAY)
++        self.bot.advance(TODAY)
++        self.assertEqual(self.report['revision'], 2)
++        for data in ('pub:' + old_tag, 'chg:' + old_tag, f'pubyes:{old_tag}:{old_prompt}'):
++            self.assertEqual(self.bot.process(self.tap(data, message_id=old_prompt), TODAY),
++                             'ignored_stale_button')
++        # The new revision's button on the old message is also refused.
++        self.assertEqual(self.bot.process(self.tap('pub:' + self.tag(), message_id=old_prompt), TODAY),
++                         'ignored_stale_button')
++        self.assertEqual(self.bot.process(self.tap('nonsense'), TODAY), 'ignored_stale_button')
++        self.assertNotIn('approval', self.report)
++        self.assertIn('older message', self.bot.s['outbox'][f'button:{self.update_id}']['parts'][0])
++
++    def test_expired_report_buttons_do_nothing(self):
++        self.draft()
++        self.assertEqual(self.bot.process(self.tap('pub:' + self.tag()), TARGET), 'ignored_expired')
++        self.assertNotIn('approval', self.report)
++
++    def test_only_reviewers_in_the_review_chat_can_tap(self):
++        self.draft()
++        self.assertEqual(self.bot.process(self.tap('chg:' + self.tag(), user=999), TODAY), 'ignored_unauthorized')
++        update = self.tap('chg:' + self.tag())
++        update['callback_query']['message']['chat'] = {'id': 77, 'type': 'private'}
++        self.assertEqual(self.bot.process(update, TODAY), 'ignored_unauthorized')
++        update = self.tap('chg:' + self.tag())
++        update['callback_query']['from']['is_bot'] = True
++        self.assertEqual(self.bot.process(update, TODAY), 'ignored_unauthorized')
++        self.assertNotIn('awaiting_change', self.report)
++
++    def test_poll_mode_answers_the_tap_and_marks_the_chosen_option(self):
++        self.draft()
++        self.bot.process(self.tap('rem:' + self.tag()), TODAY)
++        calls = {c.args[0]: c.kwargs for c in self.tg.call.call_args_list}
++        self.assertEqual(calls['answerCallbackQuery']['text'], 'Got it.')
++        labels = [row[0]['text'] for row in calls['editMessageReplyMarkup']['reply_markup']['inline_keyboard']]
++        self.assertEqual(labels, [RADIO_OFF + 'Change the report',
++                                  RADIO_ON + 'Remember the change for future reports',
++                                  RADIO_OFF + 'Send report to HSC channel'])
++
++    def test_webhook_mode_leaves_answering_to_the_worker(self):
++        self.draft()
++        self.bot.button_ui = False
++        self.tg.call.reset_mock()
++        self.bot.process(self.tap('chg:' + self.tag()), TODAY)
++        self.assertFalse([c for c in self.tg.call.call_args_list
++                          if c.args[0] in ('answerCallbackQuery', 'editMessageReplyMarkup')])
++
++    def test_display_failures_never_block_the_choice(self):
++        self.draft()
++        self.tg.call.side_effect = SafeError('Telegram answerCallbackQuery failed')
++        self.assertEqual(self.bot.process(self.tap('chg:' + self.tag()), TODAY), 'change_requested')
++
++    def test_marked_markup_switches_the_selection(self):
++        markup = marked_markup(approval_markup(self.report), 'chg:' + self.tag())
++        markup = marked_markup(markup, 'pub:' + self.tag())
++        self.assertEqual([row[0]['text'][:2] for row in markup['inline_keyboard']],
++                         [RADIO_OFF, RADIO_OFF, RADIO_ON])
++        self.assertEqual(marked_markup(None, 'x'), {'inline_keyboard': []})
++
++
++class FailureButtonTests(ButtonTests):
++    def fail(self):
++        self.draft()
++        self.bot.process(self.say('fix location change', reply_to=self.report['prompt_ids'][-1]), TODAY)
++        self.llm.side_effect = SafeError('revision failed')
++        with self.assertRaises(SafeError):
++            self.bot.advance(TODAY)
++        self.llm.side_effect = None
++        return self.sends()[-1]
++
++    def test_failure_message_offers_try_again_and_cancel(self):
++        failure = self.fail()
++        self.assertEqual([row[0]['callback_data'] for row in failure['reply_markup']['inline_keyboard']],
++                         ['retry:' + self.tag(), 'cancel:' + self.tag()])
++        self.assertIn('Tap "Try again"', failure['text'])
++        self.assertEqual(self.bot.process(self.tap('retry:' + self.tag(), message_id=self.report['failure_ids'][-1],
++                                                   markup=failure['reply_markup']), TODAY), 'revision_retry')
++        self.bot.advance(TODAY)
++        self.assertEqual(self.report['revision'], 2)
++        self.assertEqual(self.report['status'], 'review')
++
++    def test_cancel_button_restores_the_report_and_change_button_starts_again(self):
++        failure = self.fail()
++        self.assertEqual(self.bot.process(self.tap('cancel:' + self.tag(), message_id=self.report['failure_ids'][-1],
++                                                   markup=failure['reply_markup']), TODAY), 'revision_cancelled')
++        self.bot.advance(TODAY)
++        self.assertEqual(self.report['status'], 'review')
++        self.assertEqual(self.bot.process(self.tap('pub:' + self.tag()), TODAY), 'ignored_not_reviewing')
++        self.assertEqual(self.bot.process(self.tap('chg:' + self.tag()), TODAY), 'change_requested')
++        self.assertEqual(self.bot.process(self.say('new location wording'), TODAY), 'revision_pending')
++        self.bot.advance(TODAY)
++        self.assertEqual(self.report['revision'], 2)
++
++    def test_failure_buttons_from_the_prompt_are_refused(self):
++        self.fail()
++        self.assertEqual(self.bot.process(self.tap('retry:' + self.tag()), TODAY), 'ignored_stale_button')
++
++    def test_no_try_again_button_when_no_tries_are_left(self):
++        self.draft()
++        self.report.update(status='revision_pending', feedback='x change', revision_failed=True,
++                           recovery_hold=True, failure_retry=False, failure_text='No tries left.')
++        self.bot.advance(TODAY)
++        failure = self.sends()[-1]
++        self.assertEqual([row[0]['callback_data'] for row in failure['reply_markup']['inline_keyboard']],
++                         ['cancel:' + self.tag()])
++
++
++class GroupButtonTests(ButtonTests):
++    def setUp(self):
++        super().setUp(chat=-200, owner=7)
++
++    def test_owner_taps_change_and_either_reviewer_sends_it(self):
++        self.draft()
++        self.assertEqual(self.bot.process(self.tap('chg:' + self.tag(), user=7), TODAY), 'change_requested')
++        self.assertEqual(self.report['awaiting_change']['user_id'], 7)
++        self.assertEqual(self.bot.process(self.say('shorten the cautions', user=42), TODAY), 'revision_pending')
++        self.assertEqual(self.report['pending_feedback'][-1]['user_id'], 42)
++
++    def test_owner_can_confirm_publication(self):
++        self.draft()
++        prompt_id = self.report['prompt_ids'][-1]
++        self.bot.process(self.tap('pub:' + self.tag(), user=7), TODAY)
++        self.assertEqual(self.bot.process(self.tap(f'pubyes:{self.tag()}:{prompt_id}', user=42,
++                                                   message_id=999), TODAY), 'approved')
++
++    def test_group_members_who_are_not_reviewers_cannot_tap(self):
++        self.draft()
++        self.assertEqual(self.bot.process(self.tap('pub:' + self.tag(), user=555), TODAY), 'ignored_unauthorized')
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/tests/test_review_bot.py b/tests/test_review_bot.py
+index efbd302..91665ec 100644
+--- a/tests/test_review_bot.py
++++ b/tests/test_review_bot.py
+@@ -253,7 +253,7 @@ class ReviewTests(unittest.TestCase):
+         self.tg.call.reset_mock()
+         self.bot.poll(TODAY)
+         self.tg.call.assert_called_once_with('getUpdates', offset=4, timeout=0,
+-                                            allowed_updates=['message'], limit=100)
++                                            allowed_updates=['message', 'callback_query'], limit=100)
+ 
+     def test_configuration_and_missing_state_fail_closed(self):
+         with self.assertRaises(ValueError):
+diff --git a/tests/test_webhook.py b/tests/test_webhook.py
+index e8c6b55..f06526e 100644
+--- a/tests/test_webhook.py
++++ b/tests/test_webhook.py
+@@ -102,7 +102,7 @@ class WebhookSetupTests(unittest.TestCase):
+     def test_enable_preserves_pending_updates_and_verifies_registration(self):
+         configure('enable')
+         self.telegram.call.assert_any_call('setWebhook', url='https://surf.example/telegram',
+-            secret_token='s' * 40, max_connections=1, allowed_updates=['message'], drop_pending_updates=False)
++            secret_token='s' * 40, max_connections=1, allowed_updates=['message', 'callback_query'], drop_pending_updates=False)
+         self.assertFalse(any(call.args[0] == 'sendMessage' for call in self.telegram.call.call_args_list))
+ 
+     def test_setup_refuses_active_poller_or_replacing_other_webhook(self):
+diff --git a/webhook_setup.py b/webhook_setup.py
+index 886a76b..1c789b5 100644
+--- a/webhook_setup.py
++++ b/webhook_setup.py
+@@ -68,7 +68,7 @@ def configure(action):
+     if info.get('url') not in ('', expected):
+         raise SafeError('A different Telegram webhook is active. Resolve the existing integration before replacing it.')
+     telegram.call('setWebhook', url=expected, secret_token=secret, max_connections=1,
+-                  allowed_updates=['message'], drop_pending_updates=False)
++                  allowed_updates=['message', 'callback_query'], drop_pending_updates=False)
+     if telegram.call('getWebhookInfo').get('url') != expected:
+         raise SafeError('Webhook registration did not match the expected Worker endpoint.')
+     print('Webhook registered and verified. No Telegram chat message or LLM request was sent.')
