@@ -47527,7 +47527,19 @@
           "ai_calls": 2
         }
       ],
-      "remembered_feedback": []
+      "remembered_feedback": [],
+      "edit_failures": [
+        {
+          "revision": 2,
+          "reason": "checker REJECT",
+          "detail": "P0L11, actual proposed change: changed the wind/choppy threshold from 11am to 12pm, conflicts with the current request to \"change the window to 1pm\" (the wind guidance was not requested to be changed and should have remained at 11am, or if interpreted as part of the schedule extension, it should align with 1pm), smallest correction needed: revert P0L11 back to 11am or update it to 1pm to match the requested window change.",
+          "proposed_edit": "[\n  {\n    \"id\": \"P0L5\",\n    \"new\": [\n      \"06:00–13:00 — Inside break\"\n    ]\n  },\n  {\n    \"id\": \"P0L8\",\n    \"new\": [\n      \"06:00–13:00 — Outside break\"\n    ]\n  },\n  {\n    \"id\": \"P0L11\",\n    \"new\": [\n      \"- In this season, from 12pm onwards, wind starts picking up so waves are choppy. Still surfable, but catching waves / paddling can be harder. Before 12pm, waves usually glassy.\"\n    ]\n  }\n]",
+          "truncated": false,
+          "feedback_update_ids": [
+            248715186
+          ]
+        }
+      ]
     }
   },
   "offset": 248715187,
