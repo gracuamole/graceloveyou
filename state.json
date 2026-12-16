@@ -47530,17 +47530,23 @@
       ],
       "reasoning_edits": [
         "change the window to 1pm\n-06:00–12:00 — Inside break\n+06:00–13:00 — Inside break\n-06:00–12:00 — Outside break\n+06:00–13:00 — Outside break"
-      ]
+      ],
+      "awaiting_change": {
+        "mode": "remember",
+        "revision": 3,
+        "user_id": 941560570,
+        "update_id": 248715187
+      }
     }
   },
-  "offset": 248715187,
+  "offset": 248715188,
   "started": true,
   "binding": [
     941560570,
     -1003835479548,
     -1004476747924
   ],
-  "last_update_outcome": "revision_pending",
+  "last_update_outcome": "change_requested",
   "outbox": {
     "forecast-error:2026-11-01": {
       "kind": "notice",
@@ -48200,6 +48206,14 @@
       "notice_ids": [
         395
       ]
+    },
+    "button:248715187": {
+      "kind": "notice",
+      "status": "pending",
+      "parts": [
+        "Send your change as a message in this chat. You don’t need to reply to anything or write \"change\" at the end. It will also be remembered for future reports."
+      ],
+      "notice_ids": []
     }
   },
   "webhook_processed_ids": [
@@ -48356,7 +48370,8 @@
     248715183,
     248715184,
     248715185,
-    248715186
+    248715186,
+    248715187
   ],
   "manual_retest_requests": {
     "41192170935": {
