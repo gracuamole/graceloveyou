@@ -47535,11 +47535,11 @@
         "mode": "remember",
         "revision": 3,
         "user_id": 941560570,
-        "update_id": 248715187
+        "update_id": 248715188
       }
     }
   },
-  "offset": 248715188,
+  "offset": 248715189,
   "started": true,
   "binding": [
     941560570,
@@ -48216,6 +48216,14 @@
       "notice_ids": [
         398
       ]
+    },
+    "button:248715188": {
+      "kind": "notice",
+      "status": "pending",
+      "parts": [
+        "Send your change as a message in this chat. You don’t need to reply to anything or write \"change\" at the end. It will also be remembered for future reports."
+      ],
+      "notice_ids": []
     }
   },
   "webhook_processed_ids": [
@@ -48373,7 +48381,8 @@
     248715184,
     248715185,
     248715186,
-    248715187
+    248715187,
+    248715188
   ],
   "manual_retest_requests": {
     "41192170935": {
