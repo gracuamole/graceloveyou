@@ -8282,6 +8282,801 @@
               ]
             }
           }
+        },
+        "4610db957dc2c143ebac0b9413305707ec1c8ceaf8794b45df4d010cbe6b2192": {
+          "spec": {
+            "endpoint": "energy",
+            "params": {
+              "spotId": "605112930a374f33cf5f8f05",
+              "days": "2"
+            }
+          },
+          "captured": 1797620918.7737732,
+          "data": {
+            "associated": {
+              "location": {
+                "lat": -8.658239153703311,
+                "lon": 115.1275
+              },
+              "forecastLocation": {
+                "lat": -8.7,
+                "lon": 115.05
+              },
+              "runInitializationTimestamp": 1797573600
+            },
+            "data": {
+              "energy": [
+                {
+                  "timestamp": 1797609600,
+                  "utcOffset": 8,
+                  "offshore": 492.5850696990979,
+                  "nearshore": 389.93472749533873,
+                  "windSwell": 3.1205271457746977,
+                  "groundSwell": 386.81420034956403,
+                  "partitionPower": [
+                    0,
+                    313.6375601543951,
+                    178.94750954470283,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797613200,
+                  "utcOffset": 8,
+                  "offshore": 502.5217396567517,
+                  "nearshore": 398.85166122872954,
+                  "windSwell": 3.099556207574215,
+                  "groundSwell": 395.75210502115533,
+                  "partitionPower": [
+                    0,
+                    502.5217396567517,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797616800,
+                  "utcOffset": 8,
+                  "offshore": 516.0887980559693,
+                  "nearshore": 410.50141479035796,
+                  "windSwell": 3.076943884801454,
+                  "groundSwell": 407.4244709055565,
+                  "partitionPower": [
+                    0,
+                    516.0887980559693,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797620400,
+                  "utcOffset": 8,
+                  "offshore": 528.7636413944698,
+                  "nearshore": 420.9204490118072,
+                  "windSwell": 3.053163194565704,
+                  "groundSwell": 417.8672858172415,
+                  "partitionPower": [
+                    0,
+                    528.7636413944698,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797624000,
+                  "utcOffset": 8,
+                  "offshore": 541.1853368196013,
+                  "nearshore": 430.91938288390963,
+                  "windSwell": 3.025382253970329,
+                  "groundSwell": 427.8940006299392,
+                  "partitionPower": [
+                    0,
+                    541.1853368196013,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797627600,
+                  "utcOffset": 8,
+                  "offshore": 552.6624607596398,
+                  "nearshore": 439.91159918293283,
+                  "windSwell": 2.9930928541974358,
+                  "groundSwell": 436.91850632873536,
+                  "partitionPower": [
+                    0,
+                    552.6624607596398,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797631200,
+                  "utcOffset": 8,
+                  "offshore": 562.0804936925804,
+                  "nearshore": 447.097116599983,
+                  "windSwell": 2.951962479596563,
+                  "groundSwell": 444.14515412038645,
+                  "partitionPower": [
+                    0,
+                    562.0804936925804,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797634800,
+                  "utcOffset": 8,
+                  "offshore": 571.1383478541536,
+                  "nearshore": 453.97695261958967,
+                  "windSwell": 2.90375353316733,
+                  "groundSwell": 451.07319908642245,
+                  "partitionPower": [
+                    0,
+                    571.1383478541536,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797638400,
+                  "utcOffset": 8,
+                  "offshore": 580.9772196895105,
+                  "nearshore": 461.55304795203915,
+                  "windSwell": 2.8536329943589593,
+                  "groundSwell": 458.69941495768023,
+                  "partitionPower": [
+                    0,
+                    580.9772196895105,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797642000,
+                  "utcOffset": 8,
+                  "offshore": 589.0882273085666,
+                  "nearshore": 467.7270740713754,
+                  "windSwell": 2.8032866138679537,
+                  "groundSwell": 464.9237874575075,
+                  "partitionPower": [
+                    0,
+                    589.0882273085666,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797645600,
+                  "utcOffset": 8,
+                  "offshore": 596.1377627783361,
+                  "nearshore": 473.0607855506236,
+                  "windSwell": 2.75121551150379,
+                  "groundSwell": 470.30957003911976,
+                  "partitionPower": [
+                    0,
+                    596.1377627783361,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797649200,
+                  "utcOffset": 8,
+                  "offshore": 601.5364398824506,
+                  "nearshore": 477.0651241941132,
+                  "windSwell": 2.6955696801694127,
+                  "groundSwell": 474.3695545139439,
+                  "partitionPower": [
+                    0,
+                    601.5364398824506,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797652800,
+                  "utcOffset": 8,
+                  "offshore": 605.9157714480809,
+                  "nearshore": 480.19424587458485,
+                  "windSwell": 2.6355003338677183,
+                  "groundSwell": 477.55874554071715,
+                  "partitionPower": [
+                    0,
+                    605.9157714480809,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797656400,
+                  "utcOffset": 8,
+                  "offshore": 609.2010323092894,
+                  "nearshore": 482.3128901980352,
+                  "windSwell": 2.5719492828305164,
+                  "groundSwell": 479.74094091520465,
+                  "partitionPower": [
+                    0,
+                    609.2010323092894,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797660000,
+                  "utcOffset": 8,
+                  "offshore": 611.3456860364848,
+                  "nearshore": 483.47731032324015,
+                  "windSwell": 2.5075330126068573,
+                  "groundSwell": 480.9697773106333,
+                  "partitionPower": [
+                    0,
+                    611.3456860364848,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797663600,
+                  "utcOffset": 8,
+                  "offshore": 611.1446368607631,
+                  "nearshore": 482.8059387177551,
+                  "windSwell": 2.4446235343587075,
+                  "groundSwell": 480.3613151833964,
+                  "partitionPower": [
+                    0,
+                    611.1446368607631,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797667200,
+                  "utcOffset": 8,
+                  "offshore": 609.2678504041287,
+                  "nearshore": 480.7644783708457,
+                  "windSwell": 2.3838576283212176,
+                  "groundSwell": 478.38062074252446,
+                  "partitionPower": [
+                    0,
+                    609.2678504041287,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797670800,
+                  "utcOffset": 8,
+                  "offshore": 606.8936499290775,
+                  "nearshore": 478.3977283539935,
+                  "windSwell": 2.3261299279511256,
+                  "groundSwell": 476.0715984260423,
+                  "partitionPower": [
+                    0,
+                    606.8936499290775,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797674400,
+                  "utcOffset": 8,
+                  "offshore": 604.1806452480145,
+                  "nearshore": 475.68431296150334,
+                  "windSwell": 2.2719708734168163,
+                  "groundSwell": 473.4123420880866,
+                  "partitionPower": [
+                    0,
+                    604.1806452480145,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797678000,
+                  "utcOffset": 8,
+                  "offshore": 598.4301890912855,
+                  "nearshore": 470.4591942327848,
+                  "windSwell": 2.2223687997651904,
+                  "groundSwell": 468.23682543301953,
+                  "partitionPower": [
+                    0,
+                    598.4301890912855,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797681600,
+                  "utcOffset": 8,
+                  "offshore": 593.8254136948337,
+                  "nearshore": 466.3942885371868,
+                  "windSwell": 2.17801276979016,
+                  "groundSwell": 464.2162757673966,
+                  "partitionPower": [
+                    0,
+                    593.8254136948337,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797685200,
+                  "utcOffset": 8,
+                  "offshore": 590.4788817288112,
+                  "nearshore": 463.5867663836631,
+                  "windSwell": 2.1392341725918538,
+                  "groundSwell": 461.4475322110712,
+                  "partitionPower": [
+                    0,
+                    590.4788817288112,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797688800,
+                  "utcOffset": 8,
+                  "offshore": 587.1112942865269,
+                  "nearshore": 460.7383901305564,
+                  "windSwell": 2.1058460809614887,
+                  "groundSwell": 458.6325440495949,
+                  "partitionPower": [
+                    0,
+                    587.1112942865269,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797692400,
+                  "utcOffset": 8,
+                  "offshore": 583.8762398109454,
+                  "nearshore": 457.8889391181219,
+                  "windSwell": 2.0784038975014303,
+                  "groundSwell": 455.81053522062064,
+                  "partitionPower": [
+                    0,
+                    580.5942844760344,
+                    3.281955334911022,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797696000,
+                  "utcOffset": 8,
+                  "offshore": 580.3663783703772,
+                  "nearshore": 454.6110980909755,
+                  "windSwell": 2.0579136869726793,
+                  "groundSwell": 452.5531844040029,
+                  "partitionPower": [
+                    0,
+                    575.7325870815931,
+                    4.633791288784101,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797699600,
+                  "utcOffset": 8,
+                  "offshore": 577.4477062337882,
+                  "nearshore": 451.64357570812325,
+                  "windSwell": 2.0450690871985038,
+                  "groundSwell": 449.5985066209247,
+                  "partitionPower": [
+                    0,
+                    571.0740815480467,
+                    6.3736246857414995,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797703200,
+                  "utcOffset": 8,
+                  "offshore": 574.6219732067219,
+                  "nearshore": 448.8052076580851,
+                  "windSwell": 2.039107759645937,
+                  "groundSwell": 446.76609989843917,
+                  "partitionPower": [
+                    0,
+                    566.2076461875164,
+                    8.41432701920552,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797706800,
+                  "utcOffset": 8,
+                  "offshore": 572.3752997873123,
+                  "nearshore": 446.6962600397191,
+                  "windSwell": 2.038868707251394,
+                  "groundSwell": 444.6573913324677,
+                  "partitionPower": [
+                    0,
+                    561.5223660262649,
+                    10.852933761047392,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797710400,
+                  "utcOffset": 8,
+                  "offshore": 571.3568987875148,
+                  "nearshore": 445.8694691984303,
+                  "windSwell": 2.046293995812707,
+                  "groundSwell": 443.82317520261756,
+                  "partitionPower": [
+                    0,
+                    555.6659489187967,
+                    15.690949868717981,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797714000,
+                  "utcOffset": 8,
+                  "offshore": 571.3666626589911,
+                  "nearshore": 446.0268914047365,
+                  "windSwell": 2.062270522115955,
+                  "groundSwell": 443.96462088262047,
+                  "partitionPower": [
+                    0,
+                    549.8181437338876,
+                    21.548518925103508,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797717600,
+                  "utcOffset": 8,
+                  "offshore": 572.0481774752643,
+                  "nearshore": 447.0552152218852,
+                  "windSwell": 2.084324476191725,
+                  "groundSwell": 444.9708907456934,
+                  "partitionPower": [
+                    0,
+                    543.1619313812769,
+                    28.88624609398743,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797721200,
+                  "utcOffset": 8,
+                  "offshore": 572.8458691747584,
+                  "nearshore": 448.4858454510228,
+                  "windSwell": 2.1074367576025894,
+                  "groundSwell": 446.3784086934203,
+                  "partitionPower": [
+                    0,
+                    535.2208937424241,
+                    37.624975432334296,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797724800,
+                  "utcOffset": 8,
+                  "offshore": 574.5402869270939,
+                  "nearshore": 451.0474220520374,
+                  "windSwell": 2.128541948128854,
+                  "groundSwell": 448.91888010390846,
+                  "partitionPower": [
+                    0,
+                    525.9858961132537,
+                    48.55439081384019,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797728400,
+                  "utcOffset": 8,
+                  "offshore": 576.9469928168845,
+                  "nearshore": 454.61357327891835,
+                  "windSwell": 2.144694356654054,
+                  "groundSwell": 452.46887892226425,
+                  "partitionPower": [
+                    0,
+                    515.5693409596969,
+                    61.377651857187686,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797732000,
+                  "utcOffset": 8,
+                  "offshore": 580.3547553653063,
+                  "nearshore": 459.52131106989384,
+                  "windSwell": 2.1542690059134575,
+                  "groundSwell": 457.3670420639804,
+                  "partitionPower": [
+                    0,
+                    503.643436313635,
+                    76.71131905167137,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797735600,
+                  "utcOffset": 8,
+                  "offshore": 586.4485733796355,
+                  "nearshore": 467.2210212093353,
+                  "windSwell": 2.1585837549071383,
+                  "groundSwell": 465.0624374544282,
+                  "partitionPower": [
+                    0,
+                    493.66986013664996,
+                    92.77871324298556,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797739200,
+                  "utcOffset": 8,
+                  "offshore": 594.6173966888632,
+                  "nearshore": 477.1750030333104,
+                  "windSwell": 2.156543194748362,
+                  "groundSwell": 475.0184598385621,
+                  "partitionPower": [
+                    0,
+                    488.3773181659316,
+                    106.24007852293165,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797742800,
+                  "utcOffset": 8,
+                  "offshore": 606.0871259620807,
+                  "nearshore": 490.4240037850151,
+                  "windSwell": 2.1488242368580637,
+                  "groundSwell": 488.275179548157,
+                  "partitionPower": [
+                    0,
+                    473.84612857701245,
+                    132.2409973850683,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797746400,
+                  "utcOffset": 8,
+                  "offshore": 624.484294921271,
+                  "nearshore": 510.55296298563167,
+                  "windSwell": 2.1382533962553274,
+                  "groundSwell": 508.41470958937634,
+                  "partitionPower": [
+                    0,
+                    465.57102058045086,
+                    158.9132743408201,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797750000,
+                  "utcOffset": 8,
+                  "offshore": 649.9631967767288,
+                  "nearshore": 537.7159199734838,
+                  "windSwell": 2.1324056896458368,
+                  "groundSwell": 535.583514283838,
+                  "partitionPower": [
+                    0,
+                    449.5775769900298,
+                    200.38561978669892,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797753600,
+                  "utcOffset": 8,
+                  "offshore": 680.4409989727056,
+                  "nearshore": 569.7962553733781,
+                  "windSwell": 2.1329498306908627,
+                  "groundSwell": 567.6633055426873,
+                  "partitionPower": [
+                    0,
+                    441.8417697019087,
+                    238.59922927079694,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797757200,
+                  "utcOffset": 8,
+                  "offshore": 714.5417156428219,
+                  "nearshore": 605.3268909993457,
+                  "windSwell": 2.132628109148743,
+                  "groundSwell": 603.194262890197,
+                  "partitionPower": [
+                    0,
+                    434.90798178357613,
+                    279.63373385924587,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797760800,
+                  "utcOffset": 8,
+                  "offshore": 749.5600909871833,
+                  "nearshore": 641.5434623832779,
+                  "windSwell": 2.213424261664581,
+                  "groundSwell": 639.3300381216134,
+                  "partitionPower": [
+                    0,
+                    429.4624008779074,
+                    320.0976901092759,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797764400,
+                  "utcOffset": 8,
+                  "offshore": 784.6205143186218,
+                  "nearshore": 677.3691730790765,
+                  "windSwell": 2.285425936265388,
+                  "groundSwell": 675.083747142811,
+                  "partitionPower": [
+                    0,
+                    429.5826349247995,
+                    355.03787939382227,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797768000,
+                  "utcOffset": 8,
+                  "offshore": 816.6469282326244,
+                  "nearshore": 710.2645081295603,
+                  "windSwell": 2.2660206095883844,
+                  "groundSwell": 707.9984875199721,
+                  "partitionPower": [
+                    0,
+                    417.88397153808324,
+                    398.76295669454123,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797771600,
+                  "utcOffset": 8,
+                  "offshore": 847.9518957833056,
+                  "nearshore": 742.218092736923,
+                  "windSwell": 2.2074580660665237,
+                  "groundSwell": 740.0106346708565,
+                  "partitionPower": [
+                    0,
+                    406.3622265068057,
+                    441.58966927649993,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797775200,
+                  "utcOffset": 8,
+                  "offshore": 879.4488647122228,
+                  "nearshore": 774.009047401358,
+                  "windSwell": 2.159215429774611,
+                  "groundSwell": 771.8498319715833,
+                  "partitionPower": [
+                    0,
+                    393.5943612931151,
+                    485.85450341910763,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "timestamp": 1797778800,
+                  "utcOffset": 8,
+                  "offshore": 909.4440755524976,
+                  "nearshore": 803.9791118188158,
+                  "windSwell": 2.1239262210363457,
+                  "groundSwell": 801.8551855977794,
+                  "partitionPower": [
+                    0,
+                    378.96681492735496,
+                    530.4772606251427,
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            }
+          }
         }
       },
       "requests": {
@@ -8349,15 +9144,7 @@
           }
         }
       },
-      "failed": {
-        "605112930a374f33cf5f8f05:energy": {
-          "endpoint": "energy",
-          "params": {
-            "spotId": "605112930a374f33cf5f8f05",
-            "days": "2"
-          }
-        }
-      },
+      "failed": {},
       "closed": false,
       "alternates": {
         "43d7ce7bcb33f4af298db5bfaca6399d06549b38b2cff8b24899b045090f60c2": "4610db957dc2c143ebac0b9413305707ec1c8ceaf8794b45df4d010cbe6b2192"
@@ -8370,10 +9157,6 @@
       }
     }
   },
-  "cooldowns": {
-    "605112930a374f33cf5f8f05:energy": {
-      "until": 1797621217.2772121
-    }
-  },
+  "cooldowns": {},
   "last_request": 1797620917.277212
 }
