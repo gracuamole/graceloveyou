@@ -8363,12 +8363,18 @@
         }
       },
       "closed": false,
-      "alternates": {}
+      "alternates": {},
+      "failure_details": {
+        "energy": {
+          "http_status": 403,
+          "attempts": 1
+        }
+      }
     }
   },
   "cooldowns": {
     "605112930a374f33cf5f8f05:energy": {
-      "until": 1797621214.277084
+      "until": 1797620915.709182
     }
   },
   "last_request": 1797620914.2770839
